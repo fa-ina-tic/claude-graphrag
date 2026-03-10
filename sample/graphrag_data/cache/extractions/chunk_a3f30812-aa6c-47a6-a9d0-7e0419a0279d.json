@@ -1,0 +1,112 @@
+{
+  "chunk_id": "a3f30812-aa6c-47a6-a9d0-7e0419a0279d",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Notcopyableormovable",
+      "type": "CONCEPT",
+      "description": "An example C++ class in the Google C++ Style Guide with all copy and move operations explicitly deleted, making instances neither copyable nor movable."
+    },
+    {
+      "name": "Copyable Type",
+      "type": "CONCEPT",
+      "description": "A C++ type that supports copying. Move operations for copyable types are a performance optimization but a potential source of bugs; they should only be defined if significantly more efficient than copy operations."
+    },
+    {
+      "name": "Movable Type",
+      "type": "CONCEPT",
+      "description": "A C++ type that supports move operations. Move semantics allow efficient transfer of resources from temporaries."
+    },
+    {
+      "name": "Base Class",
+      "type": "CONCEPT",
+      "description": "A C++ class from which other classes inherit. To eliminate the risk of slicing, base classes should be abstract, have protected constructors or destructors, or have pure virtual member functions."
+    },
+    {
+      "name": "Object Slicing",
+      "type": "CONCEPT",
+      "description": "A C++ bug where copying or assigning a derived object through a base class type silently discards derived class data. Prevented by making base classes abstract."
+    },
+    {
+      "name": "Struct",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used for passive data-carrying objects. All fields must be public, no invariants may be enforced between fields, and constructors/destructors/helper methods are allowed but must not require or enforce invariants."
+    },
+    {
+      "name": "Class",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used for objects with behavior, invariants, or wide visibility. Preferred over struct when functionality or invariants are required. Also appropriate for stateless types like traits and template metafunctions for STL consistency."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A comprehensive C++ coding standards document by Google governing struct vs. class usage, copy/move semantics, and other language features."
+    },
+    {
+      "name": "Pure Virtual Member Function",
+      "type": "CONCEPT",
+      "description": "A C++ virtual function with no implementation in the base class, making the class abstract. Using pure virtual functions in base classes helps prevent object slicing."
+    },
+    {
+      "name": "Std::initializer_list",
+      "type": "PRODUCT",
+      "description": "A C++ standard library type. Constructors taking a single std::initializer_list parameter should omit the explicit keyword to support copy-initialization syntax like MyType m = {1, 2}."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Base Class",
+      "target": "Object Slicing",
+      "description": "Object slicing occurs when copy operations are applied to base class types used polymorphically; making base classes abstract eliminates this risk.",
+      "weight": 8
+    },
+    {
+      "source": "Base Class",
+      "target": "Pure Virtual Member Function",
+      "description": "Declaring pure virtual member functions in a base class makes it abstract, preventing direct instantiation and reducing the risk of object slicing.",
+      "weight": 8
+    },
+    {
+      "source": "Copyable Type",
+      "target": "Movable Type",
+      "description": "Move operations for copyable types are strictly a performance optimization and should only be defined if significantly more efficient than copy operations.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Struct",
+      "description": "The Google C++ Style Guide specifies that struct should be used only for passive data-carrying objects with all-public fields and no enforced invariants.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Class",
+      "description": "The Google C++ Style Guide specifies that class should be used when more functionality, invariants, or wide visibility is required.",
+      "weight": 9
+    },
+    {
+      "source": "Struct",
+      "target": "Class",
+      "description": "The struct and class keywords behave nearly identically in C++, but the Google C++ Style Guide assigns distinct semantic meanings: struct for passive data, class for objects with behavior or invariants.",
+      "weight": 8
+    },
+    {
+      "source": "Std::initializer_list",
+      "target": "Copyable Type",
+      "description": "Constructors taking a single std::initializer_list parameter should omit explicit to support copy-initialization syntax, making those types more usable.",
+      "weight": 5
+    },
+    {
+      "source": "Notcopyableormovable",
+      "target": "Copyable Type",
+      "description": "NotCopyableOrMovable explicitly deletes copy operations, making it the opposite of a copyable type.",
+      "weight": 6
+    },
+    {
+      "source": "Notcopyableormovable",
+      "target": "Movable Type",
+      "description": "NotCopyableOrMovable explicitly deletes move operations, making it neither copyable nor movable.",
+      "weight": 6
+    }
+  ]
+}

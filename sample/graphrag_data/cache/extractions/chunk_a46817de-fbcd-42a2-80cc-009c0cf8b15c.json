@@ -1,0 +1,112 @@
+{
+  "chunk_id": "a46817de-fbcd-42a2-80cc-009c0cf8b15c",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Function Argument Comment",
+      "type": "CONCEPT",
+      "description": "A comment or design approach used at a function call site to clarify the meaning of nonobvious arguments, recommended as a last resort after other clarification techniques have been considered."
+    },
+    {
+      "name": "Options Struct",
+      "type": "CONCEPT",
+      "description": "A class or struct bundling multiple configuration options for a function, allowing options to be referenced by name at the call site and reducing function argument count."
+    },
+    {
+      "name": "Named Variable",
+      "type": "CONCEPT",
+      "description": "A descriptively named variable used to replace large or complex nested expressions, improving readability and making argument meanings clear."
+    },
+    {
+      "name": "Decimalnumber",
+      "type": "CONCEPT",
+      "description": "An example type used in the style guide to illustrate the difference between opaque literal arguments and clearly named option-based function calls."
+    },
+    {
+      "name": "Productoptions",
+      "type": "CONCEPT",
+      "description": "An example options struct used in the Google C++ Style Guide to demonstrate how configuration arguments should be passed to functions using named fields instead of raw literals."
+    },
+    {
+      "name": "Calculateproduct",
+      "type": "CONCEPT",
+      "description": "An example function referenced in the Google C++ Style Guide to contrast unclear literal arguments against clearly structured option-based argument passing."
+    },
+    {
+      "name": "Todo Comment",
+      "type": "CONCEPT",
+      "description": "A comment marked with the string TODO in all caps used to flag code that is temporary, a short-term solution, or not yet perfect. It should include a bug ID, name, email, or other identifier of the responsible person or issue."
+    },
+    {
+      "name": "Punctuation Spelling And Grammar",
+      "type": "CONCEPT",
+      "description": "The standard of correctness for comments as specified by the Google C++ Style Guide, requiring comments to be readable, with proper capitalization, punctuation, and complete sentences where applicable."
+    },
+    {
+      "name": "Self-Describing Code",
+      "type": "CONCEPT",
+      "description": "Code written in a way that makes its intent obvious without needing comments, used as an example of when comments can and should be omitted."
+    },
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ published by Google that prescribes conventions for comments, argument clarity, TODO comments, and code readability."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Function Argument Comment",
+      "target": "Named Variable",
+      "description": "Replacing complex nested expressions with named variables is a recommended technique to clarify argument meanings before resorting to inline comments.",
+      "weight": 7
+    },
+    {
+      "source": "Function Argument Comment",
+      "target": "Options Struct",
+      "description": "Using an options struct is a preferred technique over inline argument comments for clarifying function call arguments.",
+      "weight": 7
+    },
+    {
+      "source": "Options Struct",
+      "target": "Productoptions",
+      "description": "ProductOptions is an example of an options struct used in the style guide to demonstrate named-field argument passing.",
+      "weight": 8
+    },
+    {
+      "source": "Calculateproduct",
+      "target": "Productoptions",
+      "description": "CalculateProduct is shown accepting a ProductOptions struct as an argument instead of raw literal values, demonstrating clearer argument passing.",
+      "weight": 7
+    },
+    {
+      "source": "Calculateproduct",
+      "target": "Decimalnumber",
+      "description": "CalculateProduct returns a DecimalNumber, used as an example type to illustrate the contrast between unclear and clear argument styles.",
+      "weight": 5
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Todo Comment",
+      "description": "The Google C++ Style Guide defines the format and requirements for TODO comments, including the use of bug IDs or identifiers.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Punctuation Spelling And Grammar",
+      "description": "The Google C++ Style Guide requires comments to adhere to proper punctuation, spelling, and grammar for readability.",
+      "weight": 8
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Self-Describing Code",
+      "description": "The Google C++ Style Guide advocates for self-describing code as a way to eliminate the need for obvious or redundant comments.",
+      "weight": 7
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Function Argument Comment",
+      "description": "The Google C++ Style Guide prescribes function argument comments as a last resort when other techniques do not sufficiently clarify argument meanings.",
+      "weight": 8
+    }
+  ]
+}

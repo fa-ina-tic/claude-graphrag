@@ -1,0 +1,85 @@
+{
+  "chunk_id": "43766a08-8f7b-4f40-8061-391e4c3d9a1f",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Aliases",
+      "type": "CONCEPT",
+      "description": "In C++, names that refer to other entities, created using 'using' or 'typedef'. They can improve readability, reduce duplication, and simplify long type names in APIs, but can also introduce complexity, name collisions, and unclear API contracts."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ produced by Google. It provides detailed rules on when and how to use aliases in public APIs."
+    },
+    {
+      "name": "Portability Header",
+      "type": "CONCEPT",
+      "description": "A designated project-wide header file. Portability wrappers that use nonstandard extensions must be provided through a portability header."
+    },
+    {
+      "name": "Public Api",
+      "type": "CONCEPT",
+      "description": "The publicly exposed interface of a software component. The style guide requires that public aliases be documented with their intended use and compatibility guarantees."
+    },
+    {
+      "name": "Typedef",
+      "type": "CONCEPT",
+      "description": "A C++ keyword for creating type aliases. The style guide prefers the 'using' keyword over 'typedef' in C++ code because 'using' has a more consistent syntax and works with templates."
+    },
+    {
+      "name": "Using Declaration",
+      "type": "CONCEPT",
+      "description": "A C++ syntax for creating type aliases and importing names into a scope. Preferred over 'typedef' in modern C++ code because it provides consistent syntax and works with templates."
+    },
+    {
+      "name": "Templates",
+      "type": "CONCEPT",
+      "description": "A C++ language feature for generic programming. The 'using' declaration for aliases works with templates, whereas 'typedef' does not."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Aliases",
+      "description": "The Google C++ Style Guide provides detailed guidance on how to properly define and document aliases in public APIs.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Public Api",
+      "description": "The Google C++ Style Guide requires that public aliases document their intended use and compatibility for the benefit of API users.",
+      "weight": 8
+    },
+    {
+      "source": "Using Declaration",
+      "target": "Typedef",
+      "description": "The 'using' declaration is preferred over 'typedef' in C++ code because it provides more consistent syntax and works with templates.",
+      "weight": 8
+    },
+    {
+      "source": "Using Declaration",
+      "target": "Templates",
+      "description": "The 'using' declaration for aliases is compatible with templates, which is an advantage over 'typedef'.",
+      "weight": 7
+    },
+    {
+      "source": "Aliases",
+      "target": "Public Api",
+      "description": "Aliases declared in a header file are part of that header's public API unless placed in a private or internal context.",
+      "weight": 8
+    },
+    {
+      "source": "Aliases",
+      "target": "Portability Header",
+      "description": "Portability wrappers using nonstandard extensions must be provided through a designated project-wide portability header.",
+      "weight": 5
+    },
+    {
+      "source": "Typedef",
+      "target": "Aliases",
+      "description": "Typedef is one mechanism for creating aliases in C++, though the style guide prefers 'using'.",
+      "weight": 7
+    }
+  ]
+}

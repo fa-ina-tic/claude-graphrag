@@ -1,0 +1,101 @@
+{
+  "chunk_id": "ac28e85f-221e-4e84-9e6b-852d39822e4a",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Preincrement And Predecrement",
+      "type": "CONCEPT",
+      "description": "The prefix forms (++i, --i) of increment and decrement operators; more readable and never less efficient than postfix forms, and preferred by Google's style guide unless postfix semantics are explicitly needed."
+    },
+    {
+      "name": "Postfix Increment And Decrement",
+      "type": "CONCEPT",
+      "description": "The postfix forms (i++, i--) of increment and decrement operators that evaluate to the pre-modification value; results in more compact but harder-to-read code."
+    },
+    {
+      "name": "Const Keyword",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used to indicate that variables, function parameters, or class methods will not be modified; strongly recommended in APIs by Google's style guide to document mutability and enable thread-safety."
+    },
+    {
+      "name": "Constexpr",
+      "type": "CONCEPT",
+      "description": "A C++ specifier indicating that a variable or function can be evaluated at compile time; recommended as a better choice than const for some uses, enabling true constants fixed at compilation/link time."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "Google's C++ coding standard that strongly recommends using const in APIs wherever meaningful and accurate, and recommends prefix increment/decrement over postfix."
+    },
+    {
+      "name": "Google",
+      "type": "ORGANIZATION",
+      "description": "A technology company whose C++ style guide promotes the use of const in APIs for readability, correctness, and thread safety."
+    },
+    {
+      "name": "Const_cast",
+      "type": "CONCEPT",
+      "description": "A C++ cast operator used to remove the const qualifier from a variable."
+    },
+    {
+      "name": "Thread Safety",
+      "type": "CONCEPT",
+      "description": "A property of code that can be safely executed by multiple concurrent threads; const helps distinguish reads from writes, which is critical to writing thread-safe code."
+    },
+    {
+      "name": "C",
+      "type": "PRODUCT",
+      "description": "A programming language where the tradition of using post-increment developed, especially in for loops."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Preincrement And Predecrement",
+      "description": "The Google C++ Style Guide recommends using prefix increment/decrement unless postfix semantics are explicitly needed.",
+      "weight": 9
+    },
+    {
+      "source": "Preincrement And Predecrement",
+      "target": "Postfix Increment And Decrement",
+      "description": "Prefix increment/decrement is preferred because it is more readable and never less efficient than postfix.",
+      "weight": 8
+    },
+    {
+      "source": "C",
+      "target": "Postfix Increment And Decrement",
+      "description": "The tradition of using post-increment even when the expression value is unused developed in C, especially in for loops.",
+      "weight": 6
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Const Keyword",
+      "description": "The Google C++ Style Guide strongly recommends using const in APIs wherever it is meaningful and accurate.",
+      "weight": 10
+    },
+    {
+      "source": "Const Keyword",
+      "target": "Thread Safety",
+      "description": "const helps distinguish reads from writes, which is critical to writing thread-safe code.",
+      "weight": 8
+    },
+    {
+      "source": "Const Keyword",
+      "target": "Constexpr",
+      "description": "constexpr is recommended as a better choice than const for uses that require true compile-time constants.",
+      "weight": 7
+    },
+    {
+      "source": "Const Keyword",
+      "target": "Const_cast",
+      "description": "const_cast is the mechanism used to remove the const qualifier that const imposes.",
+      "weight": 6
+    },
+    {
+      "source": "Google",
+      "target": "Google C++ Style Guide",
+      "description": "Google publishes and enforces the Google C++ Style Guide as its C++ coding standard.",
+      "weight": 9
+    }
+  ]
+}

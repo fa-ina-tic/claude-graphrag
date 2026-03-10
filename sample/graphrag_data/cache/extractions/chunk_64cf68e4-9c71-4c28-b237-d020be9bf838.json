@@ -1,0 +1,168 @@
+{
+  "chunk_id": "64cf68e4-9c71-4c28-b237-d020be9bf838",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Nullptr",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used for null pointer values, providing type safety. It should be used for pointers instead of the integer literal 0."
+    },
+    {
+      "name": "Null Character",
+      "type": "CONCEPT",
+      "description": "The character with value zero, represented in C++ as '\\0'. Using this instead of the integer 0 makes the code more readable."
+    },
+    {
+      "name": "Sizeof",
+      "type": "CONCEPT",
+      "description": "A C++ operator that returns the size in bytes of a type or variable. The style guide prefers sizeof(varname) over sizeof(type) so the size automatically updates if the variable's type changes."
+    },
+    {
+      "name": "Type Deduction",
+      "type": "CONCEPT",
+      "description": "A C++ feature allowing the compiler to deduce the type of a variable or return value rather than the programmer spelling it out explicitly. It should be used only if it makes code clearer or safer, not merely for convenience."
+    },
+    {
+      "name": "Auto",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used in variable declarations and function return types to trigger compiler type deduction. It can be qualified with const and used as part of pointer or reference types."
+    },
+    {
+      "name": "Decltype",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used to query the type of an expression. When used as decltype(auto), it deduces a type by applying decltype to the initializer expression."
+    },
+    {
+      "name": "Function Template Argument Deduction",
+      "type": "CONCEPT",
+      "description": "A C++ mechanism by which the compiler deduces template type arguments from the types of function arguments, allowing function templates to be called without explicit template argument specification."
+    },
+    {
+      "name": "Lambda Expression",
+      "type": "CONCEPT",
+      "description": "An anonymous function object in C++ whose return type can be deduced by omitting the return type, and whose parameters can use auto for generic lambdas."
+    },
+    {
+      "name": "Generic Lambda",
+      "type": "CONCEPT",
+      "description": "A C++ lambda whose call operator is a function template, achieved by using auto in place of one or more parameter types, allowing it to accept arguments of different types."
+    },
+    {
+      "name": "Lambda Init Capture",
+      "type": "CONCEPT",
+      "description": "A C++ lambda capture feature that allows declaring wholly new variables with explicit initializers inside a lambda capture list, with types deduced using auto rules."
+    },
+    {
+      "name": "Structured Binding",
+      "type": "CONCEPT",
+      "description": "A C++17 feature that allows declaring named bindings for individual elements of a tuple, struct, or array in a single declaration, providing readability improvements over unnamed aggregates."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide produced by Google covering rules for nullptr, sizeof, type deduction, and the auto keyword in C++ code."
+    },
+    {
+      "name": "C++",
+      "type": "PRODUCT",
+      "description": "A general-purpose programming language supporting type deduction contexts including auto variable declarations, function template argument deduction, lambda return type deduction, generic lambdas, and structured bindings."
+    },
+    {
+      "name": "C++17",
+      "type": "CONCEPT",
+      "description": "A major revision of the C++ standard that introduced features such as using auto as a non-type template argument, class template argument deduction, and structured bindings."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Nullptr",
+      "description": "The Google C++ Style Guide requires using nullptr for pointers instead of the integer literal 0 for type safety.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Null Character",
+      "description": "The Google C++ Style Guide requires using '\\0' for the null character instead of the integer literal 0.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Sizeof",
+      "description": "The Google C++ Style Guide prefers sizeof(varname) over sizeof(type) to ensure sizes automatically reflect variable type changes.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Type Deduction",
+      "description": "The Google C++ Style Guide permits type deduction only when it makes code clearer or safer, not merely to avoid writing explicit types.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Auto",
+      "description": "The Google C++ Style Guide provides rules for using the auto keyword in variable declarations and other type deduction contexts.",
+      "weight": 9
+    },
+    {
+      "source": "Type Deduction",
+      "target": "Auto",
+      "description": "The auto keyword is the primary mechanism for triggering type deduction in C++ variable declarations.",
+      "weight": 9
+    },
+    {
+      "source": "Type Deduction",
+      "target": "Decltype",
+      "description": "Decltype(auto) is a variant of type deduction that applies decltype rules to the initializer to determine the deduced type.",
+      "weight": 8
+    },
+    {
+      "source": "Type Deduction",
+      "target": "Function Template Argument Deduction",
+      "description": "Function template argument deduction is one of the several contexts in C++ where types are deduced by the compiler.",
+      "weight": 8
+    },
+    {
+      "source": "Type Deduction",
+      "target": "Lambda Expression",
+      "description": "Lambda return type deduction is one of the type deduction contexts, triggered by omitting the return type from a lambda.",
+      "weight": 7
+    },
+    {
+      "source": "Type Deduction",
+      "target": "Lambda Init Capture",
+      "description": "Lambda init captures use auto deduction rules to determine the types of the newly declared variables in the capture list.",
+      "weight": 7
+    },
+    {
+      "source": "Type Deduction",
+      "target": "Structured Binding",
+      "description": "Structured binding declarations are one of the type deduction contexts in C++ where the compiler determines element types.",
+      "weight": 7
+    },
+    {
+      "source": "Lambda Expression",
+      "target": "Generic Lambda",
+      "description": "A generic lambda is a lambda expression where auto is used in place of one or more parameter types, making the call operator a function template.",
+      "weight": 8
+    },
+    {
+      "source": "Auto",
+      "target": "C++17",
+      "description": "Since C++17, auto can be used as a non-type template argument in addition to its earlier uses in variable declarations and return types.",
+      "weight": 6
+    },
+    {
+      "source": "Structured Binding",
+      "target": "C++17",
+      "description": "Structured bindings are a feature introduced in C++17 that allow named bindings for elements of tuples, structs, and arrays.",
+      "weight": 8
+    },
+    {
+      "source": "C++",
+      "target": "Type Deduction",
+      "description": "C++ allows or requires type deduction in several contexts including function templates, auto variables, lambda return types, generic lambdas, and structured bindings.",
+      "weight": 9
+    }
+  ]
+}

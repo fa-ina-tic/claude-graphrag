@@ -1,0 +1,85 @@
+{
+  "chunk_id": "d1660e74-87a1-4141-9cf7-34e1ed2c0a73",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Forward Declarations",
+      "type": "CONCEPT",
+      "description": "A C++ technique declaring entities without definitions that can save compile time and recompilation, but can also hide dependencies, break with library changes, prevent API-compatible changes by header owners, yield undefined behavior when used with namespace std::, and silently change code meaning if substituted for #includes."
+    },
+    {
+      "name": "Header Files",
+      "type": "CONCEPT",
+      "description": "Files included in C++ compilation that should be included directly rather than replaced by forward declarations; defining functions in header files is advised only when the definition is short, with longer bodies placed in .cc files."
+    },
+    {
+      "name": "Defining Functions In Header Files",
+      "type": "CONCEPT",
+      "description": "A practice where function definitions are placed in header files at the point of declaration. Recommended only for short definitions (10 lines or fewer); longer function bodies should go in .cc files unless required by performance or technical reasons. Definitions must be ODR-safe with the inline specifier."
+    },
+    {
+      "name": "Inline Functions",
+      "type": "CONCEPT",
+      "description": "Functions defined in header files, sometimes called inline functions. The term is overloaded, referring to textually inline definitions, functions expandable inline by the compiler, and ODR-safe entities that do not violate the One Definition Rule."
+    },
+    {
+      "name": "One Definition Rule",
+      "type": "CONCEPT",
+      "description": "A C++ rule (ODR) that entities must not be defined more than once across translation units. Functions defined in header files must be ODR-safe, often requiring the inline keyword."
+    },
+    {
+      "name": "Namespace Std",
+      "type": "CONCEPT",
+      "description": "The standard C++ namespace from which forward declaring symbols yields undefined behavior."
+    },
+    {
+      "name": "Odr-safe",
+      "type": "CONCEPT",
+      "description": "A property of C++ entities that do not violate the One Definition Rule, often requiring the inline specifier for things defined in header files."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Forward Declarations",
+      "target": "Header Files",
+      "description": "Forward declarations can substitute for #includes of header files, but the Style Guide advises against this because they can hide dependencies, break with library changes, and silently change code meaning.",
+      "weight": 8
+    },
+    {
+      "source": "Forward Declarations",
+      "target": "Namespace Std",
+      "description": "Forward declaring symbols from namespace std:: yields undefined behavior and is explicitly discouraged.",
+      "weight": 8
+    },
+    {
+      "source": "Defining Functions In Header Files",
+      "target": "Inline Functions",
+      "description": "Functions defined in header files are sometimes referred to as inline functions, an overloaded term covering textual inlining, compiler inline expansion, and ODR-safe definitions.",
+      "weight": 8
+    },
+    {
+      "source": "Defining Functions In Header Files",
+      "target": "One Definition Rule",
+      "description": "Definitions in header files must be ODR-safe and often require the inline specifier to not violate the One Definition Rule.",
+      "weight": 9
+    },
+    {
+      "source": "Inline Functions",
+      "target": "Odr-safe",
+      "description": "Inline functions defined in header files must be ODR-safe, not violating the One Definition Rule.",
+      "weight": 8
+    },
+    {
+      "source": "One Definition Rule",
+      "target": "Odr-safe",
+      "description": "ODR-safe is the property of complying with the One Definition Rule, often achieved by using the inline specifier on header-defined functions.",
+      "weight": 9
+    },
+    {
+      "source": "Header Files",
+      "target": "Defining Functions In Header Files",
+      "description": "The Style Guide provides rules for when it is appropriate to define functions within header files, recommending it only for short definitions.",
+      "weight": 8
+    }
+  ]
+}

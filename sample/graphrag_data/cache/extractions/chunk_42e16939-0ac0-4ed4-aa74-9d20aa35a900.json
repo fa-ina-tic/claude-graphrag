@@ -1,0 +1,140 @@
+{
+  "chunk_id": "42e16939-0ac0-4ed4-aa74-9d20aa35a900",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Implicit Conversion",
+      "type": "CONCEPT",
+      "description": "A C++ feature where an object of one type is used where another is expected. It can cause call-site ambiguities when types provide bidirectional implicit conversions or when a single type has both an implicit constructor and a type conversion operator."
+    },
+    {
+      "name": "List Initialization",
+      "type": "CONCEPT",
+      "description": "A C++ syntax for initializing objects with a brace-enclosed list. It can suffer from the same ambiguity problems as implicit conversions if the destination type is implicit, especially for single-element lists."
+    },
+    {
+      "name": "Explicit Keyword",
+      "type": "CONCEPT",
+      "description": "A C++ keyword that must be applied to type conversion operators and single-argument constructors to prevent their use as implicit conversions. Exceptions include copy and move constructors, which should not be marked explicit."
+    },
+    {
+      "name": "Copy Constructor",
+      "type": "CONCEPT",
+      "description": "A C++ constructor that initializes an object as a copy of another. It should not be marked explicit because it does not perform type conversion. It is part of the copy operations that classes must clearly declare or delete."
+    },
+    {
+      "name": "Move Constructor",
+      "type": "CONCEPT",
+      "description": "A C++ constructor that initializes an object by transferring resources from a temporary (rvalue). It should not be marked explicit and is part of the move operations a class may declare."
+    },
+    {
+      "name": "Copyable Type",
+      "type": "CONCEPT",
+      "description": "A C++ type that can be initialized or assigned from any other object of the same type, without changing the source value. A class's public API must clearly indicate whether it is copyable."
+    },
+    {
+      "name": "Movable Type",
+      "type": "CONCEPT",
+      "description": "A C++ type that can be initialized and assigned from temporaries (rvalue references). It is a broader category than copyable types; all copyable types are also movable by definition."
+    },
+    {
+      "name": "Std::unique_ptr",
+      "type": "PRODUCT",
+      "description": "A C++ standard library smart pointer that is movable but not copyable, because the source must be modified (set to null) during the move operation."
+    },
+    {
+      "name": "Std::string",
+      "type": "PRODUCT",
+      "description": "A C++ standard library string type that is both copyable and movable. Its move operation is less expensive than its copy operation."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A comprehensive coding standards document produced by Google that governs C++ development practices, including rules for implicit conversions, explicit keyword usage, and copyable/movable types."
+    },
+    {
+      "name": "Copy-assignment Operator",
+      "type": "CONCEPT",
+      "description": "A C++ operator that defines how an object is assigned from another object of the same type. Together with the copy constructor it defines the copy behavior for user-defined types."
+    },
+    {
+      "name": "Move-assignment Operator",
+      "type": "CONCEPT",
+      "description": "A C++ operator that defines how an object is assigned from a temporary. Together with the move constructor it defines the move behavior for user-defined types."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Implicit Conversion",
+      "target": "List Initialization",
+      "description": "List initialization with a single element can suffer from the same ambiguity problems as implicit conversions when the destination type is implicit.",
+      "weight": 7
+    },
+    {
+      "source": "Explicit Keyword",
+      "target": "Copy Constructor",
+      "description": "Copy constructors are an exception to the explicit keyword rule; they should not be marked explicit because they do not perform type conversion.",
+      "weight": 8
+    },
+    {
+      "source": "Explicit Keyword",
+      "target": "Move Constructor",
+      "description": "Move constructors are an exception to the explicit keyword rule; they should not be marked explicit because they do not perform type conversion.",
+      "weight": 8
+    },
+    {
+      "source": "Copyable Type",
+      "target": "Movable Type",
+      "description": "All copyable types are also movable by definition, since a copyable type can be initialized or assigned from any object of the same type, including temporaries.",
+      "weight": 8
+    },
+    {
+      "source": "Std::unique_ptr",
+      "target": "Movable Type",
+      "description": "std::unique_ptr is an example of a movable but not copyable type, because the source is modified during the move.",
+      "weight": 7
+    },
+    {
+      "source": "Std::string",
+      "target": "Copyable Type",
+      "description": "std::string is an example of a type that is both copyable and movable, with the move operation being less expensive than copy.",
+      "weight": 6
+    },
+    {
+      "source": "Std::string",
+      "target": "Movable Type",
+      "description": "std::string supports both copy and move operations, with a dedicated move operation that is less expensive than copying.",
+      "weight": 6
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Explicit Keyword",
+      "description": "The Google C++ Style Guide requires that type conversion operators and single-argument constructors be marked explicit, with exceptions for copy and move constructors.",
+      "weight": 9
+    },
+    {
+      "source": "Copyable Type",
+      "target": "Copy Constructor",
+      "description": "Copy behavior for a user-defined copyable type is defined by the copy constructor and the copy-assignment operator.",
+      "weight": 9
+    },
+    {
+      "source": "Movable Type",
+      "target": "Move Constructor",
+      "description": "Move behavior for a user-defined movable type is defined by the move constructor and the move-assignment operator if they exist.",
+      "weight": 9
+    },
+    {
+      "source": "Copyable Type",
+      "target": "Copy-assignment Operator",
+      "description": "The copy-assignment operator, together with the copy constructor, defines the copy behavior for user-defined types.",
+      "weight": 9
+    },
+    {
+      "source": "Movable Type",
+      "target": "Move-assignment Operator",
+      "description": "The move-assignment operator, together with the move constructor, defines the move behavior for user-defined movable types.",
+      "weight": 9
+    }
+  ]
+}

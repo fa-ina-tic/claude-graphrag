@@ -1,0 +1,90 @@
+{
+  "chunk_id": "c11b074a-48b1-4451-85b7-94750dba302d",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ produced by Google. It provides detailed guidance on choosing names that are descriptive, appropriately scoped, and use abbreviations judiciously."
+    },
+    {
+      "name": "Naming Conventions",
+      "type": "CONCEPT",
+      "description": "Rules governing how identifiers are named in C++ code. The guide emphasizes proportional descriptiveness relative to scope of visibility, avoidance of unknown abbreviations, and clarity for new readers."
+    },
+    {
+      "name": "Abbreviations",
+      "type": "CONCEPT",
+      "description": "Shortened forms of words or phrases used in identifiers. The style guide discourages abbreviations unknown outside the project, prohibits deleting internal letters, and allows well-known abbreviations listed in Wikipedia."
+    },
+    {
+      "name": "Wikipedia",
+      "type": "ORGANIZATION",
+      "description": "An online encyclopedia referenced by the style guide as a benchmark for whether an abbreviation is sufficiently well-known to be acceptable."
+    },
+    {
+      "name": "Absl::Status",
+      "type": "PRODUCT",
+      "description": "A type from the Abseil C++ library with a dedicated documentation page. Used in the style guide as an example of a 'vocabulary name' that has explicit long-form documentation."
+    },
+    {
+      "name": "Abseil",
+      "type": "PRODUCT",
+      "description": "An open-source C++ library collection by Google. Its absl::Status type is cited in the style guide as an example of a well-documented vocabulary name."
+    },
+    {
+      "name": "Vocabulary Names",
+      "type": "CONCEPT",
+      "description": "A small set of widely reused short or abbreviated names whose full meaning comes from explicit documentation rather than from the name itself. Examples include absl::Status."
+    },
+    {
+      "name": "Absl::Okstatus",
+      "type": "PRODUCT",
+      "description": "A function or value from the Abseil library representing a successful status. Used in a code example in the style guide."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Naming Conventions",
+      "description": "The Google C++ Style Guide provides detailed naming conventions including rules about abbreviations and descriptiveness proportional to scope.",
+      "weight": 10
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Abbreviations",
+      "description": "The Google C++ Style Guide discourages the use of abbreviations unknown outside the project and prohibits deleting internal letters from words.",
+      "weight": 8
+    },
+    {
+      "source": "Abbreviations",
+      "target": "Wikipedia",
+      "description": "The style guide uses Wikipedia as a benchmark to determine if an abbreviation is well-known enough to be acceptable.",
+      "weight": 6
+    },
+    {
+      "source": "Abseil",
+      "target": "Absl::Status",
+      "description": "absl::Status is a type provided by the Abseil C++ library and is documented in a dedicated devguide page.",
+      "weight": 9
+    },
+    {
+      "source": "Absl::Status",
+      "target": "Vocabulary Names",
+      "description": "absl::Status is cited as an example of a vocabulary name whose meaning relies on explicit long-form documentation.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Vocabulary Names",
+      "description": "The style guide introduces the concept of vocabulary names and advises getting additional design review when defining new ones.",
+      "weight": 7
+    },
+    {
+      "source": "Abseil",
+      "target": "Absl::Okstatus",
+      "description": "absl::OkStatus is a function from the Abseil library used in a style guide code example.",
+      "weight": 6
+    }
+  ]
+}

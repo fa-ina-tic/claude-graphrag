@@ -1,0 +1,107 @@
+{
+  "chunk_id": "eeb7d413-d5cd-4cc8-9ef4-8578f6f4e3ce",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Lambda Expressions",
+      "type": "CONCEPT",
+      "description": "Anonymous function objects in C++ governed by specific usage rules. The guide recommends preferring explicit captures when lambdas may escape scope, and discourages long or complex lambdas."
+    },
+    {
+      "name": "Init Captures",
+      "type": "CONCEPT",
+      "description": "Generalized lambda captures with explicit initializers that inherently rely on type deduction. They lack a visible type declaration, making declarations difficult to recognize."
+    },
+    {
+      "name": "Auto",
+      "type": "CONCEPT",
+      "description": "A C++ type deduction keyword. Init captures suffer from the same drawbacks as auto, with the additional problem that the syntax does not cue the reader that deduction is taking place."
+    },
+    {
+      "name": "Explicit Captures",
+      "type": "CONCEPT",
+      "description": "Lambda capture mode in which each captured variable is listed by name. Preferred when the lambda may escape the current scope to avoid dangling-pointer bugs."
+    },
+    {
+      "name": "Default Capture By Reference",
+      "type": "CONCEPT",
+      "description": "Lambda capture mode using [&] that implicitly captures all referenced variables by reference. Should only be used when the lambda lifetime is obviously shorter than any potential captures."
+    },
+    {
+      "name": "Default Capture By Value",
+      "type": "CONCEPT",
+      "description": "Lambda capture mode using [=] that implicitly captures referenced variables by value. Should only be used for short lambdas where the set of captured variables is obvious at a glance."
+    },
+    {
+      "name": "Foo",
+      "type": "CONCEPT",
+      "description": "A placeholder class name used in example code to illustrate the dangers of default capture by reference in lambdas that may outlive the captured references."
+    },
+    {
+      "name": "Frobnicate",
+      "type": "CONCEPT",
+      "description": "A placeholder function name used in examples to demonstrate how explicit vs. default captures affect clarity and safety of lambda expressions."
+    },
+    {
+      "name": "Type Deduction",
+      "type": "CONCEPT",
+      "description": "The compiler mechanism for inferring types from expressions. Init captures rely on type deduction without cueing the reader, which is a notable drawback."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Init Captures",
+      "target": "Auto",
+      "description": "Init captures rely on type deduction and suffer from the same drawbacks as auto, with the added issue that the syntax does not signal deduction to the reader.",
+      "weight": 8
+    },
+    {
+      "source": "Init Captures",
+      "target": "Type Deduction",
+      "description": "Init captures inherently rely on type deduction, making variable declarations difficult to recognize.",
+      "weight": 8
+    },
+    {
+      "source": "Lambda Expressions",
+      "target": "Explicit Captures",
+      "description": "The style guide recommends preferring explicit captures when the lambda may escape the current scope.",
+      "weight": 9
+    },
+    {
+      "source": "Lambda Expressions",
+      "target": "Default Capture By Reference",
+      "description": "Default capture by reference should only be used when the lambda lifetime is obviously shorter than any potential captures.",
+      "weight": 8
+    },
+    {
+      "source": "Lambda Expressions",
+      "target": "Default Capture By Value",
+      "description": "Default capture by value should only be used for short lambdas where the captured variables are obvious at a glance.",
+      "weight": 8
+    },
+    {
+      "source": "Lambda Expressions",
+      "target": "Foo",
+      "description": "The Foo class is used as an example object whose reference may be invalidated if a lambda outlives it.",
+      "weight": 4
+    },
+    {
+      "source": "Lambda Expressions",
+      "target": "Frobnicate",
+      "description": "Frobnicate is used as an example function to illustrate the difference between explicit and default lambda captures.",
+      "weight": 4
+    },
+    {
+      "source": "Explicit Captures",
+      "target": "Default Capture By Reference",
+      "description": "Explicit captures are preferred over default capture by reference when there is any ambiguity about the lambda's lifetime relative to its captures.",
+      "weight": 7
+    },
+    {
+      "source": "Default Capture By Value",
+      "target": "Default Capture By Reference",
+      "description": "Default capture by value is distinguished from default capture by reference; the former is for short lambdas with obvious captures, the latter only when lifetime is clearly shorter.",
+      "weight": 6
+    }
+  ]
+}

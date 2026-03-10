@@ -1,0 +1,142 @@
+{
+  "chunk_id": "9f05e3e2-24f4-49d5-b70f-dce02069aeab",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Constexpr",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used to declare variables, functions, and constructors as constant expressions evaluated at compile or link time. It enables definition of constants with floating-point expressions, user-defined types, and function calls, and is recommended for specifying true constants and the functions that support them."
+    },
+    {
+      "name": "Constinit",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used to ensure constant initialization for non-constant variables. It guarantees that a variable is initialized at compile time even if it is not itself a constant."
+    },
+    {
+      "name": "Consteval",
+      "type": "CONCEPT",
+      "description": "A C++ keyword that restricts a function's use to compile time only, preventing it from being invoked at runtime. It may be used for code that must not run at runtime."
+    },
+    {
+      "name": "Integer Types",
+      "type": "CONCEPT",
+      "description": "Built-in C++ numeric types for representing whole numbers, including int, short, long, and long long. Their sizes vary by platform and compiler, and the style guide recommends using exact-width types from stdint.h when a specific size is required."
+    },
+    {
+      "name": "Int",
+      "type": "CONCEPT",
+      "description": "The only built-in C++ integer type recommended for general use in the Google C++ Style Guide. It should be assumed to be at least 32 bits, and is used for things like loop counters where values are known not to be too large."
+    },
+    {
+      "name": "Stdint.h",
+      "type": "PRODUCT",
+      "description": "A standard C/C++ library header that defines exact-width integer types such as int16_t, uint32_t, and int64_t. It is recommended for use whenever a guaranteed integer size is needed."
+    },
+    {
+      "name": "Int16_T",
+      "type": "CONCEPT",
+      "description": "An exact-width integer type defined in stdint.h that guarantees a 16-bit signed integer. It is preferred over built-in types like short when a specific size is required."
+    },
+    {
+      "name": "Int64_T",
+      "type": "CONCEPT",
+      "description": "An exact-width 64-bit signed integer type defined in stdint.h, recommended when a value could be greater than or equal to 2^31 or when a 64-bit type is explicitly needed."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide produced by Google that provides rules and recommendations for writing C++ code. It covers topics including use of constexpr, integer types, and standard library features."
+    },
+    {
+      "name": "C++",
+      "type": "PRODUCT",
+      "description": "A general-purpose programming language that does not specify exact sizes for integer types like int. The language supports keywords such as constexpr, constinit, and consteval for compile-time computations."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Constinit",
+      "target": "Constexpr",
+      "description": "Constinit is recommended alongside constexpr: constinit ensures constant initialization for non-constant variables while constexpr is used for true compile-time constants.",
+      "weight": 6
+    },
+    {
+      "source": "Constexpr",
+      "target": "Consteval",
+      "description": "Consteval is related to constexpr in that both restrict function evaluation to compile time, but consteval is stricter, forbidding runtime invocation entirely.",
+      "weight": 7
+    },
+    {
+      "source": "Constexpr",
+      "target": "Integer Types",
+      "description": "The guide recommends using constexpr to define integer constants as part of a broader discussion of integer type usage in C++.",
+      "weight": 4
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Constexpr",
+      "description": "The Google C++ Style Guide recommends using constexpr to specify true constants and the functions that support their definitions.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Constinit",
+      "description": "The Google C++ Style Guide recommends using constinit to ensure constant initialization for non-constant variables.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Consteval",
+      "description": "The Google C++ Style Guide states that consteval may be used for code that must not be invoked at runtime.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Integer Types",
+      "description": "The Google C++ Style Guide provides rules on which integer types to use, recommending int for general use and exact-width types from stdint.h for size-specific needs.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Int",
+      "description": "The Google C++ Style Guide states that of the built-in C++ integer types, only int should be used for general purposes.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Stdint.h",
+      "description": "The Google C++ Style Guide recommends always using exact-width types from stdint.h in preference to built-in types like short or unsigned long long.",
+      "weight": 9
+    },
+    {
+      "source": "Stdint.h",
+      "target": "Int16_T",
+      "description": "Stdint.h defines the exact-width type int16_t, which guarantees a 16-bit signed integer.",
+      "weight": 9
+    },
+    {
+      "source": "Stdint.h",
+      "target": "Int64_T",
+      "description": "Stdint.h defines the exact-width type int64_t, which guarantees a 64-bit signed integer.",
+      "weight": 9
+    },
+    {
+      "source": "Int64_T",
+      "target": "Int",
+      "description": "Int64_T is recommended over int when values could exceed 2^31, serving as a larger alternative to the standard int type.",
+      "weight": 7
+    },
+    {
+      "source": "C++",
+      "target": "Integer Types",
+      "description": "C++ defines built-in integer types whose sizes vary by compiler and architecture, which motivates the use of exact-width types from stdint.h.",
+      "weight": 8
+    },
+    {
+      "source": "C++",
+      "target": "Constexpr",
+      "description": "Constexpr is a keyword in C++ that enables compile-time constant evaluation of variables, functions, and constructors.",
+      "weight": 9
+    }
+  ]
+}

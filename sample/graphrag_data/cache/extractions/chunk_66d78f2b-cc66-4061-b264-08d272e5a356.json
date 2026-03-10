@@ -1,0 +1,118 @@
+{
+  "chunk_id": "66d78f2b-cc66-4061-b264-08d272e5a356",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Thread Local Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable declared with the thread_local specifier. Each thread accesses its own separate instance. thread_local variables are like static storage duration variables in many respects but must be initialized separately for each thread."
+    },
+    {
+      "name": "Constinit",
+      "type": "CONCEPT",
+      "description": "A C++ specifier enforcing compile-time constant initialization. thread_local variables at class or namespace scope must be annotated with constinit (or constexpr) to enforce constant initialization."
+    },
+    {
+      "name": "Static Storage Duration Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable that lives from initialization until program end. thread_local variables are similar in many respects, but must be initialized separately per thread rather than once at program startup."
+    },
+    {
+      "name": "Destructor",
+      "type": "CONCEPT",
+      "description": "A special C++ member function invoked when an object is destroyed. thread_local variables will be destroyed in reverse order of initialization during thread shutdown, and complex destructors risk use-after-free bugs."
+    },
+    {
+      "name": "Use-After-Free",
+      "type": "CONCEPT",
+      "description": "A class of C++ memory safety bugs caused by accessing memory after it has been freed or after the object's lifetime has ended. thread_local variables with complex destructors risk use-after-free during thread exit."
+    },
+    {
+      "name": "Thread",
+      "type": "CONCEPT",
+      "description": "A concurrent execution unit in a C++ program. thread_local variables provide thread-safe data access because only one thread can ordinarily access its own thread_local instance."
+    },
+    {
+      "name": "Race Condition",
+      "type": "CONCEPT",
+      "description": "A concurrency bug where the outcome depends on the timing of thread execution. Thread-local data is inherently safe from races because only one thread can ordinarily access it."
+    },
+    {
+      "name": "Global Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable with program-wide scope. thread_local variables are effectively global variables and share all the drawbacks of global variables other than lack of thread-safety."
+    },
+    {
+      "name": "Data Member",
+      "type": "CONCEPT",
+      "description": "A variable that is a member of a C++ class. Data members cannot be thread_local unless they are also static."
+    },
+    {
+      "name": "Namespace",
+      "type": "CONCEPT",
+      "description": "A C++ language construct grouping declarations under a named scope. thread_local variables can be declared at namespace scope but must be initialized with a compile-time constant."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Thread Local Variable",
+      "target": "Static Storage Duration Variable",
+      "description": "thread_local variables are much like static storage duration variables but must be initialized separately for each thread.",
+      "weight": 8
+    },
+    {
+      "source": "Thread Local Variable",
+      "target": "Constinit",
+      "description": "thread_local variables at class or namespace scope must be annotated with constinit (or constexpr) to enforce constant initialization.",
+      "weight": 10
+    },
+    {
+      "source": "Thread Local Variable",
+      "target": "Destructor",
+      "description": "thread_local variables will be destroyed in the opposite order of their initialization during thread shutdown, risking use-after-free bugs.",
+      "weight": 9
+    },
+    {
+      "source": "Thread Local Variable",
+      "target": "Use-After-Free",
+      "description": "thread_local variables with complex destructors risk use-after-free bugs during thread exit if their destructor refers to an already-destroyed thread_local.",
+      "weight": 9
+    },
+    {
+      "source": "Thread Local Variable",
+      "target": "Race Condition",
+      "description": "Thread-local data is inherently safe from races because only one thread can ordinarily access its own instance.",
+      "weight": 8
+    },
+    {
+      "source": "Thread Local Variable",
+      "target": "Global Variable",
+      "description": "thread_local variables are effectively global variables and share all the drawbacks of global variables other than lack of thread-safety.",
+      "weight": 8
+    },
+    {
+      "source": "Thread Local Variable",
+      "target": "Thread",
+      "description": "thread_local variables create a separate instance per thread, so accessing them from different threads accesses different objects.",
+      "weight": 10
+    },
+    {
+      "source": "Data Member",
+      "target": "Thread Local Variable",
+      "description": "Data members cannot be thread_local unless they are also declared static.",
+      "weight": 8
+    },
+    {
+      "source": "Thread Local Variable",
+      "target": "Namespace",
+      "description": "thread_local variables can be declared at namespace scope but require constinit initialization.",
+      "weight": 7
+    },
+    {
+      "source": "Destructor",
+      "target": "Use-After-Free",
+      "description": "Complex destructors in thread_local variables can trigger use-after-free bugs when referring to already-destroyed thread_local objects.",
+      "weight": 9
+    }
+  ]
+}

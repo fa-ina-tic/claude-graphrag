@@ -1,0 +1,106 @@
+{
+  "chunk_id": "76693d42-f07c-4cca-b40f-4a1385aba27c",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Noexcept Specifier",
+      "type": "CONCEPT",
+      "description": "A C++ specifier that declares a function will not throw exceptions; the guide recommends keeping its conditions simple and preferring unconditional noexcept over complex conditional clauses."
+    },
+    {
+      "name": "Absl::default_allocator_is_nothrow",
+      "type": "PRODUCT",
+      "description": "An Abseil library type trait used in conditional noexcept specifiers to determine whether standard default allocation can throw."
+    },
+    {
+      "name": "Run-Time Type Information",
+      "type": "CONCEPT",
+      "description": "A C++ mechanism (RTTI) that allows querying the class of an object at runtime using typeid or dynamic_cast; generally avoided in Google's style guide due to maintenance and design concerns."
+    },
+    {
+      "name": "Typeid",
+      "type": "CONCEPT",
+      "description": "A C++ operator used to query the type of an object at runtime; part of the RTTI mechanism that Google's style guide advises against using."
+    },
+    {
+      "name": "Dynamic_cast",
+      "type": "CONCEPT",
+      "description": "A C++ cast operator used for safe downcasting at runtime; part of RTTI and generally avoided by Google's style guide except in specific legitimate use cases."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "Google's C++ coding style guide that advises avoiding RTTI because it frequently signals a design problem and makes code harder to maintain."
+    },
+    {
+      "name": "Google",
+      "type": "ORGANIZATION",
+      "description": "A technology company whose C++ style guide discourages use of RTTI in production code while permitting it in unit tests."
+    },
+    {
+      "name": "Unit Tests",
+      "type": "CONCEPT",
+      "description": "Automated tests where RTTI use is permitted under Google's style guide, such as verifying dynamic types created by factory classes."
+    },
+    {
+      "name": "Factory Class",
+      "type": "CONCEPT",
+      "description": "A design pattern class whose tests may legitimately use RTTI to verify that newly created objects have the expected dynamic type."
+    },
+    {
+      "name": "Std::is_nothrow_move_constructible",
+      "type": "PRODUCT",
+      "description": "A C++ type trait used in conditional noexcept specifiers to determine whether a move-construction operation might throw."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Run-Time Type Information",
+      "target": "Typeid",
+      "description": "RTTI is implemented in C++ through the typeid operator, which queries an object's type at runtime.",
+      "weight": 9
+    },
+    {
+      "source": "Run-Time Type Information",
+      "target": "Dynamic_cast",
+      "description": "RTTI is implemented in C++ through dynamic_cast, which safely downcasts pointers at runtime.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Run-Time Type Information",
+      "description": "The Google C++ Style Guide advises avoiding RTTI because it often signals a design flaw and makes code harder to maintain.",
+      "weight": 10
+    },
+    {
+      "source": "Google",
+      "target": "Run-Time Type Information",
+      "description": "Google's coding policy discourages RTTI use in production code while permitting it in unit tests.",
+      "weight": 9
+    },
+    {
+      "source": "Run-Time Type Information",
+      "target": "Unit Tests",
+      "description": "RTTI is permitted in unit tests under Google's style guide, such as for verifying factory class output types.",
+      "weight": 7
+    },
+    {
+      "source": "Run-Time Type Information",
+      "target": "Factory Class",
+      "description": "RTTI is useful in tests of factory classes to verify the dynamic type of newly created objects.",
+      "weight": 6
+    },
+    {
+      "source": "Absl::default_allocator_is_nothrow",
+      "target": "Noexcept Specifier",
+      "description": "absl::default_allocator_is_nothrow is used in conditional noexcept specifiers to check whether allocation can throw.",
+      "weight": 7
+    },
+    {
+      "source": "Std::is_nothrow_move_constructible",
+      "target": "Noexcept Specifier",
+      "description": "std::is_nothrow_move_constructible is used in conditional noexcept specifiers to check whether move construction might throw.",
+      "weight": 7
+    }
+  ]
+}

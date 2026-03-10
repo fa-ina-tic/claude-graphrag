@@ -1,0 +1,101 @@
+{
+  "chunk_id": "46fa6959-f611-4a61-a1af-6ff2b9340877",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Internal Linkage",
+      "type": "CONCEPT",
+      "description": "A C++ mechanism restricting visibility of definitions to the file in which they are declared. Internal linkage is encouraged in .cc files for all code that does not need to be referenced elsewhere, and must not be used in .h files."
+    },
+    {
+      "name": "Unnamed Namespace",
+      "type": "CONCEPT",
+      "description": "A C++ namespace with no name that gives all declarations within it internal linkage. Unnamed namespaces should be formatted like named namespaces, with the namespace name left empty in the terminating comment."
+    },
+    {
+      "name": "Nonmember Function",
+      "type": "CONCEPT",
+      "description": "A C++ function that is not a member of any class. Nonmember functions should be placed in a namespace to avoid polluting the global namespace and should not depend on external variables."
+    },
+    {
+      "name": "Static Member Function",
+      "type": "CONCEPT",
+      "description": "A C++ function that is a member of a class but does not operate on a specific instance. Static methods of a class should generally be closely related to instances of the class or the class's static data."
+    },
+    {
+      "name": "Global Namespace",
+      "type": "CONCEPT",
+      "description": "The outermost namespace in C++ with no enclosing namespace. The style guide prefers placing nonmember functions in a namespace rather than the global namespace, and completely global functions should be used rarely."
+    },
+    {
+      "name": "Local Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable declared within a function or block scope. Local variables should be declared in the narrowest scope possible and initialized in the declaration to improve readability."
+    },
+    {
+      "name": "Header File",
+      "type": "CONCEPT",
+      "description": "A C++ .h file containing declarations shared across translation units. Internal linkage constructs must not appear in header files."
+    },
+    {
+      "name": "Namespace",
+      "type": "CONCEPT",
+      "description": "A C++ language construct grouping declarations under a named scope. Nonmember functions should nearly always exist in a namespace to avoid polluting the global namespace."
+    },
+    {
+      "name": "Class",
+      "type": "CONCEPT",
+      "description": "A C++ user-defined type combining data and functions. The style guide warns against creating classes solely to group static members, as this is no different from giving names a common prefix."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Internal Linkage",
+      "target": "Unnamed Namespace",
+      "description": "Unnamed namespaces are one of the two mechanisms to give declarations internal linkage in .cc files.",
+      "weight": 9
+    },
+    {
+      "source": "Internal Linkage",
+      "target": "Header File",
+      "description": "Internal linkage must not be used in header files.",
+      "weight": 9
+    },
+    {
+      "source": "Nonmember Function",
+      "target": "Namespace",
+      "description": "Nonmember functions should be placed in a namespace to avoid polluting the global namespace.",
+      "weight": 9
+    },
+    {
+      "source": "Nonmember Function",
+      "target": "Global Namespace",
+      "description": "Completely global nonmember functions should be used rarely; placing them in a namespace is preferred.",
+      "weight": 8
+    },
+    {
+      "source": "Nonmember Function",
+      "target": "Internal Linkage",
+      "description": "If a nonmember function is only needed in its .cc file, internal linkage should be used to limit its scope.",
+      "weight": 7
+    },
+    {
+      "source": "Static Member Function",
+      "target": "Class",
+      "description": "Static member functions should generally be closely related to instances of the class or the class's static data.",
+      "weight": 8
+    },
+    {
+      "source": "Class",
+      "target": "Static Member Function",
+      "description": "The style guide warns against creating classes solely to group static members, as this grouping is usually unnecessary.",
+      "weight": 7
+    },
+    {
+      "source": "Local Variable",
+      "target": "Namespace",
+      "description": "Local variables should be declared in the narrowest possible scope, contrasting with namespace-scope variables.",
+      "weight": 4
+    }
+  ]
+}

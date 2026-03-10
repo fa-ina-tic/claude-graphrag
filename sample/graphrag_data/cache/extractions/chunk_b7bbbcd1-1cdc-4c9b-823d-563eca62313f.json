@@ -1,0 +1,129 @@
+{
+  "chunk_id": "b7bbbcd1-1cdc-4c9b-823d-563eca62313f",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "C++ Exceptions",
+      "type": "CONCEPT",
+      "description": "A language feature in C++ that allows higher levels of an application to decide how to handle failures in deeply nested functions. They are used by most modern languages but are not used in Google's C++ codebase due to maintenance, debugging, and exception-safety concerns."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ used at Google that documents rules and recommendations, including the prohibition of C++ exceptions."
+    },
+    {
+      "name": "Python",
+      "type": "PRODUCT",
+      "description": "A modern programming language that uses exceptions as a standard error-handling mechanism."
+    },
+    {
+      "name": "Java",
+      "type": "PRODUCT",
+      "description": "A modern programming language that uses exceptions as a standard error-handling mechanism."
+    },
+    {
+      "name": "C++",
+      "type": "PRODUCT",
+      "description": "A systems programming language that supports exceptions, though their use is discouraged in Google's codebase."
+    },
+    {
+      "name": "Raii",
+      "type": "CONCEPT",
+      "description": "Resource Acquisition Is Initialization, a C++ programming idiom required alongside exception safety to manage resources correctly when exceptions are enabled."
+    },
+    {
+      "name": "Exception Safety",
+      "type": "CONCEPT",
+      "description": "A property of C++ code that ensures correct behavior when exceptions are thrown, requiring RAII and specific coding practices to achieve."
+    },
+    {
+      "name": "Error Codes",
+      "type": "CONCEPT",
+      "description": "An alternative error-handling mechanism to exceptions that involves returning status codes from functions; considered obscuring and error-prone bookkeeping compared to exceptions."
+    },
+    {
+      "name": "Factory Function",
+      "type": "CONCEPT",
+      "description": "A design pattern used as a workaround for constructors that need to signal failure, as an alternative to exceptions, but requires heap allocation."
+    },
+    {
+      "name": "Init() Method",
+      "type": "CONCEPT",
+      "description": "A method pattern used as a workaround for constructors that need to signal failure, as an alternative to exceptions, requiring a new 'invalid' state."
+    },
+    {
+      "name": "Google",
+      "type": "ORGANIZATION",
+      "description": "A technology company whose existing C++ codebase does not use exceptions, making the adoption of exception-using libraries comparatively difficult."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "C++ Exceptions",
+      "target": "Python",
+      "description": "C++ exceptions would make C++ more consistent with Python, which uses exceptions as a standard mechanism.",
+      "weight": 4
+    },
+    {
+      "source": "C++ Exceptions",
+      "target": "Java",
+      "description": "C++ exceptions would make C++ more consistent with Java, which uses exceptions as a standard mechanism.",
+      "weight": 4
+    },
+    {
+      "source": "C++ Exceptions",
+      "target": "C++",
+      "description": "C++ exceptions are a feature of the C++ language that Google's style guide prohibits in its codebase.",
+      "weight": 9
+    },
+    {
+      "source": "C++ Exceptions",
+      "target": "Exception Safety",
+      "description": "Using C++ exceptions requires exception safety guarantees throughout the call graph, including the use of RAII.",
+      "weight": 9
+    },
+    {
+      "source": "Exception Safety",
+      "target": "Raii",
+      "description": "Exception safety requires RAII as a foundational idiom to ensure correct resource management.",
+      "weight": 9
+    },
+    {
+      "source": "C++ Exceptions",
+      "target": "Error Codes",
+      "description": "Error codes are cited as an alternative to exceptions that avoids the control-flow complexity exceptions introduce.",
+      "weight": 7
+    },
+    {
+      "source": "C++ Exceptions",
+      "target": "Factory Function",
+      "description": "Factory functions are used to simulate constructor failure as an alternative when exceptions are not available.",
+      "weight": 6
+    },
+    {
+      "source": "C++ Exceptions",
+      "target": "Init() Method",
+      "description": "The Init() method pattern is used to simulate constructor failure as an alternative when exceptions are not available.",
+      "weight": 6
+    },
+    {
+      "source": "Google",
+      "target": "C++ Exceptions",
+      "description": "Google prohibits C++ exceptions in its codebase because most existing Google C++ code is not prepared to deal with exceptions.",
+      "weight": 10
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "C++ Exceptions",
+      "description": "The Google C++ Style Guide explicitly prohibits the use of C++ exceptions.",
+      "weight": 10
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Google",
+      "description": "The Google C++ Style Guide is the coding standard document maintained and enforced by Google.",
+      "weight": 9
+    }
+  ]
+}

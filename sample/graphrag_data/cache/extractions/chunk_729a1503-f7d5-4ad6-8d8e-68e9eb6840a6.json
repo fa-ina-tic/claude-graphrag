@@ -1,0 +1,101 @@
+{
+  "chunk_id": "729a1503-f7d5-4ad6-8d8e-68e9eb6840a6",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "C++",
+      "type": "PRODUCT",
+      "description": "A programming language whose version targeting is addressed by the Style Guide; code should currently target C++20 and must not use non-standard extensions."
+    },
+    {
+      "name": "C++20",
+      "type": "PRODUCT",
+      "description": "The version of the C++ standard that Google code should currently target according to the Style Guide. Use of C++23 features is not allowed."
+    },
+    {
+      "name": "C++23",
+      "type": "PRODUCT",
+      "description": "A version of the C++ standard whose features code should not use according to the current Google C++ Style Guide targeting policy."
+    },
+    {
+      "name": "C++17",
+      "type": "PRODUCT",
+      "description": "A version of the C++ standard whose features require consideration of portability to other environments before use in a project."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A style guide that specifies C++ version targeting (currently C++20), prohibits non-standard extensions, and provides rules for header file usage including self-contained headers."
+    },
+    {
+      "name": "Header Files",
+      "type": "CONCEPT",
+      "description": "Files with a .h extension that in general every .cc file should have associated. Correct use of header files can make a huge difference to readability, size, and performance of code. They should be self-contained, have header guards, and include all headers they need."
+    },
+    {
+      "name": "Self-contained Headers",
+      "type": "CONCEPT",
+      "description": "A requirement that header files compile on their own, have header guards, and include all other headers they need. Users and refactoring tools should not have to adhere to special conditions to include the header."
+    },
+    {
+      "name": "Header Guards",
+      "type": "CONCEPT",
+      "description": "Preprocessor directives required in all self-contained header files to ensure they compile independently and do not impose special conditions on inclusion."
+    },
+    {
+      "name": ".Inc Files",
+      "type": "CONCEPT",
+      "description": "Non-header files intended for inclusion at unusual locations (e.g., the middle of another file), named with the .inc extension. They may not use header guards or include prerequisites, and should be used sparingly."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "C++20",
+      "description": "The Style Guide specifies that code should currently target C++20 and will aggressively advance this target version over time.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "C++23",
+      "description": "The Style Guide prohibits use of C++23 features under the current version targeting policy.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "C++17",
+      "description": "The Style Guide advises considering portability to other environments before using C++17 features.",
+      "weight": 6
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Header Files",
+      "description": "The Style Guide provides rules for correct use of header files, which significantly affect code readability, size, and performance.",
+      "weight": 9
+    },
+    {
+      "source": "Header Files",
+      "target": "Self-contained Headers",
+      "description": "All header files are required to be self-contained, meaning they compile on their own and include all headers they depend on.",
+      "weight": 9
+    },
+    {
+      "source": "Self-contained Headers",
+      "target": "Header Guards",
+      "description": "Self-contained headers are required to have header guards to prevent multiple inclusion.",
+      "weight": 9
+    },
+    {
+      "source": "Header Files",
+      "target": ".Inc Files",
+      "description": "Files intended for inclusion at unusual locations should use the .inc extension rather than .h and are distinct from self-contained headers.",
+      "weight": 6
+    },
+    {
+      "source": "C++20",
+      "target": "C++17",
+      "description": "C++17 and C++20 are successive versions of the C++ standard both referenced in the Style Guide's portability guidance.",
+      "weight": 5
+    }
+  ]
+}

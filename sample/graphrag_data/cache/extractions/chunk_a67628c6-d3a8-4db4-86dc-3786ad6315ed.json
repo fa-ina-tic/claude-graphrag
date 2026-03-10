@@ -1,0 +1,113 @@
+{
+  "chunk_id": "a67628c6-d3a8-4db4-86dc-3786ad6315ed",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "A style guide published by Google that defines coding conventions for C++ programs, including formatting rules for looping and branching statements."
+    },
+    {
+      "name": "Looping And Branching Statements",
+      "type": "CONCEPT",
+      "description": "Control flow constructs in C++ including if, else, switch, while, do, and for statements. The style guide defines specific spacing, brace, and indentation rules for these constructs."
+    },
+    {
+      "name": "If Statement",
+      "type": "CONCEPT",
+      "description": "A C++ branching construct that conditionally executes a block of code. The style guide requires spaces before braces, no spaces inside parentheses, and controlled statements inside blocks."
+    },
+    {
+      "name": "Else Statement",
+      "type": "CONCEPT",
+      "description": "A C++ branching construct used after an if block to handle the alternative condition. The closing brace of the if block appears on a new line with else on the same line."
+    },
+    {
+      "name": "While Statement",
+      "type": "CONCEPT",
+      "description": "A C++ looping construct that repeats a block while a condition holds. The same formatting rules as if statements apply."
+    },
+    {
+      "name": "Do While Statement",
+      "type": "CONCEPT",
+      "description": "A C++ looping construct that executes a block and then checks the condition. The same formatting rules as if statements apply."
+    },
+    {
+      "name": "For Statement",
+      "type": "CONCEPT",
+      "description": "A C++ looping construct with an initializer, condition, and increment. Spaces are required between each semicolon and the next token inside the specifier."
+    },
+    {
+      "name": "Switch Statement",
+      "type": "CONCEPT",
+      "description": "A C++ branching construct referenced in the context of looping and branching statement formatting rules."
+    },
+    {
+      "name": "Curly Braces",
+      "type": "CONCEPT",
+      "description": "Delimiters used in C++ to define blocks of controlled statements. The style guide requires that controlled statements always be placed inside curly braces."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Looping And Branching Statements",
+      "description": "The Google C++ Style Guide defines explicit formatting rules for looping and branching statements.",
+      "weight": 9
+    },
+    {
+      "source": "Looping And Branching Statements",
+      "target": "If Statement",
+      "description": "If statements are one of the primary looping and branching constructs governed by the style guide rules.",
+      "weight": 8
+    },
+    {
+      "source": "Looping And Branching Statements",
+      "target": "Else Statement",
+      "description": "Else statements are part of the branching constructs covered by the formatting rules.",
+      "weight": 8
+    },
+    {
+      "source": "Looping And Branching Statements",
+      "target": "While Statement",
+      "description": "While statements are looping constructs whose formatting is governed by the same rules.",
+      "weight": 8
+    },
+    {
+      "source": "Looping And Branching Statements",
+      "target": "Do While Statement",
+      "description": "Do-while statements are looping constructs whose formatting is governed by the same rules.",
+      "weight": 8
+    },
+    {
+      "source": "Looping And Branching Statements",
+      "target": "For Statement",
+      "description": "For statements are looping constructs whose formatting is governed by the same rules.",
+      "weight": 8
+    },
+    {
+      "source": "Looping And Branching Statements",
+      "target": "Switch Statement",
+      "description": "Switch statements are branching constructs included in the looping and branching statement category.",
+      "weight": 7
+    },
+    {
+      "source": "If Statement",
+      "target": "Curly Braces",
+      "description": "The style guide requires that all controlled statements in if blocks be placed inside curly braces.",
+      "weight": 8
+    },
+    {
+      "source": "For Statement",
+      "target": "Curly Braces",
+      "description": "The style guide requires that controlled statements in for loops be placed inside curly braces.",
+      "weight": 8
+    },
+    {
+      "source": "While Statement",
+      "target": "Curly Braces",
+      "description": "The style guide requires that controlled statements in while loops be placed inside curly braces.",
+      "weight": 8
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "chunk_id": "75b72f59-d27b-411a-a1be-33c5a94ce2eb",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Inheritance",
+      "type": "CONCEPT",
+      "description": "An object-oriented programming mechanism where a sub-class includes all definitions of data and operations from a base class. Can be either interface inheritance (from a pure abstract base class) or implementation inheritance. The style guide recommends preferring composition over inheritance."
+    },
+    {
+      "name": "Interface Inheritance",
+      "type": "CONCEPT",
+      "description": "Inheritance from a pure abstract base class that has no state or defined methods. Used to programmatically enforce that a class exposes a particular API, with the compiler detecting errors when required methods are not defined."
+    },
+    {
+      "name": "Implementation Inheritance",
+      "type": "CONCEPT",
+      "description": "Inheritance that reduces code size by re-using the base class code as it specializes an existing type. The code is spread between the base and sub-class, which can make understanding difficult, and the sub-class cannot override non-virtual functions."
+    },
+    {
+      "name": "Composition",
+      "type": "CONCEPT",
+      "description": "A design pattern where an instance of another class is included as a member, rather than inheriting from it. The style guide considers it often more appropriate than inheritance, particularly implementation inheritance."
+    },
+    {
+      "name": "Multiple Inheritance",
+      "type": "CONCEPT",
+      "description": "Inheritance from multiple base classes simultaneously. Often imposes higher performance overhead than single inheritance and risks leading to diamond inheritance patterns prone to ambiguity, confusion, and bugs. The style guide strongly discourages multiple implementation inheritance."
+    },
+    {
+      "name": "Diamond Inheritance",
+      "type": "CONCEPT",
+      "description": "A problematic inheritance pattern that can arise from multiple inheritance, where a class inherits from two classes that both inherit from a common base. Prone to ambiguity, confusion, and outright bugs."
+    },
+    {
+      "name": "Final Specifier",
+      "type": "CONCEPT",
+      "description": "A C++ keyword applied to classes to indicate they are not intended to be used as base classes, preventing further inheritance from them."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Composition",
+      "target": "Inheritance",
+      "description": "Composition is often more appropriate than inheritance, particularly implementation inheritance, for code reuse in object-oriented design.",
+      "weight": 9
+    },
+    {
+      "source": "Interface Inheritance",
+      "target": "Implementation Inheritance",
+      "description": "Interface inheritance is distinguished from implementation inheritance; the former has no state or defined methods while the latter re-uses base class code.",
+      "weight": 8
+    },
+    {
+      "source": "Multiple Inheritance",
+      "target": "Diamond Inheritance",
+      "description": "Multiple inheritance risks leading to diamond inheritance patterns that are prone to ambiguity, confusion, and bugs.",
+      "weight": 9
+    },
+    {
+      "source": "Implementation Inheritance",
+      "target": "Composition",
+      "description": "When private inheritance is desired, the style guide recommends including an instance of the base class as a member (composition) instead.",
+      "weight": 7
+    },
+    {
+      "source": "Final Specifier",
+      "target": "Inheritance",
+      "description": "The final specifier can be applied to classes to prevent them from being used as base classes in inheritance hierarchies.",
+      "weight": 7
+    },
+    {
+      "source": "Inheritance",
+      "target": "Multiple Inheritance",
+      "description": "Multiple inheritance is a form of inheritance that all public inheritance rules apply to, but with additional restrictions due to its complexity.",
+      "weight": 8
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "chunk_id": "4bd168a1-e157-434b-bf26-c2ebe1e87cf9",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ produced by Google. This chunk defines naming rules for variable names, class data members, struct data members, and constant names."
+    },
+    {
+      "name": "Variable Naming Rules",
+      "type": "CONCEPT",
+      "description": "Rules specifying that variable names and function parameters use snake_case. Class data members additionally have trailing underscores while struct data members do not."
+    },
+    {
+      "name": "Class Data Members",
+      "type": "CONCEPT",
+      "description": "Data members of C++ classes. Both static and non-static class data members are named in snake_case with a trailing underscore. Static constant class members follow constant naming rules instead."
+    },
+    {
+      "name": "Struct Data Members",
+      "type": "CONCEPT",
+      "description": "Data members of C++ structs. Named like ordinary nonmember variables in snake_case, without the trailing underscore used for class data members."
+    },
+    {
+      "name": "Constant Naming Rules",
+      "type": "CONCEPT",
+      "description": "Rules for naming variables declared constexpr or const with fixed values. Names use a leading 'k' followed by mixed case (e.g., kDaysInAWeek). Applied to all variables with static storage duration."
+    },
+    {
+      "name": "Snake Case",
+      "type": "CONCEPT",
+      "description": "A naming style using all lowercase letters with underscores between words. Used for variable names, function parameters, and data members in C++ per the style guide."
+    },
+    {
+      "name": "Pascal Case",
+      "type": "CONCEPT",
+      "description": "A naming convention used for type names such as classes and structs in the Google C++ Style Guide."
+    },
+    {
+      "name": "Tableinfo",
+      "type": "CONCEPT",
+      "description": "An example class in the style guide demonstrating proper naming of class data members with trailing underscores and constant naming with a 'k' prefix."
+    },
+    {
+      "name": "Urltableproperties",
+      "type": "CONCEPT",
+      "description": "An example struct in the style guide demonstrating proper naming of struct data members without trailing underscores."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Variable Naming Rules",
+      "description": "The Google C++ Style Guide defines that variable names and function parameters use snake_case with trailing underscores for class data members.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Class Data Members",
+      "description": "The Google C++ Style Guide requires class data members to use snake_case with a trailing underscore, except static constant members.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Struct Data Members",
+      "description": "The Google C++ Style Guide requires struct data members to use snake_case without trailing underscores.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Constant Naming Rules",
+      "description": "The Google C++ Style Guide requires constants declared constexpr or const to use a leading 'k' followed by mixed case.",
+      "weight": 9
+    },
+    {
+      "source": "Variable Naming Rules",
+      "target": "Snake Case",
+      "description": "Variable naming rules mandate the use of snake_case for all variables and function parameters.",
+      "weight": 9
+    },
+    {
+      "source": "Class Data Members",
+      "target": "Variable Naming Rules",
+      "description": "Class data members follow variable naming rules but add a trailing underscore.",
+      "weight": 8
+    },
+    {
+      "source": "Struct Data Members",
+      "target": "Variable Naming Rules",
+      "description": "Struct data members follow the same variable naming rules as ordinary nonmember variables without the trailing underscore.",
+      "weight": 8
+    },
+    {
+      "source": "Class Data Members",
+      "target": "Constant Naming Rules",
+      "description": "Static constant class data members follow constant naming rules (leading 'k') instead of the trailing underscore rule.",
+      "weight": 7
+    },
+    {
+      "source": "Tableinfo",
+      "target": "Class Data Members",
+      "description": "TableInfo is an example class demonstrating proper class data member naming with trailing underscores.",
+      "weight": 6
+    },
+    {
+      "source": "Urltableproperties",
+      "target": "Struct Data Members",
+      "description": "UrlTableProperties is an example struct demonstrating proper struct data member naming without trailing underscores.",
+      "weight": 6
+    }
+  ]
+}

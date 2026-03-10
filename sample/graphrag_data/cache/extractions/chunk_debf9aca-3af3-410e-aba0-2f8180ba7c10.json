@@ -1,0 +1,107 @@
+{
+  "chunk_id": "debf9aca-3af3-410e-aba0-2f8180ba7c10",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Function Declaration Formatting",
+      "type": "CONCEPT",
+      "description": "Rules governing the visual layout of C++ function declarations and definitions, specifying placement of the return type, function name, open parenthesis, parameters, open curly brace, and close curly brace."
+    },
+    {
+      "name": "Lambda Expression",
+      "type": "CONCEPT",
+      "description": "An anonymous function in C++ that can capture variables by reference or value. The Google C++ Style Guide specifies formatting rules for lambda parameters, bodies, and capture lists."
+    },
+    {
+      "name": "Floating-Point Literal",
+      "type": "CONCEPT",
+      "description": "A numeric literal in C++ code representing a floating-point value. The style guide requires floating-point literals to always have a radix point with digits on both sides to avoid confusion with integer literals."
+    },
+    {
+      "name": "Absl Attribute Noinline",
+      "type": "PRODUCT",
+      "description": "An Abseil library attribute macro that prevents a function from being inlined by the compiler. It should appear at the very beginning of a function declaration before the return type."
+    },
+    {
+      "name": "Nodiscard",
+      "type": "CONCEPT",
+      "description": "A C++ attribute that, when applied to a function, warns callers if the return value is discarded. It appears at the beginning of the function declaration before the return type."
+    },
+    {
+      "name": "Circle",
+      "type": "CONCEPT",
+      "description": "An example class in the Google C++ Style Guide that inherits from Shape and is used to illustrate how unused parameters should be handled in function overrides."
+    },
+    {
+      "name": "Shape",
+      "type": "CONCEPT",
+      "description": "An example base class in the Google C++ Style Guide with a pure virtual Rotate method, used to illustrate documentation of unused parameters in derived class overrides."
+    },
+    {
+      "name": "Absl Flat Hash Set",
+      "type": "PRODUCT",
+      "description": "An Abseil library container type used in the style guide as an example of inline lambda usage when filtering elements from a vector."
+    },
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ published by Google that prescribes formatting rules for function declarations, lambda expressions, floating-point literals, and attribute placement."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Function Declaration Formatting",
+      "description": "The Google C++ Style Guide specifies detailed rules for function declaration and definition formatting, including parenthesis, brace, and indentation placement.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Lambda Expression",
+      "description": "The Google C++ Style Guide specifies that lambda parameters and bodies should be formatted like any other function, and provides rules for capture lists and inline usage.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Floating-Point Literal",
+      "description": "The Google C++ Style Guide requires floating-point literals to always have a radix point with digits on both sides to distinguish them from integer literals.",
+      "weight": 8
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Absl Attribute Noinline",
+      "description": "The Google C++ Style Guide specifies that attributes like ABSL_ATTRIBUTE_NOINLINE must appear at the very beginning of a function declaration before the return type.",
+      "weight": 7
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Nodiscard",
+      "description": "The Google C++ Style Guide specifies that the [[nodiscard]] attribute appears at the beginning of a function declaration before the return type.",
+      "weight": 7
+    },
+    {
+      "source": "Circle",
+      "target": "Shape",
+      "description": "Circle is a derived class that inherits from Shape and overrides its Rotate method, used as an example for documenting unused parameters in overrides.",
+      "weight": 8
+    },
+    {
+      "source": "Lambda Expression",
+      "target": "Absl Flat Hash Set",
+      "description": "An absl::flat_hash_set is used in the style guide example to illustrate an inline lambda used as a predicate in a function call.",
+      "weight": 5
+    },
+    {
+      "source": "Absl Attribute Noinline",
+      "target": "Function Declaration Formatting",
+      "description": "ABSL_ATTRIBUTE_NOINLINE is an example of an attribute that must be placed at the very beginning of the function declaration as per formatting rules.",
+      "weight": 6
+    },
+    {
+      "source": "Nodiscard",
+      "target": "Function Declaration Formatting",
+      "description": "The [[nodiscard]] attribute must be placed at the beginning of the function declaration per the function declaration formatting rules.",
+      "weight": 6
+    }
+  ]
+}

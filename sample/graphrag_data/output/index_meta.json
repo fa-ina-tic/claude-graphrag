@@ -1,0 +1,12 @@
+{
+  "version": "3.0",
+  "indexed_at": "2026-03-10T00:00:00Z",
+  "document_count": 1,
+  "chunk_count": 99,
+  "entity_count": 531,
+  "relationship_count": 792,
+  "community_count": 36,
+  "input_files": ["Google_CPP_Style_Guide.html"],
+  "chunk_size": 600,
+  "overlap": 100
+}

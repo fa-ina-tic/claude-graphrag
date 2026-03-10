@@ -1,0 +1,109 @@
+{
+  "chunk_id": "a269a82c-6da2-4ba3-b99f-907fe9b6878d",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Structured Binding",
+      "type": "CONCEPT",
+      "description": "A C++ declaration that gives individual names to elements of a tuple, struct, or array. Can be qualified with const, &, and &&, but these qualifiers apply to the anonymous aggregate rather than the individual bindings."
+    },
+    {
+      "name": "Auto",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used for type deduction in variable declarations, function return types, and lambda parameters. Its use is subject to trade-offs between code clarity and explicitness."
+    },
+    {
+      "name": "Class Template Argument Deduction",
+      "type": "CONCEPT",
+      "description": "A C++ feature where the compiler deduces template arguments for a class template from the initializer when the argument list is omitted. Cases where it provides a meaningful benefit are rare."
+    },
+    {
+      "name": "Decltype",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used to query the type of an expression. The guide advises against using decltype(auto) if a simpler option exists, as it is an obscure feature with high clarity cost."
+    },
+    {
+      "name": "Type Deduction",
+      "type": "CONCEPT",
+      "description": "A C++ feature where the compiler infers types rather than having them spelled out explicitly. The fundamental rule is to use it only when it makes code clearer or safer, not merely for convenience."
+    },
+    {
+      "name": "C++",
+      "type": "PRODUCT",
+      "description": "A general-purpose programming language where type names can be long and cumbersome, especially with templates or namespaces, motivating the use of type deduction features."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide produced by Google. It states the fundamental rule that type deduction should be used only to make code clearer or safer, not merely to avoid writing explicit types."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Type Deduction",
+      "description": "The Google C++ Style Guide states the fundamental rule that type deduction should only be used to make code clearer or safer, not to avoid the inconvenience of writing explicit types.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Structured Binding",
+      "description": "The Google C++ Style Guide explains the rules for structured bindings, noting that qualifiers apply to the anonymous aggregate and that binding types typically won't be references even if the declaration declares a reference.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Class Template Argument Deduction",
+      "description": "The Google C++ Style Guide notes that class template argument deduction rarely provides a meaningful benefit and is subject to a separate style rule.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Decltype",
+      "description": "The Google C++ Style Guide advises not using decltype(auto) if a simpler option will work because it has a high cost in code clarity.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Auto",
+      "description": "The Google C++ Style Guide discusses trade-offs in using auto, noting that explicit types are often clearer especially when type deduction depends on information from distant code.",
+      "weight": 9
+    },
+    {
+      "source": "Type Deduction",
+      "target": "Auto",
+      "description": "Auto is a primary mechanism for type deduction in C++, used in variable declarations and function return types.",
+      "weight": 9
+    },
+    {
+      "source": "Type Deduction",
+      "target": "Structured Binding",
+      "description": "Structured bindings are one form of type deduction in C++ where individual element types are deduced.",
+      "weight": 8
+    },
+    {
+      "source": "Type Deduction",
+      "target": "Class Template Argument Deduction",
+      "description": "Class template argument deduction is a form of type deduction where the compiler infers class template arguments from the initializer.",
+      "weight": 8
+    },
+    {
+      "source": "Type Deduction",
+      "target": "Decltype",
+      "description": "Decltype(auto) is a form of type deduction that applies decltype semantics to the initializer.",
+      "weight": 7
+    },
+    {
+      "source": "C++",
+      "target": "Type Deduction",
+      "description": "C++ supports multiple type deduction contexts including auto, structured bindings, class template argument deduction, and decltype.",
+      "weight": 9
+    },
+    {
+      "source": "Structured Binding",
+      "target": "Auto",
+      "description": "Structured binding declarations use the auto keyword to introduce named bindings for aggregate elements.",
+      "weight": 8
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "chunk_id": "4f06dbb7-53c9-489d-ba0b-d1f2a0af78de",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "Google's C++ style guide, which defines formatting rules for class definitions, constructor initializer lists, and namespace contents."
+    },
+    {
+      "name": "Class Format",
+      "type": "CONCEPT",
+      "description": "The formatting rules for C++ class definitions specifying public, protected, and private sections in order, each indented one space, with base class names on the same line as the subclass name."
+    },
+    {
+      "name": "Constructor Initializer Lists",
+      "type": "CONCEPT",
+      "description": "The list of member initializations in a C++ constructor following the colon. The style guide allows them on one line or with subsequent lines indented four spaces, and requires wrapping before the colon if the signature and initializer list do not fit on one line."
+    },
+    {
+      "name": "Namespace Formatting",
+      "type": "CONCEPT",
+      "description": "Rules governing the indentation of C++ namespace contents. The style guide specifies that namespace contents are not indented and that namespaces do not add an extra level of indentation."
+    },
+    {
+      "name": "Public Section",
+      "type": "CONCEPT",
+      "description": "The public access section of a C++ class, which must appear first and is indented one space in the class definition."
+    },
+    {
+      "name": "Private Section",
+      "type": "CONCEPT",
+      "description": "The private access section of a C++ class, appearing last and indented one space, preceded by a blank line except in small classes."
+    },
+    {
+      "name": "Base Class",
+      "type": "CONCEPT",
+      "description": "The parent class in a C++ inheritance relationship. Its name should appear on the same line as the subclass name, subject to the 80-column limit."
+    },
+    {
+      "name": "Myclass",
+      "type": "CONCEPT",
+      "description": "An example C++ class used in the style guide to demonstrate class definition formatting, constructor initializer list formatting, and access section ordering."
+    },
+    {
+      "name": "Otherclass",
+      "type": "CONCEPT",
+      "description": "An example base class referenced in the style guide's class format example, demonstrating that the base class name appears on the same line as the subclass."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Class Format",
+      "description": "The style guide defines detailed rules for C++ class definition formatting including access section order and indentation.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Constructor Initializer Lists",
+      "description": "The style guide specifies acceptable formats for constructor initializer lists, including single-line and multi-line variations.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Namespace Formatting",
+      "description": "The style guide mandates that namespace contents not be indented and that namespaces do not add extra indentation levels.",
+      "weight": 9
+    },
+    {
+      "source": "Class Format",
+      "target": "Public Section",
+      "description": "The public section must appear first in the class definition according to class format rules.",
+      "weight": 8
+    },
+    {
+      "source": "Class Format",
+      "target": "Private Section",
+      "description": "The private section must appear last in the class definition according to class format rules.",
+      "weight": 8
+    },
+    {
+      "source": "Class Format",
+      "target": "Base Class",
+      "description": "The class format rules require the base class name to appear on the same line as the subclass name.",
+      "weight": 7
+    },
+    {
+      "source": "Myclass",
+      "target": "Otherclass",
+      "description": "MyClass inherits from OtherClass in the style guide's example, demonstrating class format rules.",
+      "weight": 6
+    },
+    {
+      "source": "Myclass",
+      "target": "Constructor Initializer Lists",
+      "description": "MyClass is used to demonstrate acceptable constructor initializer list formats in the style guide.",
+      "weight": 6
+    },
+    {
+      "source": "Class Format",
+      "target": "Constructor Initializer Lists",
+      "description": "Constructor initializer list formatting is part of the broader class format rules.",
+      "weight": 7
+    }
+  ]
+}

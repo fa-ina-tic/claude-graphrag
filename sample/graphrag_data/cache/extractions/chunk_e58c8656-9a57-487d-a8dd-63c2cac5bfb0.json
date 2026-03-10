@@ -1,0 +1,113 @@
+{
+  "chunk_id": "e58c8656-9a57-487d-a8dd-63c2cac5bfb0",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide published by Google providing rules for C++ programming, including when and how to use function overloading, default arguments, and umbrella comments."
+    },
+    {
+      "name": "Function Overloading",
+      "type": "CONCEPT",
+      "description": "A C++ feature allowing multiple functions to share a name but differ in parameter types, qualifiers, or count. The guide allows overloading when there are no semantic differences between variants and the reader does not need to know which overload is chosen."
+    },
+    {
+      "name": "Myclass",
+      "type": "CONCEPT",
+      "description": "An example class used in the style guide to illustrate function overloading, showing two overloads of an Analyze method taking different string argument types."
+    },
+    {
+      "name": "Std::string",
+      "type": "PRODUCT",
+      "description": "A C++ standard library string type used in the overloading example, showing a const std::string& parameter variant."
+    },
+    {
+      "name": "Totw #148",
+      "type": "OTHER",
+      "description": "A 'Tip of the Week' referenced in the Google C++ Style Guide for further information on overloading based on const or ref qualification."
+    },
+    {
+      "name": "Default Arguments",
+      "type": "CONCEPT",
+      "description": "A C++ feature allowing functions to specify default values for parameters. The guide allows them on non-virtual functions when the default is guaranteed to always have the same value, and restricts them on virtual functions."
+    },
+    {
+      "name": "Virtual Function",
+      "type": "CONCEPT",
+      "description": "A C++ function that can be overridden in derived classes. The style guide bans default arguments on virtual functions because the defaults are determined by the static type of the object rather than the dynamic type."
+    },
+    {
+      "name": "Umbrella Comment",
+      "type": "CONCEPT",
+      "description": "A single, comprehensive comment placed before the first declaration of an overload set, documenting the entire set's unified design and intent."
+    },
+    {
+      "name": "Visitor Pattern",
+      "type": "CONCEPT",
+      "description": "A design pattern where function overloading may be necessary or convenient. The style guide cites Visitors as a valid use case for function overloading."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Function Overloading",
+      "description": "The Google C++ Style Guide permits function overloading when no semantic differences exist between variants and the reader need not know which overload is called.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Default Arguments",
+      "description": "The Google C++ Style Guide allows default arguments on non-virtual functions when the default value is guaranteed to remain constant, with restrictions on virtual functions.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Umbrella Comment",
+      "description": "The guide recommends placing a single umbrella comment before the first overload declaration to document the entire overload set.",
+      "weight": 7
+    },
+    {
+      "source": "Function Overloading",
+      "target": "Myclass",
+      "description": "MyClass is used as an example in the guide to illustrate function overloading, with two Analyze method overloads.",
+      "weight": 5
+    },
+    {
+      "source": "Function Overloading",
+      "target": "Std::string",
+      "description": "The style guide uses std::string in its overloading example, showing a const std::string& parameter variant of the Analyze method.",
+      "weight": 5
+    },
+    {
+      "source": "Function Overloading",
+      "target": "Totw #148",
+      "description": "Totw #148 is cited as further reading on overloading based on const or ref qualification.",
+      "weight": 4
+    },
+    {
+      "source": "Function Overloading",
+      "target": "Visitor Pattern",
+      "description": "The style guide cites the Visitor pattern as a use case where function overloading may be necessary or convenient.",
+      "weight": 5
+    },
+    {
+      "source": "Function Overloading",
+      "target": "Umbrella Comment",
+      "description": "The guide recommends using an umbrella comment to document an entire overload set rather than commenting each overload individually.",
+      "weight": 7
+    },
+    {
+      "source": "Default Arguments",
+      "target": "Virtual Function",
+      "description": "Default arguments are banned on virtual functions in the style guide because their defaults are resolved by static type and may differ across overrides.",
+      "weight": 9
+    },
+    {
+      "source": "Default Arguments",
+      "target": "Function Overloading",
+      "description": "Default arguments are an alternative to function overloading, and the guide states that all reasons not to overload functions also apply to defaulted arguments.",
+      "weight": 7
+    }
+  ]
+}

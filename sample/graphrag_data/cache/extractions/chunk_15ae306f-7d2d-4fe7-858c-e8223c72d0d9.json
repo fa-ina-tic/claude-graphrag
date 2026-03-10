@@ -1,0 +1,123 @@
+{
+  "chunk_id": "15ae306f-7d2d-4fe7-858c-e8223c72d0d9",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "Google's C++ style guide defining horizontal whitespace rules, namespace formatting, and spacing conventions for operators, braces, and control structures."
+    },
+    {
+      "name": "Namespace Formatting",
+      "type": "CONCEPT",
+      "description": "Rules for formatting C++ namespaces. Namespace contents are not indented; namespaces do not add an extra level of indentation."
+    },
+    {
+      "name": "Horizontal Whitespace",
+      "type": "CONCEPT",
+      "description": "Rules about spacing within lines of C++ code. The style guide states that horizontal whitespace usage depends on location and prohibits trailing whitespace at the end of lines."
+    },
+    {
+      "name": "Trailing Whitespace",
+      "type": "CONCEPT",
+      "description": "Spaces or tabs at the end of a line of code. The style guide prohibits trailing whitespace as it causes extra merge work and should be removed when changing a line or in a separate cleanup operation."
+    },
+    {
+      "name": "Braced Init List",
+      "type": "CONCEPT",
+      "description": "The brace-enclosed initializer list syntax in C++. Spaces inside braces for braced-init-lists are optional, but if used must appear on both sides."
+    },
+    {
+      "name": "Loops And Conditionals",
+      "type": "CONCEPT",
+      "description": "Control flow constructs in C++. The style guide requires a space after keywords such as if, while, switch, and for, and spaces around else, with generally no space inside parentheses."
+    },
+    {
+      "name": "Switch Statement",
+      "type": "CONCEPT",
+      "description": "A C++ branching construct. The style guide specifies no space before the colon in a switch case label, but a space after the colon if code follows."
+    },
+    {
+      "name": "Range Based For Loop",
+      "type": "CONCEPT",
+      "description": "A C++ for loop iterating over a range using a colon. The style guide requires a space before and after the colon in range-based for loops."
+    },
+    {
+      "name": "Assignment Operator",
+      "type": "CONCEPT",
+      "description": "The = operator in C++ used for assignment. The style guide requires spaces around assignment operators at all times."
+    },
+    {
+      "name": "Binary Operators",
+      "type": "CONCEPT",
+      "description": "C++ operators that take two operands. The style guide states that binary operators usually have spaces around them, but removing spaces around factors is permitted."
+    },
+    {
+      "name": "Unary Operators",
+      "type": "CONCEPT",
+      "description": "C++ operators that take one operand. The style guide requires no spaces separating unary operators from their arguments."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Namespace Formatting",
+      "description": "The style guide mandates that namespace contents are not indented and do not add extra indentation levels.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Horizontal Whitespace",
+      "description": "The style guide defines location-dependent rules for horizontal whitespace usage and prohibits trailing whitespace.",
+      "weight": 9
+    },
+    {
+      "source": "Horizontal Whitespace",
+      "target": "Trailing Whitespace",
+      "description": "Horizontal whitespace rules explicitly prohibit trailing whitespace at the end of lines.",
+      "weight": 9
+    },
+    {
+      "source": "Horizontal Whitespace",
+      "target": "Braced Init List",
+      "description": "Horizontal whitespace rules state that spaces inside braces for braced-init-lists are optional but must be symmetric.",
+      "weight": 7
+    },
+    {
+      "source": "Horizontal Whitespace",
+      "target": "Loops And Conditionals",
+      "description": "Horizontal whitespace rules specify spacing after keywords and around else in loops and conditionals.",
+      "weight": 8
+    },
+    {
+      "source": "Horizontal Whitespace",
+      "target": "Assignment Operator",
+      "description": "The style guide requires spaces around assignment operators as part of horizontal whitespace rules.",
+      "weight": 8
+    },
+    {
+      "source": "Horizontal Whitespace",
+      "target": "Binary Operators",
+      "description": "Horizontal whitespace rules state binary operators usually have spaces around them.",
+      "weight": 7
+    },
+    {
+      "source": "Horizontal Whitespace",
+      "target": "Unary Operators",
+      "description": "Horizontal whitespace rules require no spaces between unary operators and their arguments.",
+      "weight": 7
+    },
+    {
+      "source": "Loops And Conditionals",
+      "target": "Switch Statement",
+      "description": "Switch statement spacing is part of the loops and conditionals horizontal whitespace rules.",
+      "weight": 7
+    },
+    {
+      "source": "Loops And Conditionals",
+      "target": "Range Based For Loop",
+      "description": "Range-based for loops require a space before and after the colon, as specified in the loops and conditionals section.",
+      "weight": 7
+    }
+  ]
+}

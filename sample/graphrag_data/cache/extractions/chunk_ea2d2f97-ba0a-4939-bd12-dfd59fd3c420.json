@@ -1,0 +1,118 @@
+{
+  "chunk_id": "ea2d2f97-ba0a-4939-bd12-dfd59fd3c420",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Operator Overloading",
+      "type": "CONCEPT",
+      "description": "A C++ feature that allows defining custom behavior for operators on user-defined types. The guide specifies rules about which operators should or should not be overloaded, and how to define them consistently."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide published by Google that provides rules and recommendations for writing C++ code. It covers topics such as operator overloading, access control, and declaration order."
+    },
+    {
+      "name": "Access Control",
+      "type": "CONCEPT",
+      "description": "A C++ class design principle requiring that data members be private unless they are constants. It enforces encapsulation and simplifies reasoning about class invariants."
+    },
+    {
+      "name": "Google Test",
+      "type": "PRODUCT",
+      "description": "A C++ testing framework by Google. The style guide makes an exception for test fixture classes defined in .cc files, allowing protected data members when using Google Test."
+    },
+    {
+      "name": "Declaration Order",
+      "type": "CONCEPT",
+      "description": "A style guideline for organizing members within a C++ class definition. It recommends grouping similar declarations together and ordering them with public sections first, then protected, then private."
+    },
+    {
+      "name": "Binary Operator",
+      "type": "CONCEPT",
+      "description": "An operator that takes two operands, such as + or ==. The guide recommends defining non-modifying binary operators as non-member functions to ensure symmetry of implicit conversions."
+    },
+    {
+      "name": "Operator==",
+      "type": "CONCEPT",
+      "description": "The equality comparison operator in C++. The guide recommends defining it as a non-member function for types whose values can be compared for equality."
+    },
+    {
+      "name": "Operator<=>",
+      "type": "CONCEPT",
+      "description": "The three-way comparison (spaceship) operator introduced in C++20. The guide allows defining it when there is a single obvious ordering, and requires it to be consistent with operator==."
+    },
+    {
+      "name": "Std::set",
+      "type": "PRODUCT",
+      "description": "A C++ standard library ordered associative container. The guide mentions it as a use case where a custom comparator should be used instead of overloading operator<."
+    },
+    {
+      "name": "Test Fixture Class",
+      "type": "CONCEPT",
+      "description": "A class used in unit testing that sets up a common environment for multiple tests. The Google C++ Style Guide makes an exception to allow protected data members for test fixture classes in .cc files when using Google Test."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Operator Overloading",
+      "description": "The Google C++ Style Guide provides detailed rules and restrictions governing when and how operator overloading should be used in C++.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Access Control",
+      "description": "The Google C++ Style Guide mandates that class data members be private unless they are constants, as a rule of access control.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Google Test",
+      "description": "The Google C++ Style Guide makes a special exception to access control rules for test fixture classes when using Google Test.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Declaration Order",
+      "description": "The Google C++ Style Guide prescribes a recommended declaration order for members within C++ class definitions.",
+      "weight": 8
+    },
+    {
+      "source": "Operator Overloading",
+      "target": "Binary Operator",
+      "description": "Operator overloading rules in the guide specifically address binary operators, recommending they be defined as non-member functions.",
+      "weight": 7
+    },
+    {
+      "source": "Operator Overloading",
+      "target": "Operator==",
+      "description": "The guide recommends defining operator== as a non-member function as part of its operator overloading guidelines.",
+      "weight": 8
+    },
+    {
+      "source": "Operator==",
+      "target": "Operator<=>",
+      "description": "The guide states that operator<=> should be consistent with operator== when both are defined for a type.",
+      "weight": 8
+    },
+    {
+      "source": "Operator Overloading",
+      "target": "Std::set",
+      "description": "The guide advises using a custom comparator with std::set rather than overloading operator< when a type lacks a natural ordering.",
+      "weight": 5
+    },
+    {
+      "source": "Access Control",
+      "target": "Test Fixture Class",
+      "description": "The access control rules have a special exception for test fixture classes, which may have protected data members under certain conditions.",
+      "weight": 6
+    },
+    {
+      "source": "Google Test",
+      "target": "Test Fixture Class",
+      "description": "Google Test uses test fixture classes, and the style guide allows them to have protected data members when defined in .cc files and using Google Test.",
+      "weight": 7
+    }
+  ]
+}

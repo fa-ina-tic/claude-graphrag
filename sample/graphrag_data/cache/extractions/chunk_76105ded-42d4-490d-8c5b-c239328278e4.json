@@ -1,0 +1,90 @@
+{
+  "chunk_id": "76105ded-42d4-490d-8c5b-c239328278e4",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Template Metaprogramming",
+      "type": "CONCEPT",
+      "description": "A family of C++ techniques that exploit the Turing-complete C++ template instantiation mechanism to perform arbitrary compile-time computation in the type domain. It enables flexible, type-safe, high-performance interfaces but is often obscure and hard to debug or maintain."
+    },
+    {
+      "name": "C++ Template Instantiation",
+      "type": "CONCEPT",
+      "description": "The mechanism by which the C++ compiler generates concrete code from template definitions. It is Turing complete and forms the basis for template metaprogramming."
+    },
+    {
+      "name": "Googletest",
+      "type": "PRODUCT",
+      "description": "Google's C++ testing framework, cited as an example of a facility that would be impossible to implement without template metaprogramming."
+    },
+    {
+      "name": "Std::tuple",
+      "type": "PRODUCT",
+      "description": "A C++ standard library heterogeneous container, cited as an example of a facility that requires template metaprogramming."
+    },
+    {
+      "name": "Std::function",
+      "type": "PRODUCT",
+      "description": "A C++ standard library polymorphic function wrapper, cited as an example of a facility that requires template metaprogramming."
+    },
+    {
+      "name": "Boost.Spirit",
+      "type": "PRODUCT",
+      "description": "A Boost library for building parsers using C++ template metaprogramming, cited as an example of a facility impossible without template metaprogramming."
+    },
+    {
+      "name": "Abstract Syntax Tree",
+      "type": "CONCEPT",
+      "description": "A tree representation of the structure of source code (AST) used by refactoring tools. Template expansion can complicate working with the AST during refactoring."
+    },
+    {
+      "name": "Refactoring Tools",
+      "type": "CONCEPT",
+      "description": "Software tools that automatically restructure code. Template metaprogramming interferes with large-scale refactoring because template code is expanded in multiple contexts and some tools work with the post-expansion AST."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Template Metaprogramming",
+      "target": "C++ Template Instantiation",
+      "description": "Template metaprogramming exploits the Turing-complete nature of C++ template instantiation to perform compile-time computation.",
+      "weight": 9
+    },
+    {
+      "source": "Template Metaprogramming",
+      "target": "Googletest",
+      "description": "GoogleTest is cited as a facility that would be impossible to implement without template metaprogramming.",
+      "weight": 6
+    },
+    {
+      "source": "Template Metaprogramming",
+      "target": "Std::tuple",
+      "description": "std::tuple is cited as a facility that requires template metaprogramming.",
+      "weight": 6
+    },
+    {
+      "source": "Template Metaprogramming",
+      "target": "Std::function",
+      "description": "std::function is cited as a facility that requires template metaprogramming.",
+      "weight": 6
+    },
+    {
+      "source": "Template Metaprogramming",
+      "target": "Boost.Spirit",
+      "description": "Boost.Spirit is cited as a facility that would be impossible without template metaprogramming.",
+      "weight": 6
+    },
+    {
+      "source": "Template Metaprogramming",
+      "target": "Refactoring Tools",
+      "description": "Template metaprogramming interferes with large-scale refactoring by making refactoring tools' jobs harder.",
+      "weight": 7
+    },
+    {
+      "source": "Refactoring Tools",
+      "target": "Abstract Syntax Tree",
+      "description": "Some refactoring tools work with an AST that only represents code structure after template expansion, complicating large-scale refactoring.",
+      "weight": 7
+    }
+  ]
+}

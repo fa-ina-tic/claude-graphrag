@@ -1,0 +1,96 @@
+{
+  "chunk_id": "b1244c16-8b59-4815-a511-e60bed15b6ff",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Line Length",
+      "type": "CONCEPT",
+      "description": "A formatting rule specifying that each line of C++ code should be at most 80 characters long, with defined exceptions for unsplittable content such as URLs, long string literals, include statements, header guards, and using-declarations."
+    },
+    {
+      "name": "Clang-Format",
+      "type": "PRODUCT",
+      "description": "A tool used to automatically format C++ code. The style guide recommends disabling it around content it does not recognize as unsplittable, such as long literals or URLs."
+    },
+    {
+      "name": "Non-Ascii Characters",
+      "type": "CONCEPT",
+      "description": "Characters outside the ASCII range that should be rare in source code and must use UTF-8 formatting when present. Examples include delimiters in data files from foreign sources or strings in unit test code."
+    },
+    {
+      "name": "Utf-8",
+      "type": "CONCEPT",
+      "description": "An encoding standard for non-ASCII characters that is understood by most tools and is the required encoding for any non-ASCII content in C++ source code according to the Google C++ Style Guide."
+    },
+    {
+      "name": "Header Guard",
+      "type": "CONCEPT",
+      "description": "A preprocessor directive used to prevent multiple inclusion of a header file. It is listed as an exception to the 80-character line length rule."
+    },
+    {
+      "name": "Include Statement",
+      "type": "CONCEPT",
+      "description": "A C++ preprocessor directive that includes a header file. It is listed as an exception to the 80-character line length rule."
+    },
+    {
+      "name": "Using-Declaration",
+      "type": "CONCEPT",
+      "description": "A C++ declaration that introduces a name from a namespace into the current scope. It is listed as an exception to the 80-character line length rule."
+    },
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ published by Google that prescribes conventions for line length, non-ASCII characters, encoding, and tool usage."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Line Length",
+      "description": "The Google C++ Style Guide mandates a maximum line length of 80 characters and specifies exceptions for unsplittable content.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Non-Ascii Characters",
+      "description": "The Google C++ Style Guide requires that non-ASCII characters be rare and encoded in UTF-8 when used in source code.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Clang-Format",
+      "description": "The Google C++ Style Guide recommends disabling Clang-Format around content it does not recognize as unsplittable when the tool would break long but necessary lines.",
+      "weight": 7
+    },
+    {
+      "source": "Non-Ascii Characters",
+      "target": "Utf-8",
+      "description": "Non-ASCII characters in C++ source code must use UTF-8 encoding as required by the Google C++ Style Guide.",
+      "weight": 9
+    },
+    {
+      "source": "Line Length",
+      "target": "Header Guard",
+      "description": "Header guards are listed as an exception to the 80-character line length rule in the Google C++ Style Guide.",
+      "weight": 6
+    },
+    {
+      "source": "Line Length",
+      "target": "Include Statement",
+      "description": "Include statements are listed as an exception to the 80-character line length rule in the Google C++ Style Guide.",
+      "weight": 6
+    },
+    {
+      "source": "Line Length",
+      "target": "Using-Declaration",
+      "description": "Using-declarations are listed as an exception to the 80-character line length rule in the Google C++ Style Guide.",
+      "weight": 6
+    },
+    {
+      "source": "Clang-Format",
+      "target": "Line Length",
+      "description": "Clang-Format is used to enforce formatting including line length, but should be disabled around content it cannot recognize as needing to exceed 80 characters.",
+      "weight": 7
+    }
+  ]
+}

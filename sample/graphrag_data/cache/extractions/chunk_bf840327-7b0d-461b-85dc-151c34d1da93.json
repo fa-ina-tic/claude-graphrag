@@ -1,0 +1,79 @@
+{
+  "chunk_id": "bf840327-7b0d-461b-85dc-151c34d1da93",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Class Comment",
+      "type": "CONCEPT",
+      "description": "A comment block associated with a class definition that documents synchronization assumptions, multithreaded use rules, and may include a small example code snippet demonstrating usage. It should accompany the interface definition."
+    },
+    {
+      "name": "Function Comment",
+      "type": "CONCEPT",
+      "description": "A comment placed immediately before a function declaration that describes what the function does and how to use it. It should describe inputs, outputs, pointer argument nullability, and performance implications."
+    },
+    {
+      "name": "Function Declaration",
+      "type": "CONCEPT",
+      "description": "The portion of C++ code that declares a function's signature, preceding which comments should describe the function's purpose and usage contract."
+    },
+    {
+      "name": "Function Definition",
+      "type": "CONCEPT",
+      "description": "The implementation body of a function, where comments should describe how the function performs its task, including coding tricks and implementation decisions."
+    },
+    {
+      "name": "Multithreaded Use",
+      "type": "CONCEPT",
+      "description": "The scenario where an instance of a class may be accessed by multiple threads simultaneously, requiring extra documentation of rules and invariants."
+    },
+    {
+      "name": "Gargantuantable",
+      "type": "PRODUCT",
+      "description": "An example data structure referenced in the Google C++ Style Guide to illustrate how function declaration comments should document iterator lifetime constraints."
+    },
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ published by Google that prescribes rules for comments, formatting, and code structure."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Class Comment",
+      "target": "Multithreaded Use",
+      "description": "Class comments must document synchronization assumptions and rules for multithreaded use when a class instance can be accessed by multiple threads.",
+      "weight": 8
+    },
+    {
+      "source": "Function Comment",
+      "target": "Function Declaration",
+      "description": "Function comments should appear immediately preceding the function declaration and describe what the function does and how to use it.",
+      "weight": 9
+    },
+    {
+      "source": "Function Comment",
+      "target": "Function Definition",
+      "description": "Comments at the function definition should describe how the function performs its task, distinct from the declaration comments.",
+      "weight": 8
+    },
+    {
+      "source": "Function Comment",
+      "target": "Gargantuantable",
+      "description": "The GargantuanTable is used as an example in the style guide to illustrate proper function declaration comments describing iterator and pointer constraints.",
+      "weight": 5
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Function Comment",
+      "description": "The Google C++ Style Guide defines rules and expectations for function comments on declarations and definitions.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Class Comment",
+      "description": "The Google C++ Style Guide specifies what class comments should document, including synchronization assumptions and example usage snippets.",
+      "weight": 9
+    }
+  ]
+}

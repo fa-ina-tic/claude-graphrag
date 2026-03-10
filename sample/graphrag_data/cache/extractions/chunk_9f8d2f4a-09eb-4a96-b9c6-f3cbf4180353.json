@@ -1,0 +1,113 @@
+{
+  "chunk_id": "9f8d2f4a-09eb-4a96-b9c6-f3cbf4180353",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ produced by Google. This chunk defines naming rules for file names, type names, concept names, and variable names."
+    },
+    {
+      "name": "File Naming Rules",
+      "type": "CONCEPT",
+      "description": "Rules for naming C++ source files. File names should be all lowercase with underscores or dashes, C++ source files use .cc extension, header files use .h, and textually-included files use .inc."
+    },
+    {
+      "name": "Type Naming Rules",
+      "type": "CONCEPT",
+      "description": "Rules for naming C++ types including classes, structs, type aliases, enums, and type template parameters. Names start with a capital letter and use PascalCase with no underscores."
+    },
+    {
+      "name": "Concept Naming Rules",
+      "type": "CONCEPT",
+      "description": "Rules for naming C++ concepts. Concept names follow the same rules as type names (PascalCase)."
+    },
+    {
+      "name": "Variable Naming Rules",
+      "type": "CONCEPT",
+      "description": "Rules for naming C++ variables and function parameters. Names use snake_case; class data members additionally have trailing underscores."
+    },
+    {
+      "name": "Pascal Case",
+      "type": "CONCEPT",
+      "description": "A naming convention where each word starts with a capital letter and there are no underscores. Used for type names, concept names, and class names in the Google C++ Style Guide."
+    },
+    {
+      "name": "Snake Case",
+      "type": "CONCEPT",
+      "description": "A naming convention where all letters are lowercase and words are separated by underscores. Used for variable names and file names in the Google C++ Style Guide."
+    },
+    {
+      "name": "Urltable",
+      "type": "CONCEPT",
+      "description": "An example class name used in the style guide to illustrate PascalCase type naming conventions."
+    },
+    {
+      "name": "Urltableerror",
+      "type": "CONCEPT",
+      "description": "An example enum class name used in the style guide to illustrate PascalCase type naming conventions."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "File Naming Rules",
+      "description": "The Google C++ Style Guide defines file naming rules specifying lowercase names with underscores or dashes and specific file extensions.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Type Naming Rules",
+      "description": "The Google C++ Style Guide specifies that type names use PascalCase with no underscores.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Concept Naming Rules",
+      "description": "The Google C++ Style Guide specifies that concept names follow the same PascalCase rules as type names.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Variable Naming Rules",
+      "description": "The Google C++ Style Guide defines variable naming rules using snake_case, with trailing underscores for class data members.",
+      "weight": 9
+    },
+    {
+      "source": "Type Naming Rules",
+      "target": "Pascal Case",
+      "description": "Type naming rules in the Google C++ Style Guide mandate PascalCase for all type names.",
+      "weight": 9
+    },
+    {
+      "source": "Concept Naming Rules",
+      "target": "Pascal Case",
+      "description": "Concept naming rules follow the same PascalCase convention as type names.",
+      "weight": 8
+    },
+    {
+      "source": "Variable Naming Rules",
+      "target": "Snake Case",
+      "description": "Variable naming rules mandate snake_case for variable names and function parameters.",
+      "weight": 9
+    },
+    {
+      "source": "File Naming Rules",
+      "target": "Snake Case",
+      "description": "File names should be all lowercase, following a convention similar to snake_case.",
+      "weight": 7
+    },
+    {
+      "source": "Type Naming Rules",
+      "target": "Urltable",
+      "description": "UrlTable is used as an example of a correctly named class following PascalCase type naming rules.",
+      "weight": 5
+    },
+    {
+      "source": "Type Naming Rules",
+      "target": "Urltableerror",
+      "description": "UrlTableError is used as an example of a correctly named enum class following PascalCase type naming rules.",
+      "weight": 5
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "chunk_id": "0d7e8393-82aa-4d65-836a-1f5bb1c2a449",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide published by Google that provides rules and recommendations for writing C++ code, covering topics such as declaration order and function parameter conventions."
+    },
+    {
+      "name": "Declaration Order",
+      "type": "CONCEPT",
+      "description": "A C++ class organization guideline recommending that similar declarations be grouped together, with public members first, followed by protected, then private. Within each section, a specific ordering of types, constants, constructors, functions, and data members is preferred."
+    },
+    {
+      "name": "Google Test",
+      "type": "PRODUCT",
+      "description": "A C++ testing framework by Google. The style guide permits protected data members for test fixture classes defined in .cc files when using Google Test."
+    },
+    {
+      "name": "Test Fixture Class",
+      "type": "CONCEPT",
+      "description": "A class used in unit testing to share common setup. The style guide makes an exception to data member privacy rules for test fixture classes defined in .cc files when using Google Test."
+    },
+    {
+      "name": "Function Parameter Convention",
+      "type": "CONCEPT",
+      "description": "Guidelines for how function parameters should be declared and used in C++. Non-optional input parameters should be values or const references, while output and input/output parameters should be references, and optional parameters use std::optional or pointers."
+    },
+    {
+      "name": "Std::optional",
+      "type": "PRODUCT",
+      "description": "A C++ standard library type used to represent optional by-value inputs to functions. The style guide recommends using std::optional for optional input parameters."
+    },
+    {
+      "name": "Return Value",
+      "type": "CONCEPT",
+      "description": "The primary mechanism for a C++ function to provide output. The style guide recommends preferring return values over output parameters for improved readability and performance."
+    },
+    {
+      "name": "Output Parameter",
+      "type": "CONCEPT",
+      "description": "A function parameter used to pass results back to the caller. The style guide recommends using references for non-optional output parameters and non-const pointers for optional ones."
+    },
+    {
+      "name": "Totw #176",
+      "type": "OTHER",
+      "description": "A 'Tip of the Week' reference cited in the Google C++ Style Guide to support the recommendation of preferring return values over output parameters."
+    },
+    {
+      "name": "Lifetime Bug",
+      "type": "CONCEPT",
+      "description": "A category of programming error that occurs when a reference parameter binds to a temporary object, causing use-after-free or dangling reference issues. The style guide advises avoiding function designs that require a reference parameter to outlive the call."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Declaration Order",
+      "description": "The Google C++ Style Guide specifies a recommended declaration order for organizing members within C++ class definitions.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Google Test",
+      "description": "The Google C++ Style Guide makes a special exception allowing protected data members in test fixture classes when using Google Test.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Function Parameter Convention",
+      "description": "The Google C++ Style Guide establishes conventions for how function inputs, outputs, and optional parameters should be typed and passed.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Return Value",
+      "description": "The Google C++ Style Guide recommends preferring return values over output parameters for C++ functions.",
+      "weight": 8
+    },
+    {
+      "source": "Google Test",
+      "target": "Test Fixture Class",
+      "description": "Google Test uses test fixture classes, and the style guide's exception to access control rules applies specifically when using Google Test.",
+      "weight": 7
+    },
+    {
+      "source": "Return Value",
+      "target": "Output Parameter",
+      "description": "The style guide prefers return values over output parameters, recommending them as the primary way to provide function outputs.",
+      "weight": 8
+    },
+    {
+      "source": "Return Value",
+      "target": "Totw #176",
+      "description": "Totw #176 is cited as supporting evidence for the recommendation to prefer return values over output parameters.",
+      "weight": 5
+    },
+    {
+      "source": "Function Parameter Convention",
+      "target": "Std::optional",
+      "description": "The function parameter conventions recommend using std::optional to represent optional by-value input parameters.",
+      "weight": 7
+    },
+    {
+      "source": "Function Parameter Convention",
+      "target": "Output Parameter",
+      "description": "The function parameter conventions specify that non-optional output parameters should be references and optional outputs should be non-const pointers.",
+      "weight": 8
+    },
+    {
+      "source": "Function Parameter Convention",
+      "target": "Lifetime Bug",
+      "description": "The style guide warns against function designs that require reference parameters to outlive the call, as this can lead to lifetime bugs.",
+      "weight": 6
+    }
+  ]
+}

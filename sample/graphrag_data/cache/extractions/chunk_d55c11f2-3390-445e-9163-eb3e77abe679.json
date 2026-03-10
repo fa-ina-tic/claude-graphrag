@@ -1,0 +1,90 @@
+{
+  "chunk_id": "d55c11f2-3390-445e-9163-eb3e77abe679",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "Google's C++ style guide, which in this section provides guidance on precompiled headers and resource headers in the context of Windows code."
+    },
+    {
+      "name": "Precompiled Headers",
+      "type": "CONCEPT",
+      "description": "A compilation technique where common headers are preprocessed to speed up builds. The style guide advises avoiding explicit inclusion of the precompiled header file in source files and instead using the /FI compiler option to include it automatically."
+    },
+    {
+      "name": "Stdafx.h",
+      "type": "PRODUCT",
+      "description": "A commonly used name for a precompiled header file in Windows C++ projects. The style guide recommends using the /FI compiler option to include it automatically rather than including it explicitly in each source file."
+    },
+    {
+      "name": "Precompile.h",
+      "type": "PRODUCT",
+      "description": "Another commonly used name for a precompiled header file in Windows C++ projects, mentioned alongside StdAfx.h in the style guide."
+    },
+    {
+      "name": "Fi Compiler Option",
+      "type": "CONCEPT",
+      "description": "A Microsoft C++ compiler option (/FI) that forces inclusion of a named file, used to automatically include the precompiled header without explicit #include directives in each source file."
+    },
+    {
+      "name": "Resource Headers",
+      "type": "CONCEPT",
+      "description": "Header files typically named resource.h that contain only macros. The style guide states these do not need to conform to its style guidelines."
+    },
+    {
+      "name": "Exceptions",
+      "type": "CONCEPT",
+      "description": "C++ exception handling. The style guide reiterates that even when enabling exceptions for STL/ATL compatibility in Windows code, developers should not write their own exception handling code."
+    },
+    {
+      "name": "Stl",
+      "type": "PRODUCT",
+      "description": "The C++ Standard Template Library. Some STL implementations, including the one shipped with Visual C++, use exceptions, which the style guide acknowledges when discussing Windows code."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Precompiled Headers",
+      "description": "The style guide advises using the /FI compiler option to automatically include precompiled headers rather than including them explicitly in each source file.",
+      "weight": 8
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Resource Headers",
+      "description": "The style guide explicitly exempts resource headers from its style guidelines.",
+      "weight": 7
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Exceptions",
+      "description": "The style guide reiterates that exceptions should only be enabled minimally for STL/ATL compatibility and that developers should not write their own exception handling code.",
+      "weight": 8
+    },
+    {
+      "source": "Precompiled Headers",
+      "target": "Stdafx.h",
+      "description": "StdAfx.h is a typical precompiled header filename that the style guide recommends including via the /FI compiler option rather than explicit inclusion.",
+      "weight": 8
+    },
+    {
+      "source": "Precompiled Headers",
+      "target": "Precompile.h",
+      "description": "precompile.h is another typical precompiled header filename mentioned in the style guide alongside StdAfx.h.",
+      "weight": 7
+    },
+    {
+      "source": "Precompiled Headers",
+      "target": "Fi Compiler Option",
+      "description": "The /FI compiler option is the recommended mechanism for automatically including precompiled headers without explicit source-file includes.",
+      "weight": 9
+    },
+    {
+      "source": "Exceptions",
+      "target": "Stl",
+      "description": "Some STL implementations use exceptions, which is the reason the style guide permits enabling exceptions minimally in Windows code.",
+      "weight": 7
+    }
+  ]
+}

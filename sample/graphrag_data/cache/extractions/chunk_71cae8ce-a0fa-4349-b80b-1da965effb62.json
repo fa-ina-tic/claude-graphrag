@@ -1,0 +1,145 @@
+{
+  "chunk_id": "71cae8ce-a0fa-4349-b80b-1da965effb62",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Streams",
+      "type": "CONCEPT",
+      "description": "C++ I/O abstraction whose << operator chains can be costly for the compiler and whose stateful API parts (like imbue(), xalloc(), register_callback()) should be avoided according to Google's style guide."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "Google's C++ coding style guide that restricts streams to simple, ad-hoc, human-readable I/O and provides specific rules on operator overloading and formatting."
+    },
+    {
+      "name": "Absl::streamformat",
+      "type": "PRODUCT",
+      "description": "An Abseil library formatting function recommended over stream manipulators or formatting flags for controlling output details like number base, precision, or padding."
+    },
+    {
+      "name": "Abseil",
+      "type": "PRODUCT",
+      "description": "Google's open-source C++ library (absl) that provides utilities such as absl::StreamFormat() and string libraries as alternatives to std::stringstream."
+    },
+    {
+      "name": "Absl/strings",
+      "type": "PRODUCT",
+      "description": "An Abseil library module that provides string utilities recommended as a better alternative to std::stringstream."
+    },
+    {
+      "name": "Std::stringstream",
+      "type": "PRODUCT",
+      "description": "A C++ standard library stream for string operations; the style guide suggests absl/strings or equivalent as a better alternative."
+    },
+    {
+      "name": "Std::cerr",
+      "type": "PRODUCT",
+      "description": "A C++ standard error stream; the style guide recommends logging libraries over std::cerr for diagnostic output."
+    },
+    {
+      "name": "Std::clog",
+      "type": "PRODUCT",
+      "description": "A C++ standard logging stream; the style guide recommends logging libraries over std::clog for diagnostic output."
+    },
+    {
+      "name": "Debugstring",
+      "type": "CONCEPT",
+      "description": "A naming convention for methods that produce a human-readable debug representation of an object's internals, recommended instead of exposing implementation details via the << operator."
+    },
+    {
+      "name": "Preincrement And Predecrement",
+      "type": "CONCEPT",
+      "description": "The prefix forms (++i, --i) of increment and decrement operators, which are generally more readable and never less efficient than their postfix counterparts; preferred by Google's style guide."
+    },
+    {
+      "name": "Postfix Increment And Decrement",
+      "type": "CONCEPT",
+      "description": "The postfix forms (i++, i--) of increment and decrement operators that evaluate to the value before modification; used only when the postfix result is explicitly needed."
+    },
+    {
+      "name": "Google",
+      "type": "ORGANIZATION",
+      "description": "A technology company whose C++ style guide restricts streams usage and promotes prefix increment/decrement operators."
+    },
+    {
+      "name": "C",
+      "type": "PRODUCT",
+      "description": "A programming language where the tradition of using post-increment developed, even when the expression value is not used, especially in for loops."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Streams",
+      "description": "The Google C++ Style Guide restricts streams to simple usages and prohibits use of stateful stream API parts.",
+      "weight": 10
+    },
+    {
+      "source": "Absl::streamformat",
+      "target": "Streams",
+      "description": "absl::StreamFormat() is recommended as an explicit formatting function to replace stream manipulators or formatting flags.",
+      "weight": 8
+    },
+    {
+      "source": "Absl::streamformat",
+      "target": "Abseil",
+      "description": "absl::StreamFormat() is part of the Abseil library.",
+      "weight": 9
+    },
+    {
+      "source": "Absl/strings",
+      "target": "Std::stringstream",
+      "description": "absl/strings is recommended as a better alternative to std::stringstream.",
+      "weight": 7
+    },
+    {
+      "source": "Absl/strings",
+      "target": "Abseil",
+      "description": "absl/strings is a module of the Abseil library.",
+      "weight": 9
+    },
+    {
+      "source": "Streams",
+      "target": "Std::cerr",
+      "description": "std::cerr is part of the C++ streams API; logging libraries are recommended over it for diagnostic output.",
+      "weight": 7
+    },
+    {
+      "source": "Streams",
+      "target": "Std::clog",
+      "description": "std::clog is part of the C++ streams API; logging libraries are recommended over it for diagnostic output.",
+      "weight": 7
+    },
+    {
+      "source": "Streams",
+      "target": "Debugstring",
+      "description": "DebugString() named methods are recommended over exposing object internals via the << streaming operator.",
+      "weight": 6
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Preincrement And Predecrement",
+      "description": "The Google C++ Style Guide recommends using prefix increment/decrement operators unless postfix semantics are explicitly needed.",
+      "weight": 9
+    },
+    {
+      "source": "Preincrement And Predecrement",
+      "target": "Postfix Increment And Decrement",
+      "description": "Prefix increment/decrement is preferred over postfix because it is more readable and never less efficient.",
+      "weight": 8
+    },
+    {
+      "source": "C",
+      "target": "Postfix Increment And Decrement",
+      "description": "The tradition of using post-increment developed in C, even when the result of the expression is not used.",
+      "weight": 6
+    },
+    {
+      "source": "Google",
+      "target": "Google C++ Style Guide",
+      "description": "Google maintains the Google C++ Style Guide as its C++ coding standard.",
+      "weight": 9
+    }
+  ]
+}

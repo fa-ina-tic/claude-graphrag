@@ -1,0 +1,79 @@
+{
+  "chunk_id": "dfd08bc8-460c-40df-a0d5-79c3257698de",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "C++",
+      "type": "PRODUCT",
+      "description": "A programming language with a standard that provides features and idioms that are sometimes flawed or designed without particular codebases in mind, prompting style guide restrictions or bans on certain standard features."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A style guide that prioritizes reader experience and consistency, including consistency with the broader C++ community where appropriate, and that may constrain or ban standard C++ features when those features are flawed or ill-suited to Google's codebase."
+    },
+    {
+      "name": "Std::unique_ptr",
+      "type": "PRODUCT",
+      "description": "A C++ smart pointer type used as an example of 'leaving a trace for the reader': it unambiguously demonstrates ownership transfer at the call site, illustrating the principle of optimizing for the reader."
+    },
+    {
+      "name": "C++ Standard",
+      "type": "CONCEPT",
+      "description": "The formal specification of the C++ language, which provides features and idioms that may be used or constrained depending on whether they suit a given codebase's needs."
+    },
+    {
+      "name": "Optimize For The Reader",
+      "type": "CONCEPT",
+      "description": "A core style guide principle that prioritizes the experience of software engineers reading, maintaining, and debugging code over ease of writing it, including leaving textual hints for surprising or unusual code behavior."
+    },
+    {
+      "name": "Be Consistent With Existing Code",
+      "type": "CONCEPT",
+      "description": "A style guide principle that advocates using one style consistently throughout a codebase to enable focus on important issues, support automation tools, and reduce unproductive debate about style choices."
+    },
+    {
+      "name": "Be Consistent With The Broader C++ Community",
+      "type": "CONCEPT",
+      "description": "A style guide principle that values consistency with how other organizations use C++, while allowing constraints or bans on standard features when those features are flawed or poorly suited to the codebase."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Optimize For The Reader",
+      "description": "The Style Guide enshrines 'Optimize for the Reader' as a core principle, explicitly prioritizing reader experience over writer convenience.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Be Consistent With Existing Code",
+      "description": "The Style Guide promotes consistency within the codebase as a principle that enables automation and reduces unproductive debate.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Be Consistent With The Broader C++ Community",
+      "description": "The Style Guide includes consistency with the broader C++ community as a principle, while allowing exceptions when standard features are flawed.",
+      "weight": 8
+    },
+    {
+      "source": "Optimize For The Reader",
+      "target": "Std::unique_ptr",
+      "description": "std::unique_ptr is cited as an example of the 'leave a trace for the reader' sub-point of the Optimize for the Reader principle.",
+      "weight": 5
+    },
+    {
+      "source": "Be Consistent With The Broader C++ Community",
+      "target": "C++ Standard",
+      "description": "The principle of consistency with the broader C++ community references the C++ standard as a source of features and idioms, though standard features may be constrained when flawed.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "C++",
+      "description": "The Style Guide governs C++ coding conventions and may constrain or ban standard C++ features when they do not suit the codebase.",
+      "weight": 9
+    }
+  ]
+}

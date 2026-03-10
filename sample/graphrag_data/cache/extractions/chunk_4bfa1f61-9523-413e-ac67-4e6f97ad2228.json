@@ -1,0 +1,41 @@
+{
+  "chunk_id": "4bfa1f61-9523-413e-ac67-4e6f97ad2228",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A comprehensive style guide produced by Google for writing C++ code. It covers topics including header files, scoping, classes, functions, naming, comments, and formatting, with the goal of managing C++ complexity and ensuring code readability and maintainability."
+    },
+    {
+      "name": "Google",
+      "type": "ORGANIZATION",
+      "description": "A major technology company whose open-source projects use C++ as one of the main development languages. Google authored the C++ Style Guide to govern coding conventions across its codebase."
+    },
+    {
+      "name": "C++",
+      "type": "PRODUCT",
+      "description": "A powerful general-purpose programming language that is one of the main development languages used by Google's open-source projects. It has many powerful features that bring complexity, making code more bug-prone and harder to read and maintain."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google",
+      "target": "Google C++ Style Guide",
+      "description": "Google authored and maintains the C++ Style Guide to describe the dos and don'ts of writing C++ code across its projects.",
+      "weight": 10
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "C++",
+      "description": "The Google C++ Style Guide governs how C++ code should be written, managing the complexity inherent in the language.",
+      "weight": 9
+    },
+    {
+      "source": "Google",
+      "target": "C++",
+      "description": "Google uses C++ as one of the main development languages for its open-source projects.",
+      "weight": 8
+    }
+  ]
+}

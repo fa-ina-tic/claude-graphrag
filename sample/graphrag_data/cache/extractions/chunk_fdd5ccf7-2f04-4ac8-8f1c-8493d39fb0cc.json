@@ -1,0 +1,146 @@
+{
+  "chunk_id": "fdd5ccf7-2f04-4ac8-8f1c-8493d39fb0cc",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ produced by Google. This chunk covers enumerator naming, template parameter naming, macro naming, alias naming, exceptions to naming rules, and the beginning of commenting rules."
+    },
+    {
+      "name": "Enumerator Naming Rules",
+      "type": "CONCEPT",
+      "description": "Rules requiring enumerators to use constant-style kEnumName naming. Prior to January 2009, macro-style naming was used, which caused name collisions between enum values and macros."
+    },
+    {
+      "name": "Template Parameter Naming Rules",
+      "type": "CONCEPT",
+      "description": "Rules specifying that template parameters follow the naming style of their category: type template parameters follow type naming rules and non-type template parameters follow variable or constant naming rules."
+    },
+    {
+      "name": "Macro Naming Rules",
+      "type": "CONCEPT",
+      "description": "Rules specifying that C++ macros, if used at all, must be named with all capitals and underscores with a project-specific prefix, e.g., MYPROJECT_ROUND. The style guide strongly discourages macro use."
+    },
+    {
+      "name": "Alias Naming Rules",
+      "type": "CONCEPT",
+      "description": "Rules specifying that the name for an alias follows the same principles as any other new name, applied in the context where the alias is defined."
+    },
+    {
+      "name": "Exceptions To Naming Rules",
+      "type": "CONCEPT",
+      "description": "Allowances for following existing C, C++, or Rust naming conventions when naming entities analogous to existing standard constructs (e.g., open(), pos, STL conventions, INT_MAX)."
+    },
+    {
+      "name": "Comment Style Rules",
+      "type": "CONCEPT",
+      "description": "Rules about how to write comments in C++ code. Comments are described as vital for readability, and the style guide recommends self-documenting code with sensible names. Either // or /* */ syntax is acceptable."
+    },
+    {
+      "name": "File Comments",
+      "type": "CONCEPT",
+      "description": "Comments placed at the start of a source file. The style guide requires starting each file with license boilerplate."
+    },
+    {
+      "name": "Macros",
+      "type": "CONCEPT",
+      "description": "Preprocessor directives in C++ that perform text substitution. The style guide strongly discourages their use and requires them to use all-caps names with a project-specific prefix if used."
+    },
+    {
+      "name": "Rust",
+      "type": "PRODUCT",
+      "description": "A programming language. The style guide mentions Rust in the context of exceptions to naming rules, where interop with Rust may warrant following Rust naming conventions."
+    },
+    {
+      "name": "Urltableerror",
+      "type": "CONCEPT",
+      "description": "An example enum class used to demonstrate correct constant-style enumerator naming (kOk, kOutOfMemory, kMalformedInput)."
+    },
+    {
+      "name": "Alternateurltableerror",
+      "type": "CONCEPT",
+      "description": "An example enum class used to demonstrate the old, discouraged macro-style enumerator naming (OK, OUT_OF_MEMORY, MALFORMED_INPUT)."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Enumerator Naming Rules",
+      "description": "The Google C++ Style Guide requires constant-style kEnumName naming for enumerators, replacing the old macro-style that caused name collisions.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Template Parameter Naming Rules",
+      "description": "The Google C++ Style Guide specifies that template parameters follow the naming conventions of their respective category.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Macro Naming Rules",
+      "description": "The Google C++ Style Guide strongly discourages macros and requires all-caps plus project-prefix naming if they must be used.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Alias Naming Rules",
+      "description": "The Google C++ Style Guide specifies that alias names follow the same principles as other new names in the context where the alias is defined.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Exceptions To Naming Rules",
+      "description": "The Google C++ Style Guide allows exceptions to naming rules when entities are analogous to existing C, C++, or Rust constructs.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Comment Style Rules",
+      "description": "The Google C++ Style Guide provides rules on comment style, stating both // and /* */ are acceptable but // is more common.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "File Comments",
+      "description": "The Google C++ Style Guide requires each file to begin with license boilerplate.",
+      "weight": 8
+    },
+    {
+      "source": "Macro Naming Rules",
+      "target": "Macros",
+      "description": "Macro naming rules govern how macros must be named when their use is unavoidable.",
+      "weight": 9
+    },
+    {
+      "source": "Enumerator Naming Rules",
+      "target": "Macros",
+      "description": "The change to constant-style enumerator naming was made because the previous macro-style caused name collisions between enum values and macros.",
+      "weight": 7
+    },
+    {
+      "source": "Enumerator Naming Rules",
+      "target": "Urltableerror",
+      "description": "UrlTableError illustrates correct constant-style enumerator naming.",
+      "weight": 6
+    },
+    {
+      "source": "Enumerator Naming Rules",
+      "target": "Alternateurltableerror",
+      "description": "AlternateUrlTableError illustrates the discouraged macro-style enumerator naming.",
+      "weight": 6
+    },
+    {
+      "source": "Exceptions To Naming Rules",
+      "target": "Rust",
+      "description": "Exceptions to naming rules include following Rust naming conventions when interoperating with Rust via interop.",
+      "weight": 6
+    },
+    {
+      "source": "Comment Style Rules",
+      "target": "File Comments",
+      "description": "File comments are one specific type of comment described under the comment style rules.",
+      "weight": 7
+    }
+  ]
+}

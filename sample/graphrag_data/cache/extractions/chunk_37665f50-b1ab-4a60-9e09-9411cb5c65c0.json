@@ -1,0 +1,112 @@
+{
+  "chunk_id": "37665f50-b1ab-4a60-9e09-9411cb5c65c0",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Static Storage Duration Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable that lives from the point of its initialization until the end of the program. These include global variables (namespace scope), static data members of classes, and function-local variables declared with the static specifier."
+    },
+    {
+      "name": "Dynamic Initialization",
+      "type": "CONCEPT",
+      "description": "Non-trivial initialization of C++ objects at runtime, such as a constructor that allocates memory or a variable initialized with the current process ID. Dynamic initialization is not ordered across translation units."
+    },
+    {
+      "name": "Static Initialization",
+      "type": "CONCEPT",
+      "description": "The initialization of an object with a constant or zero-initialization before program startup. Static initialization always happens to objects with static storage duration and precedes dynamic initialization if the latter is required."
+    },
+    {
+      "name": "Global Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable declared at namespace scope with static storage duration. Global and static variables using dynamic initialization or having non-trivial destructors can create ordering-related bugs."
+    },
+    {
+      "name": "Translation Unit",
+      "type": "CONCEPT",
+      "description": "A single compilation unit in C++, typically one source file and all its included headers. Dynamic initialization is not ordered across translation units, which can lead to hard-to-find bugs."
+    },
+    {
+      "name": "Constexpr",
+      "type": "CONCEPT",
+      "description": "A C++ specifier indicating that a value or function can be evaluated at compile time. A global variable satisfies static storage duration requirements if its declaration could be constexpr."
+    },
+    {
+      "name": "Destructor",
+      "type": "CONCEPT",
+      "description": "A special C++ member function invoked when an object is destroyed. Destruction of objects with static storage duration happens in reverse order of initialization, which can cause access-after-lifetime bugs."
+    },
+    {
+      "name": "Function-Local Static Variable",
+      "type": "CONCEPT",
+      "description": "A variable inside a function declared with the static specifier. Function-local static variables are initialized when control first passes through their declaration, unlike other static storage duration variables."
+    },
+    {
+      "name": "Namespace Scope Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable declared at namespace scope, also known as a global variable. These are initialized as part of program startup along with other objects with static storage duration."
+    },
+    {
+      "name": "Static Data Member",
+      "type": "CONCEPT",
+      "description": "A C++ class member that is shared across all instances of a class and has static storage duration. Dynamic initialization for static class member variables is discouraged but allowed in limited circumstances."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Static Storage Duration Variable",
+      "target": "Dynamic Initialization",
+      "description": "Objects with static storage duration may undergo dynamic initialization after static initialization if required.",
+      "weight": 9
+    },
+    {
+      "source": "Static Storage Duration Variable",
+      "target": "Static Initialization",
+      "description": "Static initialization always happens to objects with static storage duration, initializing them to a constant or zero representation.",
+      "weight": 9
+    },
+    {
+      "source": "Dynamic Initialization",
+      "target": "Translation Unit",
+      "description": "Dynamic initialization is not ordered across translation units, which can cause objects to be accessed before their lifetimes begin.",
+      "weight": 9
+    },
+    {
+      "source": "Global Variable",
+      "target": "Static Storage Duration Variable",
+      "description": "Global variables are variables at namespace scope with static storage duration.",
+      "weight": 9
+    },
+    {
+      "source": "Static Data Member",
+      "target": "Static Storage Duration Variable",
+      "description": "Static data members of classes have static storage duration.",
+      "weight": 8
+    },
+    {
+      "source": "Function-Local Static Variable",
+      "target": "Static Storage Duration Variable",
+      "description": "Function-local variables declared with the static specifier have static storage duration and are initialized when control first passes through their declaration.",
+      "weight": 8
+    },
+    {
+      "source": "Destructor",
+      "target": "Static Storage Duration Variable",
+      "description": "All objects with static storage duration are destroyed at program exit, in reverse order of initialization.",
+      "weight": 8
+    },
+    {
+      "source": "Constexpr",
+      "target": "Static Storage Duration Variable",
+      "description": "A global variable that could be constexpr satisfies the requirements for static storage duration without dynamic initialization.",
+      "weight": 7
+    },
+    {
+      "source": "Namespace Scope Variable",
+      "target": "Global Variable",
+      "description": "Variables at namespace scope are referred to as global variables.",
+      "weight": 9
+    }
+  ]
+}

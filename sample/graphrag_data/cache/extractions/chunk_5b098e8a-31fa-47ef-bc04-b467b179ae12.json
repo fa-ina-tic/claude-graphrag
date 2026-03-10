@@ -1,0 +1,107 @@
+{
+  "chunk_id": "5b098e8a-31fa-47ef-bc04-b467b179ae12",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "A style guide published by Google defining C++ coding conventions, including rules for braces, switch statements, empty loops, and pointer/reference formatting."
+    },
+    {
+      "name": "Curly Braces",
+      "type": "CONCEPT",
+      "description": "Block delimiters in C++ used to enclose controlled statements. The style guide allows omitting braces for very short single-line or two-line if statements as a historical exception, but requires them for multi-keyword statements."
+    },
+    {
+      "name": "Switch Statement",
+      "type": "CONCEPT",
+      "description": "A C++ branching construct with case blocks. Case blocks may optionally include curly braces, placed with a 2-space indent and the body at 4-space indent."
+    },
+    {
+      "name": "If Statement",
+      "type": "CONCEPT",
+      "description": "A C++ branching statement. As a historical exception, braces may be omitted if the entire statement fits on one or two lines, but not for if-else combinations."
+    },
+    {
+      "name": "Do While Statement",
+      "type": "CONCEPT",
+      "description": "A C++ looping construct. The style guide requires braces even for short do-while statements; it is a multi-keyword statement that cannot use the single-line brace-omission exception."
+    },
+    {
+      "name": "Empty Loop Body",
+      "type": "CONCEPT",
+      "description": "A loop with no executable statements in its body. The style guide requires using either an empty pair of braces or the continue keyword, not a lone semicolon."
+    },
+    {
+      "name": "Pointer And Reference Expressions",
+      "type": "CONCEPT",
+      "description": "C++ expressions and type declarations involving pointer (*) or reference (&) operators. The style guide specifies no spaces around period or arrow operators and no trailing spaces after pointer operators."
+    },
+    {
+      "name": "Arrow Operator",
+      "type": "CONCEPT",
+      "description": "The -> operator in C++ used to access members through a pointer. No spaces are placed around it when accessing a member."
+    },
+    {
+      "name": "Period Operator",
+      "type": "CONCEPT",
+      "description": "The . operator in C++ used to access members of an object. No spaces are placed around it when accessing a member."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Curly Braces",
+      "description": "The Google C++ Style Guide specifies rules and exceptions for when curly braces may be omitted in controlled statements.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Switch Statement",
+      "description": "The style guide defines formatting for case blocks in switch statements, including optional brace placement.",
+      "weight": 8
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Empty Loop Body",
+      "description": "The style guide mandates that empty loop bodies use empty braces or continue, not a semicolon.",
+      "weight": 8
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Pointer And Reference Expressions",
+      "description": "The style guide specifies formatting rules for pointer and reference expressions and type declarations.",
+      "weight": 9
+    },
+    {
+      "source": "If Statement",
+      "target": "Curly Braces",
+      "description": "The style guide allows omitting curly braces from if statements when the entire statement fits on one or two lines.",
+      "weight": 7
+    },
+    {
+      "source": "Do While Statement",
+      "target": "Curly Braces",
+      "description": "Do-while is a multi-keyword statement that cannot use the brace-omission exception and must always have braces.",
+      "weight": 8
+    },
+    {
+      "source": "Switch Statement",
+      "target": "Curly Braces",
+      "description": "Case blocks in switch statements may optionally include curly braces placed at a specific indent level.",
+      "weight": 6
+    },
+    {
+      "source": "Pointer And Reference Expressions",
+      "target": "Arrow Operator",
+      "description": "No spaces are placed around the arrow operator when accessing members through a pointer.",
+      "weight": 7
+    },
+    {
+      "source": "Pointer And Reference Expressions",
+      "target": "Period Operator",
+      "description": "No spaces are placed around the period operator when accessing members of an object.",
+      "weight": 7
+    }
+  ]
+}

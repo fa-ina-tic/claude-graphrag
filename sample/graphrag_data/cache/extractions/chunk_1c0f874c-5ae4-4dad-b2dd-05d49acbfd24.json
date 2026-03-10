@@ -1,0 +1,124 @@
+{
+  "chunk_id": "1c0f874c-5ae4-4dad-b2dd-05d49acbfd24",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Lambda Expressions",
+      "type": "CONCEPT",
+      "description": "Anonymous function objects in C++ that can capture variables from the enclosing scope. They are more concise than other ways of defining function objects for STL algorithms, but variable capture can cause dangling-pointer bugs."
+    },
+    {
+      "name": "Init Captures",
+      "type": "CONCEPT",
+      "description": "Also called 'generalized lambda captures', these allow a lambda capture to have an explicit initializer. They can capture move-only variables by value and are a fully general way to define members of a lambda object, but they inherently rely on type deduction."
+    },
+    {
+      "name": "Std::unique_ptr",
+      "type": "PRODUCT",
+      "description": "A C++ standard library smart pointer representing unique ownership. Used in the text as an example of a move-only variable that can be captured using init captures."
+    },
+    {
+      "name": "Auto",
+      "type": "CONCEPT",
+      "description": "A C++ keyword for automatic type deduction. Init captures use the same type deduction rules as auto, inheriting its drawbacks."
+    },
+    {
+      "name": "Stl Algorithms",
+      "type": "CONCEPT",
+      "description": "A collection of standard template library algorithms in C++. Lambdas are commonly passed to STL algorithms as function objects, offering a more concise alternative to other function object definitions."
+    },
+    {
+      "name": "Std::function",
+      "type": "PRODUCT",
+      "description": "A C++ standard library type that can hold any callable object. It can be used in combination with lambdas and std::bind as a general-purpose callback mechanism."
+    },
+    {
+      "name": "Std::bind",
+      "type": "PRODUCT",
+      "description": "A C++ standard library utility for binding function arguments. It can be combined with lambdas and std::function as a general-purpose callback mechanism."
+    },
+    {
+      "name": "Dangling-Pointer Bugs",
+      "type": "CONCEPT",
+      "description": "A class of bugs caused by accessing memory that has been freed or gone out of scope. Lambda variable capture is a source of dangling-pointer bugs, particularly when a lambda escapes the current scope."
+    },
+    {
+      "name": "Default Capture By Value",
+      "type": "CONCEPT",
+      "description": "A lambda capture mode using [=] that implicitly captures referenced variables by value. It can be misleading because it does not prevent dangling-pointer bugs when pointers are captured."
+    },
+    {
+      "name": "Default Capture By Reference",
+      "type": "CONCEPT",
+      "description": "A lambda capture mode using [&] that implicitly captures referenced variables by reference, including 'this'. It has lifetime issues if the lambda outlives the captured references."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Lambda Expressions",
+      "target": "Init Captures",
+      "description": "Init captures (generalized lambda captures) are a special form of lambda capture that allow an explicit initializer expression.",
+      "weight": 8
+    },
+    {
+      "source": "Lambda Expressions",
+      "target": "Stl Algorithms",
+      "description": "Lambdas are a concise alternative to other function objects when passed to STL algorithms.",
+      "weight": 8
+    },
+    {
+      "source": "Lambda Expressions",
+      "target": "Std::function",
+      "description": "Lambdas, std::function, and std::bind can be combined as a general-purpose callback mechanism.",
+      "weight": 7
+    },
+    {
+      "source": "Lambda Expressions",
+      "target": "Std::bind",
+      "description": "Lambdas and std::bind can be used together as a general-purpose callback mechanism.",
+      "weight": 7
+    },
+    {
+      "source": "Lambda Expressions",
+      "target": "Dangling-Pointer Bugs",
+      "description": "Variable capture in lambdas can be a source of dangling-pointer bugs, especially when a lambda escapes the current scope.",
+      "weight": 8
+    },
+    {
+      "source": "Lambda Expressions",
+      "target": "Default Capture By Value",
+      "description": "Default capture by value is a lambda capture mode that can be misleading because it does not prevent dangling-pointer bugs.",
+      "weight": 7
+    },
+    {
+      "source": "Lambda Expressions",
+      "target": "Default Capture By Reference",
+      "description": "Default capture by reference is a lambda capture mode that has lifetime issues if the lambda outlives the captured references.",
+      "weight": 7
+    },
+    {
+      "source": "Init Captures",
+      "target": "Auto",
+      "description": "The type of a capture with an initializer is deduced using the same rules as auto, inheriting its drawbacks.",
+      "weight": 7
+    },
+    {
+      "source": "Init Captures",
+      "target": "Std::unique_ptr",
+      "description": "Init captures are used as an example to capture move-only types like std::unique_ptr by value.",
+      "weight": 6
+    },
+    {
+      "source": "Default Capture By Value",
+      "target": "Dangling-Pointer Bugs",
+      "description": "Default capture by value does not prevent dangling-pointer bugs because capturing a pointer by value does not deep-copy it.",
+      "weight": 8
+    },
+    {
+      "source": "Std::function",
+      "target": "Std::bind",
+      "description": "std::function and std::bind are commonly used together as part of a callback mechanism along with lambdas.",
+      "weight": 6
+    }
+  ]
+}

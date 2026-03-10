@@ -1,0 +1,123 @@
+{
+  "chunk_id": "e5813e73-e304-48ca-b640-4abe5c480e34",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "C++ Exceptions",
+      "type": "CONCEPT",
+      "description": "A C++ language feature that Google prohibits in its codebase and open-source projects because existing Google C++ code is not exception-tolerant, and the conversion would be slow and error-prone."
+    },
+    {
+      "name": "Google",
+      "type": "ORGANIZATION",
+      "description": "A technology company whose existing C++ codebase is not prepared to deal with exceptions, making exception adoption costly and difficult."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "Google's coding style guide that prohibits C++ exceptions and related features like std::exception_ptr and std::nested_exception, with a specific exception for Windows code."
+    },
+    {
+      "name": "Error Codes",
+      "type": "CONCEPT",
+      "description": "An alternative to exceptions for error handling; Google believes they do not introduce a significant burden compared to exceptions."
+    },
+    {
+      "name": "Assertions",
+      "type": "CONCEPT",
+      "description": "An alternative to exceptions for detecting programming errors at runtime; Google considers them a viable alternative that does not impose a significant burden."
+    },
+    {
+      "name": "Std::exception_ptr",
+      "type": "PRODUCT",
+      "description": "A C++ standard library type related to exception handling that is prohibited under Google's exception ban."
+    },
+    {
+      "name": "Std::nested_exception",
+      "type": "PRODUCT",
+      "description": "A C++ standard library feature related to exception handling that is prohibited under Google's exception ban."
+    },
+    {
+      "name": "Windows",
+      "type": "PRODUCT",
+      "description": "An operating system for which Google's C++ Style Guide makes an exception to the general prohibition on C++ exceptions."
+    },
+    {
+      "name": "Noexcept Specifier",
+      "type": "CONCEPT",
+      "description": "A C++ specifier used to declare that a function will not throw exceptions; if an exception escapes a noexcept function, the program crashes via std::terminate."
+    },
+    {
+      "name": "Std::terminate",
+      "type": "PRODUCT",
+      "description": "A C++ standard library function that is called to crash the program when an exception escapes from a function marked noexcept."
+    },
+    {
+      "name": "Noexcept Operator",
+      "type": "CONCEPT",
+      "description": "A C++ compile-time operator that checks and returns true if an expression is declared to not throw any exceptions."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google",
+      "target": "C++ Exceptions",
+      "description": "Google advises against using C++ exceptions because its existing codebase is not exception-tolerant, making adoption costly.",
+      "weight": 10
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "C++ Exceptions",
+      "description": "The Google C++ Style Guide prohibits C++ exceptions and related features, with an exception for Windows code.",
+      "weight": 10
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Std::exception_ptr",
+      "description": "The Google C++ Style Guide prohibits std::exception_ptr as a feature related to exception handling.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Std::nested_exception",
+      "description": "The Google C++ Style Guide prohibits std::nested_exception as a feature related to exception handling.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Windows",
+      "description": "The Google C++ Style Guide makes a specific exception to allow exception-handling features in Windows code.",
+      "weight": 7
+    },
+    {
+      "source": "C++ Exceptions",
+      "target": "Error Codes",
+      "description": "Error codes are presented as an alternative to exceptions that Google finds does not introduce a significant burden.",
+      "weight": 7
+    },
+    {
+      "source": "C++ Exceptions",
+      "target": "Assertions",
+      "description": "Assertions are presented as an alternative to exceptions that Google finds does not introduce a significant burden.",
+      "weight": 7
+    },
+    {
+      "source": "Noexcept Specifier",
+      "target": "Std::terminate",
+      "description": "When a function is marked noexcept and an exception escapes it, std::terminate is called to crash the program.",
+      "weight": 9
+    },
+    {
+      "source": "Noexcept Specifier",
+      "target": "C++ Exceptions",
+      "description": "The noexcept specifier is used to declare that a function will not throw C++ exceptions.",
+      "weight": 8
+    },
+    {
+      "source": "Noexcept Operator",
+      "target": "Noexcept Specifier",
+      "description": "The noexcept operator performs a compile-time check to verify if an expression is declared noexcept.",
+      "weight": 8
+    }
+  ]
+}

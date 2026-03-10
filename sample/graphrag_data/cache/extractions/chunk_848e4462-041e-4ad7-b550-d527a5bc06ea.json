@@ -1,0 +1,113 @@
+{
+  "chunk_id": "848e4462-041e-4ad7-b550-d527a5bc06ea",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide published by Google providing rules for C++ programming, including detailed guidance on ownership, smart pointers, and dynamic memory management."
+    },
+    {
+      "name": "Ownership",
+      "type": "CONCEPT",
+      "description": "A bookkeeping technique for managing dynamically allocated memory and other resources in C++. The guide prefers single, fixed owners and recommends explicit ownership transfer via smart pointers."
+    },
+    {
+      "name": "Smart Pointer",
+      "type": "CONCEPT",
+      "description": "A C++ class that acts like a pointer and can automate ownership bookkeeping, ensuring dynamically allocated objects are properly deleted. Examples include std::unique_ptr and std::shared_ptr."
+    },
+    {
+      "name": "Std::unique_ptr",
+      "type": "PRODUCT",
+      "description": "A C++ standard library smart pointer expressing exclusive ownership of a dynamically allocated object. It cannot be copied but can be moved to represent ownership transfer, and deletes the object when it goes out of scope."
+    },
+    {
+      "name": "Std::shared_ptr",
+      "type": "PRODUCT",
+      "description": "A C++ standard library smart pointer expressing shared ownership of a dynamically allocated object. The object is deleted when the last std::shared_ptr is destroyed."
+    },
+    {
+      "name": "Dynamic Memory Allocation",
+      "type": "CONCEPT",
+      "description": "The runtime allocation of memory in C++. The guide emphasizes that it is virtually impossible to manage dynamically allocated memory without some form of ownership logic."
+    },
+    {
+      "name": "Value Semantics",
+      "type": "CONCEPT",
+      "description": "An approach to object handling where objects are passed and stored by value (copied). The guide notes its performance costs are often overestimated compared to ownership transfer semantics."
+    },
+    {
+      "name": "Pointer Semantics",
+      "type": "CONCEPT",
+      "description": "An approach to object handling using pointers, which introduces concerns about ownership, aliasing, lifetime, and mutability. More complex than value semantics, especially in APIs."
+    },
+    {
+      "name": "Move Semantics",
+      "type": "CONCEPT",
+      "description": "A C++ feature that allows transferring resources from one object to another rather than copying them. std::unique_ptr uses move semantics to express ownership transfer."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Ownership",
+      "description": "The Google C++ Style Guide prescribes rules for ownership of dynamically allocated objects, preferring single, fixed owners and explicit transfer via smart pointers.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Smart Pointer",
+      "description": "The Google C++ Style Guide recommends smart pointers to automate ownership bookkeeping and make ownership logic explicit.",
+      "weight": 9
+    },
+    {
+      "source": "Ownership",
+      "target": "Dynamic Memory Allocation",
+      "description": "Ownership is a bookkeeping technique specifically for managing dynamically allocated memory, ensuring objects are deleted when no longer needed.",
+      "weight": 9
+    },
+    {
+      "source": "Smart Pointer",
+      "target": "Ownership",
+      "description": "Smart pointers automate ownership bookkeeping, making ownership explicit, self-documenting, and unambiguous while eliminating large classes of errors.",
+      "weight": 9
+    },
+    {
+      "source": "Smart Pointer",
+      "target": "Std::unique_ptr",
+      "description": "std::unique_ptr is a smart pointer type expressing exclusive ownership, deleting the managed object when it goes out of scope.",
+      "weight": 9
+    },
+    {
+      "source": "Smart Pointer",
+      "target": "Std::shared_ptr",
+      "description": "std::shared_ptr is a smart pointer type expressing shared ownership, with the object deleted when the last copy is destroyed.",
+      "weight": 9
+    },
+    {
+      "source": "Std::unique_ptr",
+      "target": "Move Semantics",
+      "description": "std::unique_ptr uses move semantics to express ownership transfer, since it cannot be copied.",
+      "weight": 8
+    },
+    {
+      "source": "Ownership",
+      "target": "Pointer Semantics",
+      "description": "Ownership must be represented and transferred via pointers, which introduces the added complexity of pointer semantics compared to value semantics.",
+      "weight": 7
+    },
+    {
+      "source": "Pointer Semantics",
+      "target": "Value Semantics",
+      "description": "Pointer semantics are more complex than value semantics, particularly in APIs, as they require reasoning about ownership, aliasing, and lifetime.",
+      "weight": 7
+    },
+    {
+      "source": "Std::shared_ptr",
+      "target": "Ownership",
+      "description": "std::shared_ptr implements shared ownership where all copies share responsibility and the object is deleted when the last shared_ptr is destroyed.",
+      "weight": 8
+    }
+  ]
+}

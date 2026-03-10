@@ -1,0 +1,74 @@
+{
+  "chunk_id": "0a163cca-294b-4b01-b3d8-e123702de2ee",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Define Guard",
+      "type": "CONCEPT",
+      "description": "A preprocessor directive pattern required in all header files to prevent multiple inclusion. The symbol name format is <PROJECT>_<PATH>_<FILE>_H_, based on the full path in the project's source tree to guarantee uniqueness."
+    },
+    {
+      "name": "Include What You Use",
+      "type": "CONCEPT",
+      "description": "A style guide rule requiring that if a source or header file refers to a symbol defined elsewhere, it must directly include the header file that provides that symbol's declaration or definition. Relying on transitive inclusions is not allowed."
+    },
+    {
+      "name": "Forward Declarations",
+      "type": "CONCEPT",
+      "description": "Declarations of entities without associated definitions, used in C++ to potentially save compile time and avoid unnecessary recompilation. The Style Guide advises avoiding forward declarations where possible, preferring to include the headers needed instead."
+    },
+    {
+      "name": "Header Files",
+      "type": "CONCEPT",
+      "description": "Files with a .h extension that must have define guards to prevent multiple inclusion, and that other files should include directly rather than relying on transitive inclusion."
+    },
+    {
+      "name": "Absl_declare_flag",
+      "type": "PRODUCT",
+      "description": "An Abseil macro used as an example of a forward declaration in C++ source files, illustrating the concept of declaring an entity without an associated definition."
+    },
+    {
+      "name": "Namespace Std",
+      "type": "CONCEPT",
+      "description": "The standard C++ namespace from which forward declaring symbols yields undefined behavior, as noted in the Style Guide's discussion of forward declarations."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Header Files",
+      "target": "Define Guard",
+      "description": "All header files are required to have a define guard (#define guard) to prevent multiple inclusion, with a specific format based on the project path.",
+      "weight": 9
+    },
+    {
+      "source": "Header Files",
+      "target": "Include What You Use",
+      "description": "The Include What You Use rule governs how header files should be included: directly, only for symbols actually used, without relying on transitive inclusions.",
+      "weight": 9
+    },
+    {
+      "source": "Header Files",
+      "target": "Forward Declarations",
+      "description": "The Style Guide advises avoiding forward declarations of entities from other headers and instead including the needed headers directly.",
+      "weight": 8
+    },
+    {
+      "source": "Forward Declarations",
+      "target": "Namespace Std",
+      "description": "Forward declaring symbols from namespace std:: yields undefined behavior, making it a particularly problematic use of forward declarations.",
+      "weight": 7
+    },
+    {
+      "source": "Forward Declarations",
+      "target": "Absl_declare_flag",
+      "description": "ABSL_DECLARE_FLAG is used as an example of a forward declaration macro in the Style Guide's explanation of forward declarations.",
+      "weight": 4
+    },
+    {
+      "source": "Include What You Use",
+      "target": "Forward Declarations",
+      "description": "Include What You Use is the preferred approach in place of forward declarations, as it provides clearer dependency tracking.",
+      "weight": 7
+    }
+  ]
+}

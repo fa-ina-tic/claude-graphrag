@@ -1,0 +1,158 @@
+{
+  "chunk_id": "a22ba041-8063-4409-b191-853aed60ca54",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Local Variable Type Deduction",
+      "type": "CONCEPT",
+      "description": "The use of auto for local variables to simplify code. Sometimes explicit types that convey relevant information are preferred even when auto is available, such as using a specific widget reference type instead of auto."
+    },
+    {
+      "name": "Class Template Argument Deduction",
+      "type": "CONCEPT",
+      "description": "A C++ feature where compiler deduces class template arguments from the initializer. The style guide notes it is also subject to a separate style rule and rarely provides meaningful benefit."
+    },
+    {
+      "name": "Decltype",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used to query the type of an expression. The guide advises not using decltype(auto) if a simpler option works, as it is obscure and costly to code clarity."
+    },
+    {
+      "name": "Return Type Deduction",
+      "type": "CONCEPT",
+      "description": "A C++ feature where auto or decltype(auto) is used in place of a function or lambda return type. It should be used only for functions with very few return statements and little other code, and should almost never be used for public functions in header files."
+    },
+    {
+      "name": "Parameter Type Deduction",
+      "type": "CONCEPT",
+      "description": "The use of auto parameter types in lambdas. It should be used with caution because the actual type is determined by the call site, not the lambda definition, so explicit types are usually clearer."
+    },
+    {
+      "name": "Lambda Init Capture",
+      "type": "CONCEPT",
+      "description": "A C++ lambda capture feature covered by a more specific style rule that largely supersedes the general rules for type deduction."
+    },
+    {
+      "name": "Structured Binding",
+      "type": "CONCEPT",
+      "description": "A C++ declaration that can give the reader additional information by giving meaningful names to elements of a larger object. It may provide a net readability improvement over explicit types, even when auto alone would not."
+    },
+    {
+      "name": "Lambda Expression",
+      "type": "CONCEPT",
+      "description": "An anonymous C++ function object. Auto parameter types for lambdas should be used with caution; explicit types are almost always clearer unless the lambda is called close to its definition or passed to a well-known interface."
+    },
+    {
+      "name": "Std::Sort",
+      "type": "PRODUCT",
+      "description": "A C++ standard library algorithm function used as an example of a well-known interface where auto lambda parameters are acceptable because the argument types are obvious."
+    },
+    {
+      "name": "Header Files",
+      "type": "CONCEPT",
+      "description": "C++ files containing declarations shared across translation units. Public functions in header files should almost never have deduced return types."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide produced by Google with specific rules on return type deduction, parameter type deduction, lambda init captures, and structured bindings."
+    },
+    {
+      "name": "C++",
+      "type": "PRODUCT",
+      "description": "A general-purpose programming language supporting return type deduction, auto lambda parameters, structured bindings, and class template argument deduction."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Return Type Deduction",
+      "description": "The Google C++ Style Guide restricts return type deduction to functions with very few return statements and narrow scope, prohibiting it for most public functions in header files.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Parameter Type Deduction",
+      "description": "The Google C++ Style Guide advises using auto lambda parameters with caution because the actual type is determined by the call site.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Lambda Init Capture",
+      "description": "The Google C++ Style Guide states that lambda init captures are covered by a more specific style rule that largely supersedes the general type deduction rules.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Structured Binding",
+      "description": "The Google C++ Style Guide states that structured bindings can provide a net readability improvement by giving meaningful names to elements of a larger object.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Class Template Argument Deduction",
+      "description": "The Google C++ Style Guide notes that class template argument deduction is subject to a separate style rule and rarely provides meaningful benefit.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Decltype",
+      "description": "The Google C++ Style Guide advises against using decltype(auto) when a simpler option exists, due to its high cost in code clarity.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Header Files",
+      "description": "The Google C++ Style Guide states that public functions in header files should almost never have deduced return types.",
+      "weight": 8
+    },
+    {
+      "source": "Return Type Deduction",
+      "target": "Lambda Expression",
+      "description": "Return type deduction applies to both functions and lambdas; for lambdas, it is covered under the same narrow-scope restrictions.",
+      "weight": 7
+    },
+    {
+      "source": "Return Type Deduction",
+      "target": "Header Files",
+      "description": "Public functions in header files should almost never use return type deduction because deduced return types don't define abstraction boundaries.",
+      "weight": 8
+    },
+    {
+      "source": "Parameter Type Deduction",
+      "target": "Lambda Expression",
+      "description": "Parameter type deduction refers specifically to using auto for lambda parameter types, which should be used with caution.",
+      "weight": 9
+    },
+    {
+      "source": "Parameter Type Deduction",
+      "target": "Std::Sort",
+      "description": "Std::sort is given as an example of a well-known interface where auto lambda parameters are acceptable because the argument types are obvious.",
+      "weight": 6
+    },
+    {
+      "source": "Structured Binding",
+      "target": "Local Variable Type Deduction",
+      "description": "Structured bindings are a form of local variable type deduction that can improve readability by giving meaningful names to aggregate elements.",
+      "weight": 7
+    },
+    {
+      "source": "Lambda Expression",
+      "target": "Lambda Init Capture",
+      "description": "Lambda init captures are a feature of lambda expressions covered by a specific style rule superseding general type deduction rules.",
+      "weight": 8
+    },
+    {
+      "source": "C++",
+      "target": "Return Type Deduction",
+      "description": "C++ supports return type deduction for both functions and lambdas using auto or decltype(auto).",
+      "weight": 9
+    },
+    {
+      "source": "C++",
+      "target": "Structured Binding",
+      "description": "C++ supports structured bindings as a declaration form that gives names to aggregate elements.",
+      "weight": 8
+    }
+  ]
+}

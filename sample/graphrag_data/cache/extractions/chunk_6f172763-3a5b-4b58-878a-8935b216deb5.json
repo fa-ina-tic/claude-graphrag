@@ -1,0 +1,79 @@
+{
+  "chunk_id": "6f172763-3a5b-4b58-878a-8935b216deb5",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Protected Member Functions",
+      "type": "CONCEPT",
+      "description": "Member functions accessible from subclasses. The style guide recommends limiting protected access to functions that subclasses might genuinely need, while keeping data members private."
+    },
+    {
+      "name": "Virtual Functions",
+      "type": "CONCEPT",
+      "description": "C++ functions that can be overridden in derived classes. Overrides must be explicitly annotated with the override or final specifier; the virtual keyword should not be repeated in declarations of overrides."
+    },
+    {
+      "name": "Override Specifier",
+      "type": "CONCEPT",
+      "description": "A C++ keyword that explicitly annotates overrides of virtual functions or virtual destructors. A function marked override that is not actually an override of a base class virtual function will not compile, helping catch common errors."
+    },
+    {
+      "name": "Multiple Inheritance",
+      "type": "CONCEPT",
+      "description": "Inheritance from multiple base classes. Permitted by the style guide, but multiple implementation inheritance is strongly discouraged."
+    },
+    {
+      "name": "Operator Overloading",
+      "type": "CONCEPT",
+      "description": "A C++ feature allowing user code to declare overloaded versions of built-in operators using the operator keyword. Can make code more concise and intuitive by enabling user-defined types to behave like built-in types, but requires care to avoid confusion and bugs."
+    },
+    {
+      "name": "User-Defined Literals",
+      "type": "CONCEPT",
+      "description": "A C++ feature allowing creation of new kinds of literals using operator\"\". Provides very concise notation for creating objects of user-defined types. The style guide prohibits their use."
+    },
+    {
+      "name": "Operator Keyword",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used to overload operators and define new kinds of literals (user-defined literals) and type-conversion functions such as operator bool()."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Override Specifier",
+      "target": "Virtual Functions",
+      "description": "The override specifier explicitly annotates overrides of virtual functions and helps catch errors when a function is not actually an override of a base class virtual function.",
+      "weight": 9
+    },
+    {
+      "source": "Final Specifier",
+      "target": "Virtual Functions",
+      "description": "The final specifier can annotate virtual function overrides to prevent further overriding in subclasses.",
+      "weight": 8
+    },
+    {
+      "source": "Operator Overloading",
+      "target": "User-Defined Literals",
+      "description": "User-defined literals are created via the operator keyword mechanism and represent a specialized form of operator overloading that the style guide prohibits.",
+      "weight": 8
+    },
+    {
+      "source": "Operator Keyword",
+      "target": "Operator Overloading",
+      "description": "The operator keyword enables user code to declare overloaded versions of built-in operators for user-defined types.",
+      "weight": 9
+    },
+    {
+      "source": "Protected Member Functions",
+      "target": "Virtual Functions",
+      "description": "Protected member functions may include virtual functions that subclasses can override using the override specifier.",
+      "weight": 6
+    },
+    {
+      "source": "Multiple Inheritance",
+      "target": "Protected Member Functions",
+      "description": "In multiple inheritance scenarios, protected member functions may be accessed from multiple subclasses, requiring careful design.",
+      "weight": 5
+    }
+  ]
+}

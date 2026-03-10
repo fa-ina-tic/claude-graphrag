@@ -1,0 +1,179 @@
+{
+  "chunk_id": "465cf0bc-598f-4787-a56f-7b869e3aae80",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "Google's C++ style guide, which includes a section on Windows code with specific guidelines for developers writing C++ on Windows."
+    },
+    {
+      "name": "Windows Code",
+      "type": "CONCEPT",
+      "description": "C++ code written for the Windows platform. The style guide provides specific guidelines covering naming, type usage, compiler settings, include guards, extensions, inheritance, exceptions, and precompiled headers."
+    },
+    {
+      "name": "Hungarian Notation",
+      "type": "CONCEPT",
+      "description": "A naming convention where the type of a variable is encoded in its name (e.g., iNum for an integer). The style guide prohibits its use, requiring Google naming conventions instead."
+    },
+    {
+      "name": "Google Naming Conventions",
+      "type": "CONCEPT",
+      "description": "Google's rules for naming identifiers and files in C++, including using the .cc extension for source files. The style guide requires these even when writing code for Windows."
+    },
+    {
+      "name": "Windows Api",
+      "type": "PRODUCT",
+      "description": "The Windows Application Programming Interface. It defines primitive type synonyms such as DWORD and HANDLE. The style guide allows using these types when calling Windows API functions while keeping close to underlying C++ types."
+    },
+    {
+      "name": "Microsoft Visual C++",
+      "type": "PRODUCT",
+      "description": "Microsoft's C++ compiler. The style guide advises setting it to warning level 3 or higher and treating all warnings as errors when compiling for Windows."
+    },
+    {
+      "name": "Include Guards",
+      "type": "CONCEPT",
+      "description": "Standard C++ preprocessor guards to prevent double inclusion of header files. The style guide requires using standard Google include guards instead of #pragma once, with the path relative to the project tree root."
+    },
+    {
+      "name": "Pragma Once",
+      "type": "CONCEPT",
+      "description": "A non-standard compiler directive used as an alternative to include guards. The style guide prohibits its use on Windows, requiring standard include guards instead."
+    },
+    {
+      "name": "Multiple Implementation Inheritance",
+      "type": "CONCEPT",
+      "description": "A C++ feature where a class inherits implementations from more than one base class. Normally discouraged by the style guide, but permitted on Windows when required by COM and some ATL/WTL classes."
+    },
+    {
+      "name": "Com",
+      "type": "CONCEPT",
+      "description": "Component Object Model, a Microsoft interface standard for Windows. The style guide allows multiple implementation inheritance when implementing COM interfaces."
+    },
+    {
+      "name": "Atl Wtl",
+      "type": "PRODUCT",
+      "description": "Active Template Library and Windows Template Library, Microsoft libraries for Windows development. The style guide allows exceptions for their use, including multiple inheritance and exception handling."
+    },
+    {
+      "name": "Exceptions",
+      "type": "CONCEPT",
+      "description": "C++ exception handling mechanisms. The style guide prohibits writing exception handling code in general, but acknowledges that ATL and some STLs use exceptions and provides guidance for enabling them minimally."
+    },
+    {
+      "name": "Precompiled Headers",
+      "type": "CONCEPT",
+      "description": "A technique for speeding up compilation by pre-processing common headers. The style guide notes the usual Windows pattern of including a file like StdAfx.h or precompile.h at the top of each source file."
+    },
+    {
+      "name": "Dllimport Dllexport",
+      "type": "CONCEPT",
+      "description": "Microsoft-specific __declspec attributes for importing and exporting symbols in DLLs. The style guide allows them but requires using them through macros such as DLLIMPORT and DLLEXPORT."
+    },
+    {
+      "name": "Stdafx.h",
+      "type": "PRODUCT",
+      "description": "A commonly used precompiled header file name in Windows C++ projects. The style guide mentions it as a typical precompiled header filename."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Windows Code",
+      "description": "The style guide provides a dedicated section with specific guidelines for writing C++ on the Windows platform.",
+      "weight": 9
+    },
+    {
+      "source": "Windows Code",
+      "target": "Hungarian Notation",
+      "description": "The style guide prohibits Hungarian notation in Windows code, requiring Google naming conventions instead.",
+      "weight": 9
+    },
+    {
+      "source": "Windows Code",
+      "target": "Google Naming Conventions",
+      "description": "Windows C++ code must follow Google naming conventions including the .cc extension for source files.",
+      "weight": 9
+    },
+    {
+      "source": "Windows Code",
+      "target": "Windows Api",
+      "description": "Windows code may use Windows API primitive type synonyms like DWORD and HANDLE when calling API functions.",
+      "weight": 8
+    },
+    {
+      "source": "Windows Code",
+      "target": "Microsoft Visual C++",
+      "description": "When compiling Windows code with Microsoft Visual C++, the style guide requires warning level 3 or higher and treating warnings as errors.",
+      "weight": 8
+    },
+    {
+      "source": "Windows Code",
+      "target": "Include Guards",
+      "description": "Windows code must use standard Google include guards rather than #pragma once.",
+      "weight": 9
+    },
+    {
+      "source": "Windows Code",
+      "target": "Pragma Once",
+      "description": "The use of #pragma once is prohibited in Windows code by the style guide.",
+      "weight": 9
+    },
+    {
+      "source": "Include Guards",
+      "target": "Pragma Once",
+      "description": "Standard include guards are the required replacement for #pragma once in the style guide.",
+      "weight": 8
+    },
+    {
+      "source": "Windows Code",
+      "target": "Multiple Implementation Inheritance",
+      "description": "Multiple implementation inheritance is allowed in Windows code specifically when required by COM and ATL/WTL classes.",
+      "weight": 8
+    },
+    {
+      "source": "Multiple Implementation Inheritance",
+      "target": "Com",
+      "description": "Multiple implementation inheritance is permitted to implement COM interfaces on Windows.",
+      "weight": 8
+    },
+    {
+      "source": "Multiple Implementation Inheritance",
+      "target": "Atl Wtl",
+      "description": "Multiple implementation inheritance is permitted when working with ATL/WTL classes on Windows.",
+      "weight": 8
+    },
+    {
+      "source": "Windows Code",
+      "target": "Exceptions",
+      "description": "The style guide permits enabling exceptions minimally in Windows code to allow ATL and STL to compile, but prohibits writing exception handling code.",
+      "weight": 7
+    },
+    {
+      "source": "Atl Wtl",
+      "target": "Exceptions",
+      "description": "ATL uses exceptions extensively, requiring the style guide to make an exception to its general prohibition on exception handling for Windows code.",
+      "weight": 7
+    },
+    {
+      "source": "Windows Code",
+      "target": "Precompiled Headers",
+      "description": "The style guide describes the usual Windows pattern of using precompiled headers via a file like StdAfx.h.",
+      "weight": 7
+    },
+    {
+      "source": "Windows Code",
+      "target": "Dllimport Dllexport",
+      "description": "The style guide allows __declspec(dllimport) and __declspec(dllexport) in Windows code but requires using them through macros.",
+      "weight": 7
+    },
+    {
+      "source": "Precompiled Headers",
+      "target": "Stdafx.h",
+      "description": "StdAfx.h is a commonly used precompiled header filename referenced in the style guide's Windows code section.",
+      "weight": 6
+    }
+  ]
+}

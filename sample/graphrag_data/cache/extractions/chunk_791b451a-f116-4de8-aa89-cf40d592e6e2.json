@@ -1,0 +1,123 @@
+{
+  "chunk_id": "791b451a-f116-4de8-aa89-cf40d592e6e2",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Run-Time Type Information",
+      "type": "CONCEPT",
+      "description": "A C++ mechanism for querying object types at runtime; Google's style guide permits limited use in unit tests and specific legitimate cases but cautions against abuse and hand-implementing RTTI-like workarounds."
+    },
+    {
+      "name": "Virtual Methods",
+      "type": "CONCEPT",
+      "description": "The preferred C++ alternative to RTTI for executing different code paths depending on a subclass type, placing the dispatch logic within the object itself."
+    },
+    {
+      "name": "Visitor Design Pattern",
+      "type": "CONCEPT",
+      "description": "A double-dispatch design pattern that allows logic outside an object to determine its type using the built-in type system, used as an alternative to RTTI."
+    },
+    {
+      "name": "Dynamic_cast",
+      "type": "CONCEPT",
+      "description": "A C++ runtime cast operator that may be used freely when program logic guarantees that a base class instance is actually an instance of a particular derived class."
+    },
+    {
+      "name": "Static_cast",
+      "type": "CONCEPT",
+      "description": "A C++ cast operator recommended as a safer alternative to dynamic_cast when the derived type is known, and as the C++-style equivalent of a C-style cast for value conversion."
+    },
+    {
+      "name": "Typeid",
+      "type": "CONCEPT",
+      "description": "A C++ RTTI operator used to query an object's type at runtime; its use in decision trees is a strong indicator of a design problem."
+    },
+    {
+      "name": "C++ Casting",
+      "type": "CONCEPT",
+      "description": "The set of C++-style cast operations (static_cast, dynamic_cast, const_cast, reinterpret_cast, brace initialization) that Google's style guide recommends over C-style casts."
+    },
+    {
+      "name": "C-Style Cast",
+      "type": "CONCEPT",
+      "description": "Legacy C cast notation such as (int)x, which is ambiguous because it can represent both a conversion and a cast; Google's style guide generally prohibits its use."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "Google's coding style guide that advises against RTTI abuse, prohibits hand-implemented RTTI workarounds, and specifies which cast types to use."
+    },
+    {
+      "name": "Brace Initialization",
+      "type": "CONCEPT",
+      "description": "A C++ initialization syntax (e.g., int64_t{1}) recommended for converting arithmetic types, as it prevents information loss at compile time."
+    },
+    {
+      "name": "Google",
+      "type": "ORGANIZATION",
+      "description": "A technology company whose C++ style guide restricts RTTI and specifies the use of C++-style casts."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Run-Time Type Information",
+      "description": "The Google C++ Style Guide cautions against RTTI use and prohibits hand-implemented RTTI-like workarounds.",
+      "weight": 10
+    },
+    {
+      "source": "Virtual Methods",
+      "target": "Run-Time Type Information",
+      "description": "Virtual methods are the preferred alternative to RTTI for type-based dispatch in C++.",
+      "weight": 8
+    },
+    {
+      "source": "Visitor Design Pattern",
+      "target": "Run-Time Type Information",
+      "description": "The Visitor design pattern is a double-dispatch alternative to RTTI for determining object types outside the object.",
+      "weight": 7
+    },
+    {
+      "source": "Dynamic_cast",
+      "target": "Run-Time Type Information",
+      "description": "dynamic_cast is a core RTTI mechanism, permissible when program logic guarantees the derived type.",
+      "weight": 9
+    },
+    {
+      "source": "Static_cast",
+      "target": "Dynamic_cast",
+      "description": "static_cast is recommended as an alternative to dynamic_cast when the derived type is statically known.",
+      "weight": 7
+    },
+    {
+      "source": "Typeid",
+      "target": "Run-Time Type Information",
+      "description": "typeid is a core RTTI mechanism whose use in decision trees indicates a design problem.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "C++ Casting",
+      "description": "The Google C++ Style Guide specifies which C++-style casts to use and prohibits C-style casts.",
+      "weight": 10
+    },
+    {
+      "source": "C++ Casting",
+      "target": "C-Style Cast",
+      "description": "C++-style casts are recommended over C-style casts because they eliminate ambiguity between conversions and casts.",
+      "weight": 8
+    },
+    {
+      "source": "C++ Casting",
+      "target": "Static_cast",
+      "description": "static_cast is one of the recommended C++-style casts for value conversion and upcasting.",
+      "weight": 8
+    },
+    {
+      "source": "C++ Casting",
+      "target": "Brace Initialization",
+      "description": "Brace initialization is recommended for converting arithmetic types as the safest approach.",
+      "weight": 7
+    }
+  ]
+}

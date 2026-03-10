@@ -1,0 +1,190 @@
+{
+  "chunk_id": "41ca6cdc-a1c8-449b-9d85-bdc6175f9b7e",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Unsigned Integers",
+      "type": "CONCEPT",
+      "description": "Integer types in C++ that cannot represent negative values. Mixing their signedness with signed integers causes a large class of bugs; they should be avoided except for bitfields or modular arithmetic."
+    },
+    {
+      "name": "Floating-Point Types",
+      "type": "CONCEPT",
+      "description": "Built-in C++ numeric types for representing real numbers. Only float and double are used, representing IEEE-754 binary32 and binary64 respectively; long double is disallowed due to non-portable results."
+    },
+    {
+      "name": "Float",
+      "type": "CONCEPT",
+      "description": "A built-in C++ floating-point type representing IEEE-754 binary32. It is one of only two floating-point types permitted by the Google C++ Style Guide."
+    },
+    {
+      "name": "Double",
+      "type": "CONCEPT",
+      "description": "A built-in C++ floating-point type representing IEEE-754 binary64. It is one of only two floating-point types permitted by the Google C++ Style Guide."
+    },
+    {
+      "name": "Long Double",
+      "type": "CONCEPT",
+      "description": "A built-in C++ floating-point type that gives non-portable results and is prohibited by the Google C++ Style Guide."
+    },
+    {
+      "name": "IEEE-754",
+      "type": "CONCEPT",
+      "description": "An international standard for floating-point arithmetic. C++ float and double are assumed to represent IEEE-754 binary32 and binary64 formats respectively."
+    },
+    {
+      "name": "Architecture Portability",
+      "type": "CONCEPT",
+      "description": "The practice of writing code that works correctly across multiple processor architectures without relying on CPU-specific features. The Google C++ Style Guide mandates architecture-portable code."
+    },
+    {
+      "name": "Absl::Strcat",
+      "type": "PRODUCT",
+      "description": "A type-safe numeric formatting function from the Abseil library, recommended over printf-family functions for printing values in a portable way."
+    },
+    {
+      "name": "Absl::Substitute",
+      "type": "PRODUCT",
+      "description": "A type-safe string substitution function from the Abseil library, recommended over printf-family functions."
+    },
+    {
+      "name": "Absl::Strformat",
+      "type": "PRODUCT",
+      "description": "A type-safe string formatting function from the Abseil library, recommended over printf-family functions."
+    },
+    {
+      "name": "Std::Ostream",
+      "type": "PRODUCT",
+      "description": "A C++ standard library output stream class recommended as a type-safe alternative to printf-family functions for printing values."
+    },
+    {
+      "name": "Protocol Buffers",
+      "type": "PRODUCT",
+      "description": "A serialization library recommended for encoding structured data when moving it into or out of a process, as an alternative to copying raw in-memory representations."
+    },
+    {
+      "name": "Uintptr_T",
+      "type": "CONCEPT",
+      "description": "An unsigned integer type sized to hold a memory address, recommended for storing memory addresses as integers instead of uint32_t or uint64_t."
+    },
+    {
+      "name": "Preprocessor Macros",
+      "type": "CONCEPT",
+      "description": "C++ preprocessor directives that perform textual substitution before compilation. Their use is discouraged in the Google C++ Style Guide, especially in headers, in favor of inline functions, enums, and const variables."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide produced by Google covering rules for floating-point types, architecture portability, and preprocessor macro usage in C++ code."
+    },
+    {
+      "name": "C++",
+      "type": "PRODUCT",
+      "description": "A general-purpose programming language featuring built-in floating-point types and a preprocessor macro system. The style guide gives guidance on portable use of the language."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Unsigned Integers",
+      "description": "The Google C++ Style Guide advises avoiding unsigned types except for bitfields or modular arithmetic to reduce a large class of problems.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Floating-Point Types",
+      "description": "The Google C++ Style Guide restricts floating-point usage to float and double only, prohibiting long double.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Architecture Portability",
+      "description": "The Google C++ Style Guide mandates writing architecture-portable code that does not rely on CPU-specific features.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Preprocessor Macros",
+      "description": "The Google C++ Style Guide discourages defining macros, especially in headers, preferring inline functions, enums, and const variables instead.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Protocol Buffers",
+      "description": "The Google C++ Style Guide recommends using Protocol Buffers as a serialization library for moving structured data into or out of a process.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Absl::Strcat",
+      "description": "The Google C++ Style Guide recommends absl::StrCat as a type-safe alternative to printf for printing values.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Absl::Substitute",
+      "description": "The Google C++ Style Guide recommends absl::Substitute as a type-safe alternative to printf for printing values.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Absl::Strformat",
+      "description": "The Google C++ Style Guide recommends absl::StrFormat as a type-safe alternative to printf for printing values.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Std::Ostream",
+      "description": "The Google C++ Style Guide recommends std::ostream as a type-safe alternative to printf for printing values.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Uintptr_T",
+      "description": "The Google C++ Style Guide recommends using uintptr_t to store memory addresses as integers rather than uint32_t or uint64_t.",
+      "weight": 7
+    },
+    {
+      "source": "Floating-Point Types",
+      "target": "Float",
+      "description": "Float is one of the two built-in C++ floating-point types permitted by the style guide, representing IEEE-754 binary32.",
+      "weight": 9
+    },
+    {
+      "source": "Floating-Point Types",
+      "target": "Double",
+      "description": "Double is one of the two built-in C++ floating-point types permitted by the style guide, representing IEEE-754 binary64.",
+      "weight": 9
+    },
+    {
+      "source": "Floating-Point Types",
+      "target": "Long Double",
+      "description": "Long double is a floating-point type that is prohibited because it gives non-portable results.",
+      "weight": 8
+    },
+    {
+      "source": "Float",
+      "target": "IEEE-754",
+      "description": "The C++ float type is assumed to represent the IEEE-754 binary32 format.",
+      "weight": 8
+    },
+    {
+      "source": "Double",
+      "target": "IEEE-754",
+      "description": "The C++ double type is assumed to represent the IEEE-754 binary64 format.",
+      "weight": 8
+    },
+    {
+      "source": "Architecture Portability",
+      "target": "Uintptr_T",
+      "description": "Using uintptr_t for memory addresses is part of writing architecture-portable code, as it is sized appropriately for the target architecture.",
+      "weight": 6
+    },
+    {
+      "source": "Preprocessor Macros",
+      "target": "C++",
+      "description": "Preprocessor macros are a feature of C++ that cause the code seen by the developer to differ from the code seen by the compiler, leading to unexpected behavior.",
+      "weight": 7
+    }
+  ]
+}

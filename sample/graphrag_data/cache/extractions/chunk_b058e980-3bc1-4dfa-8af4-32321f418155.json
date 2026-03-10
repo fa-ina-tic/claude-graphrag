@@ -1,0 +1,123 @@
+{
+  "chunk_id": "b058e980-3bc1-4dfa-8af4-32321f418155",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Variable Comment",
+      "type": "CONCEPT",
+      "description": "A comment used to document the purpose of a variable when its name alone is insufficient. Required for class data members with invariants, sentinel values, or non-obvious meanings."
+    },
+    {
+      "name": "Class Data Member",
+      "type": "CONCEPT",
+      "description": "An instance variable or member variable of a C++ class whose purpose must be documented, especially for sentinel values, invariants, and lifetime requirements not obvious from type and name."
+    },
+    {
+      "name": "Global Variable",
+      "type": "CONCEPT",
+      "description": "A variable declared at global scope that should have a comment describing what it is, what it is used for, and why it needs to be global."
+    },
+    {
+      "name": "Implementation Comment",
+      "type": "CONCEPT",
+      "description": "A comment placed within a function or method implementation to explain tricky, non-obvious, interesting, or important parts of the code."
+    },
+    {
+      "name": "Explanatory Comment",
+      "type": "CONCEPT",
+      "description": "A comment placed before a tricky or complicated code block to explain what it does and why, as part of implementation comments."
+    },
+    {
+      "name": "Function Argument Comment",
+      "type": "CONCEPT",
+      "description": "A comment or design technique used to clarify the meaning of nonobvious function arguments, including using named constants, enums, structs, named variables, or inline comments."
+    },
+    {
+      "name": "Named Constant",
+      "type": "CONCEPT",
+      "description": "A constant identified by a descriptive name used instead of a literal value to make the intent of a function argument explicit and to enforce consistency across call sites."
+    },
+    {
+      "name": "Enum Argument",
+      "type": "CONCEPT",
+      "description": "An enumeration type used as a function parameter instead of a bool, making argument values self-describing at the call site."
+    },
+    {
+      "name": "Options Struct",
+      "type": "CONCEPT",
+      "description": "A class or struct that bundles multiple configuration options for a function, allowing options to be referenced by name at the call site and reducing the function argument count."
+    },
+    {
+      "name": "Sentinel Value",
+      "type": "CONCEPT",
+      "description": "A special value such as nullptr or -1 used to represent a particular state or condition, which should be commented to explain its existence and meaning when not obvious."
+    },
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ published by Google that prescribes conventions for variable comments, implementation comments, and function argument clarity."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Variable Comment",
+      "target": "Class Data Member",
+      "description": "Variable comments must document class data members when their invariants, sentinel values, or lifetime requirements are not clearly expressed by type and name alone.",
+      "weight": 9
+    },
+    {
+      "source": "Variable Comment",
+      "target": "Global Variable",
+      "description": "Global variables require variable comments describing what they are, their purpose, and why they need to be global.",
+      "weight": 9
+    },
+    {
+      "source": "Variable Comment",
+      "target": "Sentinel Value",
+      "description": "Variable comments should be added to describe the existence and meaning of sentinel values such as nullptr or -1 when they are not obvious.",
+      "weight": 8
+    },
+    {
+      "source": "Implementation Comment",
+      "target": "Explanatory Comment",
+      "description": "Explanatory comments are a type of implementation comment placed before tricky or complicated code blocks.",
+      "weight": 8
+    },
+    {
+      "source": "Function Argument Comment",
+      "target": "Named Constant",
+      "description": "Using a named constant instead of a literal value is a recommended technique to clarify the meaning of a nonobvious function argument.",
+      "weight": 7
+    },
+    {
+      "source": "Function Argument Comment",
+      "target": "Enum Argument",
+      "description": "Replacing a bool argument with an enum argument is recommended to make function argument values self-describing and reduce the need for comments.",
+      "weight": 7
+    },
+    {
+      "source": "Function Argument Comment",
+      "target": "Options Struct",
+      "description": "Defining a single class or struct to hold all configuration options is a recommended technique to clarify function arguments and reduce argument count.",
+      "weight": 7
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Variable Comment",
+      "description": "The Google C++ Style Guide specifies rules for when variable comments are required, including for class data members and global variables.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Implementation Comment",
+      "description": "The Google C++ Style Guide mandates implementation comments for tricky, non-obvious, or important parts of code.",
+      "weight": 8
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Function Argument Comment",
+      "description": "The Google C++ Style Guide provides techniques for clarifying nonobvious function argument meanings, including named constants, enums, structs, and comments.",
+      "weight": 8
+    }
+  ]
+}

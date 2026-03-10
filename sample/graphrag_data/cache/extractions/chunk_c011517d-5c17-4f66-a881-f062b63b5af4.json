@@ -1,0 +1,106 @@
+{
+  "chunk_id": "c011517d-5c17-4f66-a881-f062b63b5af4",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Namespace Alias",
+      "type": "CONCEPT",
+      "description": "A C++ feature creating an alternative name for an existing namespace. Namespace aliases must not be used at namespace scope in header files except in explicitly marked internal-only namespaces, because they become part of the public API exported by that file."
+    },
+    {
+      "name": "Internal Linkage",
+      "type": "CONCEPT",
+      "description": "A C++ mechanism that restricts the visibility of definitions to the translation unit (file) in which they are declared. Internal linkage can be achieved by placing definitions in an unnamed namespace or by declaring them static in .cc files."
+    },
+    {
+      "name": "Unnamed Namespace",
+      "type": "CONCEPT",
+      "description": "A C++ namespace with no name (namespace { ... }) that gives all declarations within it internal linkage. It should be formatted like named namespaces and the terminating comment should leave the namespace name empty."
+    },
+    {
+      "name": "Static Keyword",
+      "type": "CONCEPT",
+      "description": "A C++ keyword that, when applied to functions or variables at file scope, gives them internal linkage, preventing access from other translation units."
+    },
+    {
+      "name": "Header File",
+      "type": "CONCEPT",
+      "description": "A C++ file (typically .h extension) containing declarations intended for use across multiple translation units. Internal linkage constructs and certain namespace aliases must not appear in header files."
+    },
+    {
+      "name": "Namespace Std",
+      "type": "CONCEPT",
+      "description": "The standard C++ library namespace. Declaring anything in namespace std, including forward declarations of standard library classes, is undefined behavior and not portable."
+    },
+    {
+      "name": "Using-Directive",
+      "type": "CONCEPT",
+      "description": "A C++ directive that makes all names from a namespace available in the current scope. Using-directives that pollute the namespace (e.g., using namespace foo;) are forbidden."
+    },
+    {
+      "name": "Absl",
+      "type": "ORGANIZATION",
+      "description": "Abseil, an open-source C++ library collection developed by Google. The text references absl::container_internal::ImplementationDetail as an example of an internal implementation detail that should not be used in non-absl code."
+    },
+    {
+      "name": "Pipeline Diagnostics",
+      "type": "PRODUCT",
+      "description": "A referenced C++ library or module whose sidetable sub-namespace is used in examples of namespace aliases (::pipeline_diagnostics::sidetable)."
+    },
+    {
+      "name": "Single-Line Nested Namespace",
+      "type": "CONCEPT",
+      "description": "A C++ syntax for declaring nested namespaces on a single line (e.g., namespace my_project::my_component { }). This form is preferred in new code but not required."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Namespace Alias",
+      "target": "Header File",
+      "description": "Namespace aliases must not be used at namespace scope in header files unless in explicitly marked internal-only namespaces, because they become part of the public API.",
+      "weight": 9
+    },
+    {
+      "source": "Internal Linkage",
+      "target": "Unnamed Namespace",
+      "description": "Internal linkage can be achieved by placing declarations in an unnamed namespace in .cc files.",
+      "weight": 9
+    },
+    {
+      "source": "Internal Linkage",
+      "target": "Static Keyword",
+      "description": "Functions and variables can be given internal linkage by declaring them static.",
+      "weight": 9
+    },
+    {
+      "source": "Internal Linkage",
+      "target": "Header File",
+      "description": "Internal linkage constructs (unnamed namespaces, static) must not be used in header files.",
+      "weight": 8
+    },
+    {
+      "source": "Using-Directive",
+      "target": "Namespace Std",
+      "description": "Using-directives that make all names from a namespace available are forbidden, including for namespace std.",
+      "weight": 7
+    },
+    {
+      "source": "Absl",
+      "target": "Internal Linkage",
+      "description": "Abseil uses internal implementation details (container_internal) that should not be referenced in non-absl code, illustrating the concept of internal-only namespaces.",
+      "weight": 6
+    },
+    {
+      "source": "Namespace Alias",
+      "target": "Pipeline Diagnostics",
+      "description": "Pipeline Diagnostics' sidetable namespace is used in examples of namespace aliases in .cc files.",
+      "weight": 5
+    },
+    {
+      "source": "Single-Line Nested Namespace",
+      "target": "Namespace Alias",
+      "description": "Single-line nested namespace declarations are a preferred syntax for defining namespaces in new code, providing context for where aliases may be used.",
+      "weight": 4
+    }
+  ]
+}

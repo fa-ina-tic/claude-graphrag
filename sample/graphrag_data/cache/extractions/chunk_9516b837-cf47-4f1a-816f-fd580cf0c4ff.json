@@ -1,0 +1,112 @@
+{
+  "chunk_id": "9516b837-cf47-4f1a-816f-fd580cf0c4ff",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Ctad",
+      "type": "CONCEPT",
+      "description": "Class Template Argument Deduction (CTAD) is a C++17 mechanism that allows the compiler to deduce template arguments from constructor arguments, potentially omitting boilerplate code. It can have undesirable or incorrect behavior, especially for constructors written before C++17."
+    },
+    {
+      "name": "C++17",
+      "type": "PRODUCT",
+      "description": "A version of the C++ programming language standard that introduced CTAD (Class Template Argument Deduction) as a new language feature."
+    },
+    {
+      "name": "Std::array",
+      "type": "PRODUCT",
+      "description": "A standard library array template in C++ for which an explicit deduction guide exists, making it a valid candidate for CTAD usage."
+    },
+    {
+      "name": "Type Deduction",
+      "type": "CONCEPT",
+      "description": "A C++ mechanism by which the compiler infers the type of a variable from its initializer, used by both CTAD and auto. CTAD and auto are both type deduction mechanisms."
+    },
+    {
+      "name": "Auto",
+      "type": "CONCEPT",
+      "description": "A C++ keyword that enables automatic type deduction for a variable from its initializer. CTAD suffers from many of the same drawbacks as auto."
+    },
+    {
+      "name": "Deduction Guide",
+      "type": "CONCEPT",
+      "description": "An explicit or implicit template mechanism that directs the compiler on how to deduce template arguments. CTAD usage is only permitted when the template's maintainers have provided at least one explicit deduction guide."
+    },
+    {
+      "name": "Designated Initializers",
+      "type": "CONCEPT",
+      "description": "A C++20-compliant syntax for initializing aggregates (plain old structs) by naming their fields explicitly. They allow readable aggregate expressions, with the constraint that initializers must appear in the same order as the struct fields."
+    },
+    {
+      "name": "C++20",
+      "type": "PRODUCT",
+      "description": "A version of the C++ programming language standard that officially introduced designated initializers with stricter rules than C compiler extensions."
+    },
+    {
+      "name": "Point",
+      "type": "CONCEPT",
+      "description": "An example aggregate struct used in the text to illustrate designated initializers, containing float fields x, y, and z."
+    },
+    {
+      "name": "C Standard",
+      "type": "CONCEPT",
+      "description": "The C programming language standard, which has long supported designated initializers; the C++ standard rules for designated initializers are stricter than the C standard."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Ctad",
+      "target": "C++17",
+      "description": "CTAD was introduced as a new language feature in C++17.",
+      "weight": 9
+    },
+    {
+      "source": "Ctad",
+      "target": "Type Deduction",
+      "description": "CTAD is a mechanism for deducing all or part of a variable's type from its initializer, similar to type deduction via auto.",
+      "weight": 8
+    },
+    {
+      "source": "Ctad",
+      "target": "Auto",
+      "description": "CTAD suffers from many of the same drawbacks as auto because both are mechanisms for type deduction.",
+      "weight": 7
+    },
+    {
+      "source": "Ctad",
+      "target": "Deduction Guide",
+      "description": "CTAD requires at least one explicit deduction guide from the template's maintainers before it may be used with a given template.",
+      "weight": 9
+    },
+    {
+      "source": "Ctad",
+      "target": "Std::array",
+      "description": "std::array has an explicit deduction guide, making it a permitted use case for CTAD.",
+      "weight": 7
+    },
+    {
+      "source": "Designated Initializers",
+      "target": "C++20",
+      "description": "Designated initializers were formally introduced and standardized in C++20.",
+      "weight": 9
+    },
+    {
+      "source": "Designated Initializers",
+      "target": "C Standard",
+      "description": "Designated initializers have long been part of the C standard; C++ adopted them with stricter ordering rules.",
+      "weight": 6
+    },
+    {
+      "source": "Designated Initializers",
+      "target": "Point",
+      "description": "The Point struct is used as an example aggregate to illustrate how designated initializers work.",
+      "weight": 5
+    },
+    {
+      "source": "C++20",
+      "target": "C Standard",
+      "description": "C++20 introduced designated initializers with stricter ordering rules than those in C compiler extensions and the C standard.",
+      "weight": 5
+    }
+  ]
+}

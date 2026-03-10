@@ -1,0 +1,79 @@
+{
+  "chunk_id": "242e29ec-c8f4-4693-ba40-37a4dfb4bcd1",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "A style guide published by Google that establishes formatting conventions for C++ code, including rules for pointer/reference declarations, boolean expressions, and return values."
+    },
+    {
+      "name": "Pointer And Reference Expressions",
+      "type": "CONCEPT",
+      "description": "C++ declarations and expressions using * (pointer) or & (reference) operators. The style guide requires the asterisk or ampersand to be placed left of any space that separates the type from the declared name, with no space before it."
+    },
+    {
+      "name": "Boolean Expressions",
+      "type": "CONCEPT",
+      "description": "C++ logical expressions exceeding the standard line length. The style guide requires consistent line-breaking, preferring logical AND (&&) operators at the end of lines, and recommends punctuation operators over word operators."
+    },
+    {
+      "name": "Return Values",
+      "type": "CONCEPT",
+      "description": "The values returned by C++ functions via the return statement. The style guide advises against needlessly surrounding the return expression with parentheses."
+    },
+    {
+      "name": "Logical And Operator",
+      "type": "CONCEPT",
+      "description": "The && operator in C++, the punctuation form of logical AND. The style guide prefers placing it at the end of lines when wrapping boolean expressions, and prefers it over the word operator 'and'."
+    },
+    {
+      "name": "Std::initializer_list",
+      "type": "CONCEPT",
+      "description": "A C++ standard library construct referenced in adjacent text; mentioned briefly in relation to brace initialization distinguishing from pointer/reference context."
+    },
+    {
+      "name": "Multiple Variable Declaration",
+      "type": "CONCEPT",
+      "description": "Declaring multiple variables in a single C++ declaration statement. The style guide disallows this when any of the variables has pointer or reference decorations."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Pointer And Reference Expressions",
+      "description": "The style guide specifies that a space must not be placed before the asterisk or ampersand in pointer/reference type declarations.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Boolean Expressions",
+      "description": "The style guide requires consistent line-breaking when boolean expressions exceed line length, preferring && at the end of lines.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Return Values",
+      "description": "The style guide advises that return expressions should not be needlessly surrounded with parentheses.",
+      "weight": 8
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Multiple Variable Declaration",
+      "description": "The style guide disallows multiple variable declarations in a single statement when any variable has pointer or reference decorations.",
+      "weight": 8
+    },
+    {
+      "source": "Boolean Expressions",
+      "target": "Logical And Operator",
+      "description": "The style guide recommends placing the logical AND operator at the end of lines when wrapping long boolean expressions.",
+      "weight": 7
+    },
+    {
+      "source": "Pointer And Reference Expressions",
+      "target": "Multiple Variable Declaration",
+      "description": "Pointer or reference decorations on any variable in a multi-variable declaration make the entire declaration disallowed by the style guide.",
+      "weight": 7
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "chunk_id": "e74c7705-3cb1-4ac4-a4f1-8fe468ec8762",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Names And Order Of Includes",
+      "type": "CONCEPT",
+      "description": "A Style Guide rule specifying the order in which headers should be included: related header first, then C system headers, C++ standard library headers, other libraries' headers, and finally project headers. Each group is separated by a blank line."
+    },
+    {
+      "name": "Header Files",
+      "type": "CONCEPT",
+      "description": "C++ files with a .h extension that should be included in a specified order. All project header files should be listed as descendants of the project's source directory without use of UNIX directory aliases."
+    },
+    {
+      "name": "One Definition Rule",
+      "type": "CONCEPT",
+      "description": "The C++ rule requiring that entities have only one definition, relevant to how function definitions in headers must use the inline specifier or be implicitly inline."
+    },
+    {
+      "name": "C System Headers",
+      "type": "CONCEPT",
+      "description": "C language system headers such as <unistd.h> and <stdlib.h> that should be included in the second group after the related header, using angle brackets."
+    },
+    {
+      "name": "C++ Standard Library Headers",
+      "type": "CONCEPT",
+      "description": "C++ standard library headers without file extension (e.g., <algorithm>, <cstddef>) that should be included in the third group after C system headers."
+    },
+    {
+      "name": "Posix",
+      "type": "CONCEPT",
+      "description": "A family of standards for Unix-like operating systems. POSIX system headers (e.g., <unistd.h>) require angle-bracket inclusion paths."
+    },
+    {
+      "name": "Windows",
+      "type": "PRODUCT",
+      "description": "An operating system whose system headers (e.g., <windows.h>) require angle-bracket inclusion paths and may require conditional inclusion for system-specific code."
+    },
+    {
+      "name": "Python.H",
+      "type": "PRODUCT",
+      "description": "A third-party library header that is cited as a rare example requiring angle-bracket inclusion path."
+    },
+    {
+      "name": "Google-awesome-project",
+      "type": "PRODUCT",
+      "description": "A hypothetical example Google project used in the Style Guide to illustrate correct include ordering and header path conventions."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Names And Order Of Includes",
+      "target": "Header Files",
+      "description": "The Names and Order of Includes rule governs how header files should be ordered and referenced in C++ source files.",
+      "weight": 9
+    },
+    {
+      "source": "Names And Order Of Includes",
+      "target": "C System Headers",
+      "description": "C system headers are included in the second group after the related header, with angle brackets, in the prescribed include ordering.",
+      "weight": 8
+    },
+    {
+      "source": "Names And Order Of Includes",
+      "target": "C++ Standard Library Headers",
+      "description": "C++ standard library headers are included in the third group in the prescribed ordering, after C system headers.",
+      "weight": 8
+    },
+    {
+      "source": "Names And Order Of Includes",
+      "target": "Posix",
+      "description": "POSIX system headers require angle-bracket inclusion paths as specified in the Names and Order of Includes rule.",
+      "weight": 6
+    },
+    {
+      "source": "Names And Order Of Includes",
+      "target": "Windows",
+      "description": "Windows system headers require angle-bracket inclusion paths and may need conditional inclusion in system-specific code sections.",
+      "weight": 6
+    },
+    {
+      "source": "Names And Order Of Includes",
+      "target": "Python.H",
+      "description": "Python.h is cited as a rare third-party library header requiring angle-bracket inclusion path.",
+      "weight": 4
+    },
+    {
+      "source": "Google-awesome-project",
+      "target": "Header Files",
+      "description": "The google-awesome-project is used as an example to illustrate correct header file path and ordering conventions.",
+      "weight": 4
+    },
+    {
+      "source": "C System Headers",
+      "target": "C++ Standard Library Headers",
+      "description": "In the prescribed include ordering, C system headers come before C++ standard library headers, separated by a blank line.",
+      "weight": 6
+    }
+  ]
+}

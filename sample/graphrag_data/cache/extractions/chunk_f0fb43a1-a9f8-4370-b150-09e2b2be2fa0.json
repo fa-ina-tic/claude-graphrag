@@ -1,0 +1,63 @@
+{
+  "chunk_id": "f0fb43a1-a9f8-4370-b150-09e2b2be2fa0",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Floating-Point Literal",
+      "type": "CONCEPT",
+      "description": "A numeric literal in C++ representing a floating-point value. The style guide requires it to always have a radix point with digits on both sides, even in exponential notation, to avoid confusion with integer literals or hexadecimal digits."
+    },
+    {
+      "name": "Function Call Formatting",
+      "type": "CONCEPT",
+      "description": "Rules governing how C++ function calls are written, including placing all arguments on one line, wrapping at the parenthesis, or indenting subsequent lines by four spaces. The goal is to minimize lines while maintaining readability."
+    },
+    {
+      "name": "Lambda Expression",
+      "type": "CONCEPT",
+      "description": "An anonymous function in C++ that can be written inline as a function argument. Short lambdas may be written inline; longer ones follow standard formatting rules."
+    },
+    {
+      "name": "Absl Flat Hash Set",
+      "type": "PRODUCT",
+      "description": "An Abseil library container type used as an example in the style guide to demonstrate inline lambda usage as a function argument."
+    },
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ published by Google that prescribes rules for floating-point literals and function call formatting."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Floating-Point Literal",
+      "description": "The Google C++ Style Guide requires floating-point literals to always have a radix point with digits on both sides to distinguish them from integer literals and hexadecimal digits.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Function Call Formatting",
+      "description": "The Google C++ Style Guide specifies formatting rules for function calls, including options for single-line, parenthesis-wrapped, and four-space-indented multi-line argument layouts.",
+      "weight": 9
+    },
+    {
+      "source": "Lambda Expression",
+      "target": "Function Call Formatting",
+      "description": "Short lambda expressions may be written inline as function arguments, following the same formatting rules as other function calls.",
+      "weight": 7
+    },
+    {
+      "source": "Lambda Expression",
+      "target": "Absl Flat Hash Set",
+      "description": "An absl::flat_hash_set is used in the style guide example demonstrating an inline lambda passed as a predicate argument to std::remove_if.",
+      "weight": 5
+    },
+    {
+      "source": "Floating-Point Literal",
+      "target": "Function Call Formatting",
+      "description": "Floating-point literals used as function arguments must follow both the floating-point literal formatting rules and the function call formatting rules.",
+      "weight": 4
+    }
+  ]
+}

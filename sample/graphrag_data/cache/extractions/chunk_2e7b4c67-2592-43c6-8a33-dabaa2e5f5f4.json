@@ -1,0 +1,52 @@
+{
+  "chunk_id": "2e7b4c67-2592-43c6-8a33-dabaa2e5f5f4",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Function Call Formatting",
+      "type": "CONCEPT",
+      "description": "Rules for how C++ function calls are written, prioritizing readability over ease of editing. Arguments may be grouped on lines, placed in descriptive named variables, or given explanatory inline comments when complex."
+    },
+    {
+      "name": "Named Variable",
+      "type": "CONCEPT",
+      "description": "A descriptively named variable used to capture a complex or confusing function argument expression, improving readability at the function call site."
+    },
+    {
+      "name": "Braced Initializer List",
+      "type": "CONCEPT",
+      "description": "A C++ initialization syntax using curly braces that should be formatted exactly like a function call, treating the braces as if they were parentheses of a function call with the preceding name."
+    },
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ published by Google that prescribes rules for function call formatting and braced initializer list formatting."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Function Call Formatting",
+      "description": "The Google C++ Style Guide specifies rules for function call formatting, prioritizing reader clarity and providing techniques for handling complex or confusing arguments.",
+      "weight": 9
+    },
+    {
+      "source": "Function Call Formatting",
+      "target": "Named Variable",
+      "description": "When function arguments are complex or confusing, the style guide recommends capturing them in a descriptively named variable to improve readability at the call site.",
+      "weight": 8
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Braced Initializer List",
+      "description": "The Google C++ Style Guide specifies that braced initializer lists should be formatted exactly like function calls, treating the braces as parentheses.",
+      "weight": 9
+    },
+    {
+      "source": "Braced Initializer List",
+      "target": "Function Call Formatting",
+      "description": "Braced initializer lists follow the same formatting rules as function calls, with the braces treated as parentheses of a call with the preceding name.",
+      "weight": 8
+    }
+  ]
+}

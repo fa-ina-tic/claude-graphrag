@@ -1,0 +1,140 @@
+{
+  "chunk_id": "4ae554f6-dd6f-42a0-8d69-e45dc089ecd4",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "A comprehensive style guide from Google covering C++ formatting conventions, including return values, variable initialization, preprocessor directives, and class format."
+    },
+    {
+      "name": "Return Values",
+      "type": "CONCEPT",
+      "description": "Values returned from C++ functions using the return statement. The style guide prohibits needless parentheses around return expressions, allowing them only when they would also be used in an equivalent assignment expression."
+    },
+    {
+      "name": "Variable And Array Initialization",
+      "type": "CONCEPT",
+      "description": "The syntax for initializing variables and arrays in C++. The style guide permits =, (), or {} forms, but cautions against braced initialization with types that have std::initializer_list constructors."
+    },
+    {
+      "name": "Std::initializer_list",
+      "type": "CONCEPT",
+      "description": "A C++ standard library type whose constructor is preferred by the compiler when a non-empty braced-init-list is used. The style guide warns that this can override other constructors unexpectedly."
+    },
+    {
+      "name": "Braced Initialization",
+      "type": "CONCEPT",
+      "description": "The use of curly braces {} to initialize variables in C++. It prevents narrowing of integral types and triggers std::initializer_list constructors when applicable."
+    },
+    {
+      "name": "Preprocessor Directives",
+      "type": "CONCEPT",
+      "description": "C++ directives starting with # (such as #if, #endif) that are processed before compilation. The style guide requires these to always start at the beginning of the line, even inside indented code."
+    },
+    {
+      "name": "Class Format",
+      "type": "CONCEPT",
+      "description": "The formatting rules for C++ class definitions. The style guide prescribes ordering sections as public, protected, then private, each indented one space, with specific blank line and brace rules."
+    },
+    {
+      "name": "Public Section",
+      "type": "CONCEPT",
+      "description": "The public access specifier section of a C++ class. It should appear first in the class definition, indented one space."
+    },
+    {
+      "name": "Protected Section",
+      "type": "CONCEPT",
+      "description": "The protected access specifier section of a C++ class. It follows the public section, indented one space, preceded by a blank line."
+    },
+    {
+      "name": "Private Section",
+      "type": "CONCEPT",
+      "description": "The private access specifier section of a C++ class. It appears last in the class definition, indented one space, preceded by a blank line."
+    },
+    {
+      "name": "Class Comments",
+      "type": "CONCEPT",
+      "description": "Documentation comments associated with C++ class definitions, referenced in the style guide as a separate topic covering what comments are required."
+    },
+    {
+      "name": "Declaration Order",
+      "type": "CONCEPT",
+      "description": "The rules governing the ordering of declarations within each access section of a C++ class, referenced as a separate topic in the style guide."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Return Values",
+      "description": "The style guide specifies rules about when parentheses should or should not surround return expressions.",
+      "weight": 8
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Variable And Array Initialization",
+      "description": "The style guide allows =, (), or {} initialization forms and warns about braced initialization with std::initializer_list types.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Preprocessor Directives",
+      "description": "The style guide requires preprocessor directives to always start at the beginning of the line, even inside indented blocks.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Class Format",
+      "description": "The style guide defines the ordering and indentation rules for C++ class definitions.",
+      "weight": 9
+    },
+    {
+      "source": "Variable And Array Initialization",
+      "target": "Std::initializer_list",
+      "description": "Braced initialization triggers the std::initializer_list constructor when one is available, which the style guide warns about.",
+      "weight": 8
+    },
+    {
+      "source": "Variable And Array Initialization",
+      "target": "Braced Initialization",
+      "description": "Braced initialization is one of the three permitted forms for variable initialization in C++.",
+      "weight": 8
+    },
+    {
+      "source": "Braced Initialization",
+      "target": "Std::initializer_list",
+      "description": "A non-empty braced-init-list prefers the std::initializer_list constructor over other constructors.",
+      "weight": 9
+    },
+    {
+      "source": "Class Format",
+      "target": "Public Section",
+      "description": "The public section must appear first in a class definition and is indented one space according to the style guide.",
+      "weight": 8
+    },
+    {
+      "source": "Class Format",
+      "target": "Protected Section",
+      "description": "The protected section follows the public section in a class definition and is preceded by a blank line.",
+      "weight": 8
+    },
+    {
+      "source": "Class Format",
+      "target": "Private Section",
+      "description": "The private section appears last in a class definition and is preceded by a blank line.",
+      "weight": 8
+    },
+    {
+      "source": "Class Format",
+      "target": "Class Comments",
+      "description": "Class format rules reference class comments as a separate topic covering required documentation.",
+      "weight": 5
+    },
+    {
+      "source": "Class Format",
+      "target": "Declaration Order",
+      "description": "Declaration order rules govern the ordering of declarations within each access section of a class.",
+      "weight": 6
+    }
+  ]
+}

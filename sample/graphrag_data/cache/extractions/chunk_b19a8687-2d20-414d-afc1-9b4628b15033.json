@@ -1,0 +1,150 @@
+{
+  "chunk_id": "b19a8687-2d20-414d-afc1-9b4628b15033",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Non-Ascii Characters",
+      "type": "CONCEPT",
+      "description": "Characters outside the ASCII range used in source code for purposes such as data file delimiters or unit test strings. They must be encoded in UTF-8 and should be rare in production code."
+    },
+    {
+      "name": "Utf-8",
+      "type": "CONCEPT",
+      "description": "A character encoding standard that is understood by most tools and is the required encoding for non-ASCII characters in C++ source code. Hex encoding is also acceptable where it enhances readability."
+    },
+    {
+      "name": "U8 Prefix",
+      "type": "CONCEPT",
+      "description": "A C++ string literal prefix whose semantics changed significantly between C++17 and C++20, producing char8_t arrays in C++20 rather than char, and changing again in C++23. The style guide advises avoiding it."
+    },
+    {
+      "name": "Char8_T",
+      "type": "CONCEPT",
+      "description": "A character type introduced in C++20 that is produced by the u8 string literal prefix. The Google C++ Style Guide advises avoiding u8 due to its changing semantics across C++ versions."
+    },
+    {
+      "name": "Char16_T",
+      "type": "CONCEPT",
+      "description": "A C++ character type intended for non-UTF-8 text. The Google C++ Style Guide advises against using it in source code."
+    },
+    {
+      "name": "Char32_T",
+      "type": "CONCEPT",
+      "description": "A C++ character type intended for non-UTF-8 text. The Google C++ Style Guide advises against using it in source code."
+    },
+    {
+      "name": "Wchar_T",
+      "type": "CONCEPT",
+      "description": "A wide character type in C++ that should be avoided unless writing code that interacts with the Windows API, which uses wchar_t extensively."
+    },
+    {
+      "name": "Windows Api",
+      "type": "PRODUCT",
+      "description": "The application programming interface for the Windows operating system, which uses wchar_t extensively and is the main exception case for allowing wchar_t in C++ code."
+    },
+    {
+      "name": "Spaces Vs Tabs",
+      "type": "CONCEPT",
+      "description": "A formatting rule in the Google C++ Style Guide specifying that only spaces should be used for indentation, with 2 spaces per indentation level, and tabs must not be used."
+    },
+    {
+      "name": "Function Declaration Formatting",
+      "type": "CONCEPT",
+      "description": "Rules governing the visual layout of C++ function declarations and definitions, including placement of the return type, function name, parameters, and curly braces."
+    },
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ published by Google prescribing rules for character encoding, indentation, and function declaration formatting."
+    },
+    {
+      "name": "C++17",
+      "type": "CONCEPT",
+      "description": "A version of the C++ standard in which the u8 string literal prefix produces arrays of char, with different semantics than in C++20."
+    },
+    {
+      "name": "C++20",
+      "type": "CONCEPT",
+      "description": "A version of the C++ standard in which the u8 string literal prefix produces arrays of char8_t rather than char, representing a significant semantic change from C++17."
+    },
+    {
+      "name": "C++23",
+      "type": "CONCEPT",
+      "description": "A version of the C++ standard in which the semantics of the u8 string literal prefix change again from C++20."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Non-Ascii Characters",
+      "target": "Utf-8",
+      "description": "Non-ASCII characters in C++ source code must use UTF-8 encoding, which is understood by most tools.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "U8 Prefix",
+      "description": "The Google C++ Style Guide advises avoiding the u8 prefix because its semantics differ significantly across C++ versions.",
+      "weight": 8
+    },
+    {
+      "source": "U8 Prefix",
+      "target": "Char8_T",
+      "description": "In C++20, the u8 string literal prefix produces arrays of char8_t rather than char, marking a significant semantic change.",
+      "weight": 9
+    },
+    {
+      "source": "U8 Prefix",
+      "target": "C++17",
+      "description": "In C++17, the u8 prefix produces arrays of char, which is different from its behavior in C++20.",
+      "weight": 8
+    },
+    {
+      "source": "U8 Prefix",
+      "target": "C++20",
+      "description": "In C++20, the u8 prefix changes semantics to produce char8_t arrays instead of char arrays.",
+      "weight": 8
+    },
+    {
+      "source": "U8 Prefix",
+      "target": "C++23",
+      "description": "The u8 prefix semantics change again in C++23, further motivating the style guide's advice to avoid it.",
+      "weight": 7
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Char16_T",
+      "description": "The Google C++ Style Guide advises against using char16_t since it is for non-UTF-8 text.",
+      "weight": 7
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Char32_T",
+      "description": "The Google C++ Style Guide advises against using char32_t since it is for non-UTF-8 text.",
+      "weight": 7
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Wchar_T",
+      "description": "The Google C++ Style Guide advises against using wchar_t unless the code interacts with the Windows API, which uses it extensively.",
+      "weight": 7
+    },
+    {
+      "source": "Wchar_T",
+      "target": "Windows Api",
+      "description": "The Windows API uses wchar_t extensively, making it the primary exception case where wchar_t usage is acceptable.",
+      "weight": 8
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Spaces Vs Tabs",
+      "description": "The Google C++ Style Guide mandates the use of spaces for indentation with 2 spaces per level and prohibits tabs.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Function Declaration Formatting",
+      "description": "The Google C++ Style Guide specifies rules for formatting function declarations and definitions, including parameter placement and brace positioning.",
+      "weight": 9
+    }
+  ]
+}

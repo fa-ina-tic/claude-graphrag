@@ -1,0 +1,139 @@
+{
+  "chunk_id": "138b4f27-d1d4-4ab3-a56e-033ab3e5413a",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Streams",
+      "type": "CONCEPT",
+      "description": "The standard C++ I/O abstraction exemplified by the <iostream> header, widely used in Google code for debug logging and test diagnostics. They support formatted I/O via << and >> operators but have drawbacks around state management, internationalization, and compiler cost."
+    },
+    {
+      "name": "Std::bit_cast",
+      "type": "PRODUCT",
+      "description": "A C++ standard library function for type punning by reinterpreting the raw bits of a value as a different same-size type."
+    },
+    {
+      "name": "Printf",
+      "type": "PRODUCT",
+      "description": "A C standard library function for formatted output that lacks support for std::string and user-defined types, and requires navigating many conversion specifiers; contrasted unfavorably with C++ streams."
+    },
+    {
+      "name": "Std::string",
+      "type": "PRODUCT",
+      "description": "A C++ standard string type that printf does not support but C++ streams handle natively."
+    },
+    {
+      "name": "Std::cin",
+      "type": "PRODUCT",
+      "description": "A C++ standard stream for console input."
+    },
+    {
+      "name": "Std::cout",
+      "type": "PRODUCT",
+      "description": "A C++ standard stream for console output."
+    },
+    {
+      "name": "Std::cerr",
+      "type": "PRODUCT",
+      "description": "A C++ standard stream for error output; the style guide notes that logging libraries are usually a better choice for diagnostic output."
+    },
+    {
+      "name": "Std::clog",
+      "type": "PRODUCT",
+      "description": "A C++ standard stream for logging output; the style guide notes that logging libraries are usually a better choice."
+    },
+    {
+      "name": "Google",
+      "type": "ORGANIZATION",
+      "description": "A technology company whose C++ codebase widely uses streams for debug logging and test diagnostics."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "Google's C++ coding style guide that provides guidance on when and how to use streams, cautioning against their stateful parts and misuse for external-facing I/O."
+    },
+    {
+      "name": "Iostream",
+      "type": "PRODUCT",
+      "description": "The standard C++ header that defines the stream I/O abstraction, including std::cin, std::cout, std::cerr, and std::clog."
+    },
+    {
+      "name": "Dynamic_cast",
+      "type": "CONCEPT",
+      "description": "A C++ runtime cast operator referenced in the RTTI section for guidance on its appropriate use."
+    },
+    {
+      "name": "Run-Time Type Information",
+      "type": "CONCEPT",
+      "description": "C++ RTTI mechanism; the text references the RTTI section for guidance on dynamic_cast."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Streams",
+      "target": "Iostream",
+      "description": "The C++ streams abstraction is exemplified by the standard <iostream> header.",
+      "weight": 9
+    },
+    {
+      "source": "Streams",
+      "target": "Std::cin",
+      "description": "std::cin is one of the standard C++ console I/O streams provided by the streams abstraction.",
+      "weight": 8
+    },
+    {
+      "source": "Streams",
+      "target": "Std::cout",
+      "description": "std::cout is one of the standard C++ console I/O streams provided by the streams abstraction.",
+      "weight": 8
+    },
+    {
+      "source": "Streams",
+      "target": "Std::cerr",
+      "description": "std::cerr is one of the standard C++ error streams provided by the streams abstraction.",
+      "weight": 8
+    },
+    {
+      "source": "Streams",
+      "target": "Std::clog",
+      "description": "std::clog is one of the standard C++ logging streams provided by the streams abstraction.",
+      "weight": 8
+    },
+    {
+      "source": "Streams",
+      "target": "Printf",
+      "description": "C++ streams are contrasted favorably with printf because they support user-defined types and std::string.",
+      "weight": 7
+    },
+    {
+      "source": "Printf",
+      "target": "Std::string",
+      "description": "printf does not support std::string, which is a disadvantage compared to C++ streams.",
+      "weight": 6
+    },
+    {
+      "source": "Google",
+      "target": "Streams",
+      "description": "Google's C++ codebase widely uses streams mostly for debug logging and test diagnostics.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Streams",
+      "description": "The Google C++ Style Guide provides guidance on appropriate stream use, cautioning against stateful stream APIs and misuse for external-facing I/O.",
+      "weight": 10
+    },
+    {
+      "source": "Run-Time Type Information",
+      "target": "Dynamic_cast",
+      "description": "The RTTI section provides guidance on the use of dynamic_cast.",
+      "weight": 8
+    },
+    {
+      "source": "Std::bit_cast",
+      "target": "Streams",
+      "description": "std::bit_cast is mentioned as context transitioning into the Streams section of the style guide.",
+      "weight": 2
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "chunk_id": "098e6d8d-903c-4b72-952b-139d49daec1c",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Implicit Conversion",
+      "type": "CONCEPT",
+      "description": "A C++ language feature allowing an object of one type to be used where a different type is expected. It can be defined in source types via type conversion operators or in destination types via single-argument constructors. While it can make types more usable, it also hides bugs, makes code harder to read, and can cause call-site ambiguities."
+    },
+    {
+      "name": "Explicit Keyword",
+      "type": "CONCEPT",
+      "description": "A C++ keyword applied to constructors or conversion operators to ensure they can only be used when the destination type is explicitly stated at the point of use, preventing implicit conversions including list initialization."
+    },
+    {
+      "name": "Type Conversion Operator",
+      "type": "CONCEPT",
+      "description": "A C++ member function (e.g., operator bool()) defined in the source type that enables implicit conversion to a destination type."
+    },
+    {
+      "name": "Constructor",
+      "type": "CONCEPT",
+      "description": "A C++ method for initializing objects. Single-argument constructors can accidentally function as implicit type conversions unless marked with the explicit keyword; without the marking there is no reliable way to tell if the conversion is intentional."
+    },
+    {
+      "name": "List Initialization",
+      "type": "CONCEPT",
+      "description": "A concise C++ syntax for initializing objects using braces (e.g., Func({42, 3.14})). The language treats this as an implicit conversion for purposes of the explicit keyword, so explicit constructors block list initialization too."
+    },
+    {
+      "name": "Overloading",
+      "type": "CONCEPT",
+      "description": "A C++ feature that allows multiple functions with the same name but different parameter types. Implicit conversions can serve as a simpler alternative to overloading, but can also cause call-site ambiguities in its presence."
+    },
+    {
+      "name": "String View",
+      "type": "PRODUCT",
+      "description": "A C++ standard library type (std::string_view) that can accept both std::string and const char* arguments, serving as an example where implicit conversion simplifies overloading."
+    },
+    {
+      "name": "Std::string",
+      "type": "PRODUCT",
+      "description": "A C++ standard library string type. A function taking a string_view parameter can replace separate overloads for std::string and const char*."
+    },
+    {
+      "name": "Foo",
+      "type": "CONCEPT",
+      "description": "An example C++ class used in the style guide to illustrate explicit constructor syntax, specifically showing that explicit prevents list initialization such as Func({42, 3.14})."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Implicit Conversion",
+      "target": "Explicit Keyword",
+      "description": "The explicit keyword is used on constructors and conversion operators to prevent them from being invoked as implicit conversions.",
+      "weight": 10
+    },
+    {
+      "source": "Implicit Conversion",
+      "target": "Type Conversion Operator",
+      "description": "A type conversion operator (e.g., operator bool()) in the source type defines an implicit conversion to the destination type.",
+      "weight": 9
+    },
+    {
+      "source": "Implicit Conversion",
+      "target": "Constructor",
+      "description": "A single-argument constructor in the destination type can unintentionally serve as an implicit conversion if not marked explicit.",
+      "weight": 9
+    },
+    {
+      "source": "Implicit Conversion",
+      "target": "List Initialization",
+      "description": "List initialization is treated by the C++ language as an implicit conversion for purposes of the explicit keyword, so explicit constructors block it.",
+      "weight": 8
+    },
+    {
+      "source": "Implicit Conversion",
+      "target": "Overloading",
+      "description": "Implicit conversions can be a simpler alternative to overloading but can also cause ambiguities when multiple overloads exist.",
+      "weight": 7
+    },
+    {
+      "source": "String View",
+      "target": "Overloading",
+      "description": "A function with a string_view parameter can replace separate overloads for std::string and const char*, reducing the need for overloading via implicit conversion.",
+      "weight": 6
+    },
+    {
+      "source": "Explicit Keyword",
+      "target": "List Initialization",
+      "description": "Applying the explicit keyword to a constructor also blocks list initialization syntax, as the language treats it as an implicit conversion.",
+      "weight": 8
+    },
+    {
+      "source": "Foo",
+      "target": "Explicit Keyword",
+      "description": "The Foo example class demonstrates use of explicit on a constructor to prevent list initialization such as Func({42, 3.14}).",
+      "weight": 6
+    },
+    {
+      "source": "Implicit Conversion",
+      "target": "Std::string",
+      "description": "Std::string is cited as an example type that implicit conversions can handle, allowing string_view to unify overloads for std::string and const char*.",
+      "weight": 5
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "chunk_id": "f9f545e4-042c-433d-adaf-e24b78d6f3a1",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Operator Overloading",
+      "type": "CONCEPT",
+      "description": "A C++ feature allowing overloaded versions of built-in operators. Hazards include: overloaded operators can make expensive operations appear cheap, overloading unary & changes code meaning based on declaration visibility, and different files can introduce different definitions causing undefined behavior."
+    },
+    {
+      "name": "User-Defined Literals",
+      "type": "CONCEPT",
+      "description": "Syntactic forms created using the UDL operator suffix mechanism, e.g., \"Hello World\"sv as shorthand for std::string_view. The style guide prohibits them because they are unfamiliar and require using-directives or using-declarations that are also restricted."
+    },
+    {
+      "name": "Undefined Behavior",
+      "type": "CONCEPT",
+      "description": "A program behavior that occurs when different operator overload definitions for the same operator are linked into the same binary, manifesting as subtle run-time bugs."
+    },
+    {
+      "name": "Using-Directives",
+      "type": "CONCEPT",
+      "description": "C++ directives (e.g., 'using namespace std') that are banned by the style guide. They would be required for using user-defined literals without namespace qualification."
+    },
+    {
+      "name": "Using-Declarations",
+      "type": "CONCEPT",
+      "description": "C++ declarations that bring specific names into scope. Banned in header files by the style guide except when imported names are part of the interface exposed by the header."
+    },
+    {
+      "name": "Unary & Overloading",
+      "type": "CONCEPT",
+      "description": "Overloading of the unary address-of operator in C++. A hazardous form of operator overloading that causes the same code to have different meanings depending on whether the overload declaration is visible."
+    },
+    {
+      "name": "std::string_view",
+      "type": "PRODUCT",
+      "description": "A C++ standard library type providing a non-owning reference to a string. Used as the example of a type for which user-defined literals (sv suffix) can be created."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Operator Overloading",
+      "target": "Undefined Behavior",
+      "description": "Different operator overload definitions for the same operator linked into the same binary result in undefined behavior that can manifest as subtle run-time bugs.",
+      "weight": 9
+    },
+    {
+      "source": "User-Defined Literals",
+      "target": "Using-Directives",
+      "description": "UDLs cannot be namespace-qualified, requiring use of using-directives which are banned by the style guide.",
+      "weight": 8
+    },
+    {
+      "source": "User-Defined Literals",
+      "target": "Using-Declarations",
+      "description": "UDLs require using-declarations which are banned in header files except when imported names are part of the header interface.",
+      "weight": 8
+    },
+    {
+      "source": "Unary & Overloading",
+      "target": "Operator Overloading",
+      "description": "Overloading unary & is a particularly hazardous form of operator overloading that can cause the same code to have different meanings.",
+      "weight": 8
+    },
+    {
+      "source": "User-Defined Literals",
+      "target": "std::string_view",
+      "description": "The sv user-defined literal suffix creates std::string_view objects as a concise notation example in the style guide.",
+      "weight": 7
+    },
+    {
+      "source": "Operator Overloading",
+      "target": "User-Defined Literals",
+      "description": "User-defined literals are a specialized form of operator overloading using operator\"\" syntax, both of which the style guide restricts.",
+      "weight": 7
+    }
+  ]
+}

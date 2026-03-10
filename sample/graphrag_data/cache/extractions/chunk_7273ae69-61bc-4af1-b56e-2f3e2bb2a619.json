@@ -1,0 +1,145 @@
+{
+  "chunk_id": "7273ae69-61bc-4af1-b56e-2f3e2bb2a619",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Concepts",
+      "type": "CONCEPT",
+      "description": "A C++20 mechanism for defining named requirements for template parameters. New concept declarations should be rare, only defined internally within a library, and should not duplicate function body logic or impose obviously insignificant requirements."
+    },
+    {
+      "name": "Constraints",
+      "type": "CONCEPT",
+      "description": "A C++20 template restriction mechanism. Should be statically verifiable by the compiler; unenforced requirements should instead be expressed via comments, assertions, or tests."
+    },
+    {
+      "name": "C++20",
+      "type": "PRODUCT",
+      "description": "A version of the C++ programming language standard that introduced concepts, constraints, modules, and coroutines."
+    },
+    {
+      "name": "C++20 Modules",
+      "type": "CONCEPT",
+      "description": "A C++20 language feature designed as an alternative to textual inclusion of header files, introducing the 'module', 'export', and 'import' keywords. The style guide says not to use them as they are not yet well-supported by build systems, compilers, and tooling."
+    },
+    {
+      "name": "Module Keyword",
+      "type": "CONCEPT",
+      "description": "A C++20 keyword introduced to support the modules feature."
+    },
+    {
+      "name": "Export Keyword",
+      "type": "CONCEPT",
+      "description": "A C++20 keyword introduced to support the modules feature, used to mark declarations for export."
+    },
+    {
+      "name": "Import Keyword",
+      "type": "CONCEPT",
+      "description": "A C++20 keyword introduced to support the modules feature, used to import module interfaces."
+    },
+    {
+      "name": "Std::default_initializable",
+      "type": "PRODUCT",
+      "description": "A C++20 standard library concept. The style guide recommends using it via requires(std::default_initializable<T>) rather than re-implementing it manually."
+    },
+    {
+      "name": "Template Metaprogramming",
+      "type": "CONCEPT",
+      "description": "Legacy C++ techniques for compile-time computation. The style guide recommends not using concepts or constraints in cases where their legacy template equivalents would not have been used in C++17."
+    },
+    {
+      "name": "C++17",
+      "type": "PRODUCT",
+      "description": "A version of the C++ programming language standard used as the baseline for when concepts and constraints should be introduced."
+    },
+    {
+      "name": "Addable",
+      "type": "CONCEPT",
+      "description": "An example concept defined in the text to illustrate a bad practice: a concept that duplicates function body logic and provides negligible benefit."
+    },
+    {
+      "name": "C++20 Coroutines",
+      "type": "CONCEPT",
+      "description": "A C++20 language feature introducing functions that can suspend and resume execution. The style guide requires using coroutines only via libraries approved by project leads."
+    },
+    {
+      "name": "Project Leads",
+      "type": "PERSON",
+      "description": "The role responsible for approving which C++20 coroutine libraries may be used in a project."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Concepts",
+      "target": "C++20",
+      "description": "Concepts are a C++20 language feature.",
+      "weight": 9
+    },
+    {
+      "source": "Constraints",
+      "target": "C++20",
+      "description": "Constraints are a C++20 mechanism for template restriction.",
+      "weight": 9
+    },
+    {
+      "source": "C++20 Modules",
+      "target": "C++20",
+      "description": "Modules are a C++20 language feature introduced as an alternative to header file inclusion.",
+      "weight": 9
+    },
+    {
+      "source": "C++20 Modules",
+      "target": "Module Keyword",
+      "description": "The module keyword is one of the three new keywords introduced to support C++20 modules.",
+      "weight": 8
+    },
+    {
+      "source": "C++20 Modules",
+      "target": "Export Keyword",
+      "description": "The export keyword is one of the three new keywords introduced to support C++20 modules.",
+      "weight": 8
+    },
+    {
+      "source": "C++20 Modules",
+      "target": "Import Keyword",
+      "description": "The import keyword is one of the three new keywords introduced to support C++20 modules.",
+      "weight": 8
+    },
+    {
+      "source": "C++20 Coroutines",
+      "target": "C++20",
+      "description": "Coroutines are a C++20 language feature for functions that can suspend and resume execution.",
+      "weight": 9
+    },
+    {
+      "source": "C++20 Coroutines",
+      "target": "Project Leads",
+      "description": "Project leads must approve which coroutine libraries may be used before coroutines can be adopted.",
+      "weight": 7
+    },
+    {
+      "source": "Concepts",
+      "target": "Template Metaprogramming",
+      "description": "Concepts should not be used in cases where legacy template equivalents would not have been used in C++17.",
+      "weight": 7
+    },
+    {
+      "source": "Concepts",
+      "target": "Std::default_initializable",
+      "description": "std::default_initializable is cited as a predefined concept that should be used instead of manual re-implementations.",
+      "weight": 6
+    },
+    {
+      "source": "Concepts",
+      "target": "Addable",
+      "description": "Addable is given as a bad example of a concept that duplicates function body logic and offers negligible benefit.",
+      "weight": 5
+    },
+    {
+      "source": "C++17",
+      "target": "C++20",
+      "description": "C++17 is the baseline against which C++20 concepts and constraints adoption decisions are compared.",
+      "weight": 6
+    }
+  ]
+}

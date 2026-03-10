@@ -1,0 +1,101 @@
+{
+  "chunk_id": "afd4123b-e2e5-449d-a117-d3ee97506c9f",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Namespace Aliases",
+      "type": "CONCEPT",
+      "description": "Aliases that refer to namespaces rather than types. The Google C++ Style Guide prohibits putting namespace aliases in public APIs."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ produced by Google. It prohibits namespace aliases in public APIs and prescribes rules for switch statements."
+    },
+    {
+      "name": "Mynamespace",
+      "type": "CONCEPT",
+      "description": "An example C++ namespace used in the style guide to illustrate proper and improper uses of aliases."
+    },
+    {
+      "name": "Datapoint",
+      "type": "CONCEPT",
+      "description": "An example type alias in the style guide, defined as ::foo::Bar*, used to store field measurements. Documented as an opaque pointer that may change type."
+    },
+    {
+      "name": "Timeseries",
+      "type": "CONCEPT",
+      "description": "An example type alias in the style guide defined as a set of DataPoint measurements, used to demonstrate a well-documented alias for user convenience."
+    },
+    {
+      "name": "Switch Statements",
+      "type": "CONCEPT",
+      "description": "A C++ control flow construct that selects among multiple cases. The style guide requires a default case unless switching on an enumerated value, and requires [[fallthrough]] annotations for fall-through between cases."
+    },
+    {
+      "name": "Fallthrough Attribute",
+      "type": "CONCEPT",
+      "description": "The [[fallthrough]] C++ attribute used to annotate intentional fall-through from one case label to another in a switch statement."
+    },
+    {
+      "name": "Namespaces",
+      "type": "CONCEPT",
+      "description": "A C++ mechanism for organizing code into named scopes. The style guide references namespace rules in relation to alias restrictions."
+    },
+    {
+      "name": "Public Api",
+      "type": "CONCEPT",
+      "description": "The publicly exposed interface of a software component. Namespace aliases are prohibited from public APIs in the Google C++ Style Guide."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Namespace Aliases",
+      "description": "The Google C++ Style Guide prohibits namespace aliases from being placed in a public API.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Switch Statements",
+      "description": "The Google C++ Style Guide prescribes rules for switch statements, including requiring a default case and using [[fallthrough]] annotations.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Namespaces",
+      "description": "The Google C++ Style Guide references its namespace rules when explaining restrictions on namespace aliases.",
+      "weight": 7
+    },
+    {
+      "source": "Namespace Aliases",
+      "target": "Public Api",
+      "description": "Namespace aliases must not be placed in a public API according to the style guide.",
+      "weight": 8
+    },
+    {
+      "source": "Mynamespace",
+      "target": "Datapoint",
+      "description": "The DataPoint alias is defined within the mynamespace namespace as an example of a properly documented alias.",
+      "weight": 6
+    },
+    {
+      "source": "Mynamespace",
+      "target": "Timeseries",
+      "description": "The TimeSeries alias is defined within the mynamespace namespace as an example of a properly documented convenience alias.",
+      "weight": 6
+    },
+    {
+      "source": "Datapoint",
+      "target": "Timeseries",
+      "description": "TimeSeries is defined as an unordered set of DataPoint elements, making DataPoint the element type of TimeSeries.",
+      "weight": 7
+    },
+    {
+      "source": "Switch Statements",
+      "target": "Fallthrough Attribute",
+      "description": "The [[fallthrough]] attribute is required to annotate intentional fall-through between cases in a switch statement.",
+      "weight": 8
+    }
+  ]
+}

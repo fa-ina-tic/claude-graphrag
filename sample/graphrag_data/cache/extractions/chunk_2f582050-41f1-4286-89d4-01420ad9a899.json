@@ -1,0 +1,112 @@
+{
+  "chunk_id": "2f582050-41f1-4286-89d4-01420ad9a899",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Local Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable declared within the narrowest scope possible and initialized in the declaration. The style guide encourages declaring local variables as close to their first use as possible to aid readability."
+    },
+    {
+      "name": "Static Storage Duration Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable that lives from the point of initialization until the end of the program. Objects with static storage duration are forbidden unless they are trivially destructible."
+    },
+    {
+      "name": "Dynamic Initialization",
+      "type": "CONCEPT",
+      "description": "The initialization of a variable at runtime rather than at compile time. Dynamic initialization for static class member variables or namespace-scope variables is discouraged but allowed in limited circumstances."
+    },
+    {
+      "name": "Constexpr",
+      "type": "CONCEPT",
+      "description": "A C++ specifier indicating that the value or function can be evaluated at compile time. A global variable satisfies static storage duration requirements if its declaration could be constexpr."
+    },
+    {
+      "name": "Static Function-Local Variable",
+      "type": "CONCEPT",
+      "description": "A local variable in a C++ function declared with the static specifier. Static function-local variables may use dynamic initialization."
+    },
+    {
+      "name": "Constructor",
+      "type": "CONCEPT",
+      "description": "A special C++ member function called when an object is created. If a variable in a loop is an object, its constructor is called every time it enters scope, which can be inefficient."
+    },
+    {
+      "name": "Destructor",
+      "type": "CONCEPT",
+      "description": "A special C++ member function called when an object goes out of scope or is destroyed. Objects with trivially destructible types have destructors that do nothing."
+    },
+    {
+      "name": "Trivially Destructible",
+      "type": "CONCEPT",
+      "description": "A C++ property meaning the destructor of the type does nothing, even considering member and base destructors. Objects with static storage duration are only allowed if they are trivially destructible."
+    },
+    {
+      "name": "Global Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable declared at namespace scope with static storage duration. Global and static variables with non-trivial destructors or dynamic initialization create complexity and can lead to hard-to-find bugs."
+    },
+    {
+      "name": "Std::Vector",
+      "type": "PRODUCT",
+      "description": "A standard C++ container providing a dynamic array. The text uses std::vector as an example of proper brace initialization."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Local Variable",
+      "target": "Constructor",
+      "description": "If a local variable is an object, its constructor is invoked every time the variable enters scope.",
+      "weight": 8
+    },
+    {
+      "source": "Local Variable",
+      "target": "Destructor",
+      "description": "If a local variable is an object, its destructor is invoked every time it goes out of scope.",
+      "weight": 8
+    },
+    {
+      "source": "Static Storage Duration Variable",
+      "target": "Trivially Destructible",
+      "description": "Objects with static storage duration are only allowed if they are trivially destructible.",
+      "weight": 10
+    },
+    {
+      "source": "Static Storage Duration Variable",
+      "target": "Dynamic Initialization",
+      "description": "Dynamic initialization for static class member variables or namespace-scope variables is discouraged but allowed in limited circumstances.",
+      "weight": 8
+    },
+    {
+      "source": "Static Storage Duration Variable",
+      "target": "Constexpr",
+      "description": "A global variable satisfies the static storage duration requirements if its declaration could be constexpr.",
+      "weight": 8
+    },
+    {
+      "source": "Static Function-Local Variable",
+      "target": "Dynamic Initialization",
+      "description": "Static function-local variables may use dynamic initialization.",
+      "weight": 8
+    },
+    {
+      "source": "Global Variable",
+      "target": "Static Storage Duration Variable",
+      "description": "Global variables are variables at namespace scope with static storage duration.",
+      "weight": 9
+    },
+    {
+      "source": "Constexpr",
+      "target": "Trivially Destructible",
+      "description": "Variables marked with constexpr are trivially destructible.",
+      "weight": 8
+    },
+    {
+      "source": "Std::Vector",
+      "target": "Local Variable",
+      "description": "std::vector is used as an example of a local variable that should use brace initialization.",
+      "weight": 4
+    }
+  ]
+}

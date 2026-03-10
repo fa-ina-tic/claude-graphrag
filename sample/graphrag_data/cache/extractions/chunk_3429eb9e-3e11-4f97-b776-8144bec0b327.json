@@ -1,0 +1,73 @@
+{
+  "chunk_id": "3429eb9e-3e11-4f97-b776-8144bec0b327",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ produced by Google. It includes rules about inclusive language in code and comments, as well as naming conventions for types, variables, functions, constants, and macros."
+    },
+    {
+      "name": "Inclusive Language",
+      "type": "CONCEPT",
+      "description": "The practice of using respectful, non-discriminatory, and gender-neutral language in code, naming, and comments. The style guide requires avoiding terms like 'master/slave', 'blacklist/whitelist', and 'redline'."
+    },
+    {
+      "name": "Naming Conventions",
+      "type": "CONCEPT",
+      "description": "Rules governing how identifiers such as types, variables, functions, constants, and macros are named in C++. The style guide emphasizes consistency and clarity as key principles."
+    },
+    {
+      "name": "Snake Case",
+      "type": "CONCEPT",
+      "description": "A naming style where words are all lowercase and separated by underscores (e.g., 'snake_case'). Used for variables and some other identifiers in the Google C++ Style Guide."
+    },
+    {
+      "name": "Camel Case",
+      "type": "CONCEPT",
+      "description": "A naming style where each word starts with a capital letter, also called PascalCase. Used for type names in the Google C++ Style Guide."
+    },
+    {
+      "name": "Switch Statements",
+      "type": "CONCEPT",
+      "description": "A C++ control flow construct. The chunk includes switch statement example code showing fall-through annotation with [[fallthrough]]."
+    },
+    {
+      "name": "Fallthrough Attribute",
+      "type": "CONCEPT",
+      "description": "The [[fallthrough]] C++ attribute used to explicitly annotate intentional fall-through between switch cases."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Inclusive Language",
+      "description": "The Google C++ Style Guide requires inclusive language in all code, naming, and comments.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Naming Conventions",
+      "description": "The Google C++ Style Guide establishes naming conventions as the most important consistency rules.",
+      "weight": 10
+    },
+    {
+      "source": "Naming Conventions",
+      "target": "Snake Case",
+      "description": "Snake case is one of the naming styles defined by the Google C++ Style Guide's naming conventions.",
+      "weight": 7
+    },
+    {
+      "source": "Naming Conventions",
+      "target": "Camel Case",
+      "description": "Camel case (PascalCase) is one of the naming styles defined by the Google C++ Style Guide's naming conventions.",
+      "weight": 7
+    },
+    {
+      "source": "Switch Statements",
+      "target": "Fallthrough Attribute",
+      "description": "The [[fallthrough]] attribute is used in switch statements to annotate intentional fall-through between cases.",
+      "weight": 8
+    }
+  ]
+}

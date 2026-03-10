@@ -1,0 +1,129 @@
+{
+  "chunk_id": "a0f175d6-cfde-4bb9-bd7c-ed31da6620fb",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Constant Initialization",
+      "type": "CONCEPT",
+      "description": "A C++ initialization pattern where the initializing expression is a constant expression and any constructor used is constexpr. Constant initialization of static storage duration variables is always allowed and should be marked with constexpr or constinit."
+    },
+    {
+      "name": "Dynamic Initialization",
+      "type": "CONCEPT",
+      "description": "Non-trivial initialization of C++ objects at runtime. Dynamic initialization of nonlocal variables is generally forbidden but permitted if no aspect of the program depends on its sequencing relative to other initializations."
+    },
+    {
+      "name": "Constexpr",
+      "type": "CONCEPT",
+      "description": "A C++ specifier indicating compile-time constant evaluation. Constant initialization of static storage duration variables should be marked with constexpr. The constructor must also be constexpr for object initialization to qualify."
+    },
+    {
+      "name": "Constinit",
+      "type": "CONCEPT",
+      "description": "A C++ specifier (C++20) ensuring a variable is initialized with a constant expression. Non-local static storage duration variables that are not marked constexpr or constinit should be presumed to have dynamic initialization."
+    },
+    {
+      "name": "Static Storage Duration Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable that lives from the point of initialization until the end of the program. Constant initialization of these variables should be marked constexpr or constinit."
+    },
+    {
+      "name": "String View",
+      "type": "PRODUCT",
+      "description": "A C++ standard library type providing a non-owning view of a string. A constexpr variable of string_view is recommended for named global or static string constants."
+    },
+    {
+      "name": "Static Local Variable",
+      "type": "CONCEPT",
+      "description": "A local variable in a C++ function declared with the static specifier. Dynamic initialization of static local variables is allowed and common."
+    },
+    {
+      "name": "C++ Standard",
+      "type": "PRODUCT",
+      "description": "The formal specification of the C++ programming language. The concept of 'constant initialization' is defined in the formal language of the C++ standard."
+    },
+    {
+      "name": "Constructor",
+      "type": "CONCEPT",
+      "description": "A special C++ member function called when an object is created. For constant initialization, the chosen constructor must be specified as constexpr."
+    },
+    {
+      "name": "Totw #140",
+      "type": "PRODUCT",
+      "description": "A 'Tip of the Week' article from Google's C++ tips series (Tip #140). Referenced as a resource on the recommendation for using constexpr string_view for global string constants."
+    },
+    {
+      "name": "String Literal",
+      "type": "CONCEPT",
+      "description": "A sequence of characters in C++ source code enclosed in double quotes. String literals have static storage duration already and are usually sufficient for global string constants."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Constant Initialization",
+      "target": "Constexpr",
+      "description": "Constant initialization of static storage duration variables should be marked with constexpr.",
+      "weight": 9
+    },
+    {
+      "source": "Constant Initialization",
+      "target": "Constinit",
+      "description": "Constant initialization of static storage duration variables should be marked with constinit when constexpr is not applicable.",
+      "weight": 9
+    },
+    {
+      "source": "Constant Initialization",
+      "target": "Static Storage Duration Variable",
+      "description": "Constant initialization is the preferred and always-allowed pattern for static storage duration variables.",
+      "weight": 9
+    },
+    {
+      "source": "Constant Initialization",
+      "target": "Constructor",
+      "description": "For constant initialization via constructor call, the constructor must be declared constexpr.",
+      "weight": 9
+    },
+    {
+      "source": "Dynamic Initialization",
+      "target": "Static Storage Duration Variable",
+      "description": "Dynamic initialization of nonlocal static storage duration variables is generally forbidden.",
+      "weight": 9
+    },
+    {
+      "source": "Dynamic Initialization",
+      "target": "Static Local Variable",
+      "description": "Dynamic initialization of static local variables is allowed and common.",
+      "weight": 8
+    },
+    {
+      "source": "String View",
+      "target": "Constexpr",
+      "description": "A constexpr variable of string_view type is recommended for named global or static string constants.",
+      "weight": 7
+    },
+    {
+      "source": "String Literal",
+      "target": "Static Storage Duration Variable",
+      "description": "String literals have static storage duration and are often sufficient for global string constants.",
+      "weight": 7
+    },
+    {
+      "source": "C++ Standard",
+      "target": "Constant Initialization",
+      "description": "The concept of constant initialization is formally defined in the C++ standard language specification.",
+      "weight": 8
+    },
+    {
+      "source": "Totw #140",
+      "target": "String View",
+      "description": "TotW #140 is referenced for guidance on using constexpr string_view for global string constants.",
+      "weight": 5
+    },
+    {
+      "source": "Constinit",
+      "target": "Dynamic Initialization",
+      "description": "Variables not marked constinit or constexpr should be presumed to have dynamic initialization and reviewed carefully.",
+      "weight": 7
+    }
+  ]
+}

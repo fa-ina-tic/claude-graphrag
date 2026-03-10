@@ -1,0 +1,129 @@
+{
+  "chunk_id": "cad7cad0-e9fa-4aa2-930e-3a05afe6487e",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Inline Namespace",
+      "type": "CONCEPT",
+      "description": "A C++ namespace declared with the inline keyword that automatically places its names in the enclosing scope. Inline namespaces are primarily intended for ABI compatibility across versions but can be confusing because names are not restricted to the namespace where they are declared."
+    },
+    {
+      "name": "Namespace",
+      "type": "CONCEPT",
+      "description": "A C++ language construct that groups declarations and definitions under a named scope. Namespaces can complicate the mechanics of figuring out what definition a name refers to and should be used following specific rules."
+    },
+    {
+      "name": "Abi Compatibility",
+      "type": "CONCEPT",
+      "description": "Application Binary Interface compatibility across software versions. Inline namespaces are primarily intended to support ABI compatibility across different versions of a library or program."
+    },
+    {
+      "name": "Using-Directive",
+      "type": "CONCEPT",
+      "description": "A C++ directive (using namespace foo;) that makes all names from a namespace available in the current scope. Using-directives are forbidden in the Google C++ Style Guide because they pollute the namespace."
+    },
+    {
+      "name": "Namespace Alias",
+      "type": "CONCEPT",
+      "description": "A C++ feature that creates an alternative name for an existing namespace. Namespace aliases must not be used at namespace scope in header files except in explicitly marked internal-only namespaces."
+    },
+    {
+      "name": "Gflags",
+      "type": "PRODUCT",
+      "description": "A library providing command-line flag processing for C++ programs. Gflags definitions and declarations appear before namespace wrapping in source files."
+    },
+    {
+      "name": "Protocol Buffer",
+      "type": "PRODUCT",
+      "description": "A language-neutral, platform-neutral extensible mechanism for serializing structured data. Protocol Buffer packages are used to place generated message code in a namespace via the package specifier in .proto files."
+    },
+    {
+      "name": "Namespace Std",
+      "type": "CONCEPT",
+      "description": "The standard C++ library namespace. Declaring anything in namespace std, including forward declarations of standard library classes, is undefined behavior and not portable."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide published by Google for C++ programming. It defines rules for namespace usage, including when and how to use inline namespaces, aliases, and using-directives."
+    },
+    {
+      "name": "Absl Flag",
+      "type": "CONCEPT",
+      "description": "A macro (ABSL_FLAG) used in C++ source files to define command-line flags. It appears in .cc files before namespace wrapping blocks."
+    },
+    {
+      "name": "Internal Namespace",
+      "type": "CONCEPT",
+      "description": "A namespace containing 'internal' in its name, used to document parts of an API that should not be used by external API consumers. It is the recommended alternative to inline namespaces."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Inline Namespace",
+      "target": "Abi Compatibility",
+      "description": "Inline namespaces are primarily intended to support ABI compatibility across versions.",
+      "weight": 8
+    },
+    {
+      "source": "Inline Namespace",
+      "target": "Namespace",
+      "description": "Inline namespaces are a special kind of namespace whose names are automatically placed in the enclosing scope.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Using-Directive",
+      "description": "The Google C++ Style Guide forbids using-directives because they pollute the namespace.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Inline Namespace",
+      "description": "The Google C++ Style Guide advises not to use inline namespaces.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Namespace Alias",
+      "description": "The Google C++ Style Guide restricts namespace aliases in header files to explicitly marked internal-only namespaces.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Namespace Std",
+      "description": "The Google C++ Style Guide prohibits declaring anything in namespace std as it is undefined behavior.",
+      "weight": 9
+    },
+    {
+      "source": "Protocol Buffer",
+      "target": "Namespace",
+      "description": "Protocol Buffer packages are used to place generated protocol message code in a namespace via the package specifier.",
+      "weight": 7
+    },
+    {
+      "source": "Namespace",
+      "target": "Internal Namespace",
+      "description": "Namespaces with 'internal' in the name are recommended to document parts of an API that should not be used externally.",
+      "weight": 7
+    },
+    {
+      "source": "Gflags",
+      "target": "Namespace",
+      "description": "Gflags definitions and declarations appear in source files before the namespace wrapping block.",
+      "weight": 5
+    },
+    {
+      "source": "Absl Flag",
+      "target": "Namespace",
+      "description": "ABSL_FLAG macro usage in .cc files appears before the namespace block.",
+      "weight": 5
+    },
+    {
+      "source": "Namespace Alias",
+      "target": "Internal Namespace",
+      "description": "Namespace aliases may be used within internal namespaces in header files.",
+      "weight": 6
+    }
+  ]
+}

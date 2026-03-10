@@ -1,0 +1,119 @@
+  Gargantuan Table Iterator | CONCEPT | An example class used in the style guide to demonstrate how to write a class comment that describes purpose and usage wi
+  Compile-Time Rational Numbers | CONCEPT | A C++ standard library feature represented by the <ratio> header. Its use is prohibited because it is tied to a more tem
+  Const Variables | CONCEPT | C++ variables declared with the const qualifier, recommended as a replacement for macros used to store constants.
+  Nullptr | CONCEPT | A C++ keyword used for null pointer values, providing type safety. It should be used for pointers instead of the integer
+  Output Parameter | CONCEPT | A function parameter used to pass results back to the caller. The style guide recommends using references for non-option
+  Totw 116 | OTHER | A 'Tip of the Week' reference cited in the Google C++ Style Guide for further reading on avoiding lifetime bugs with ref
+  Variable Naming Rules | CONCEPT | Rules specifying that variable names and function parameters use snake_case. Class data members additionally have traili
+  Stdint.h | PRODUCT | A standard C/C++ library header that defines exact-width integer types such as int16_t, uint32_t, and int64_t. It is rec
+  Snake Case | CONCEPT | A naming style where words are all lowercase and separated by underscores (e.g., 'snake_case'). Used for variables and s
+  Declaration Order | CONCEPT | A C++ class organization guideline recommending that similar declarations be grouped together, with public members first
+  Std::Ostream | PRODUCT | A C++ standard library output stream class recommended as a type-safe alternative to printf-family functions for printin
+  Optimize For The Reader | CONCEPT | A core style guide principle that prioritizes the experience of software engineers reading, maintaining, and debugging c
+  Architecture Portability | CONCEPT | The practice of writing code that works correctly across multiple processor architectures without relying on CPU-specifi
+  Google C++ Style Guide | PRODUCT | A coding style guide published by Google that provides rules and recommendations for writing C++ code, covering topics s
+  SIMD | CONCEPT | Single Instruction, Multiple Data — a type of intrinsic function available as a nonstandard C++ extension, allowing para
+  Sizeof | CONCEPT | A C++ operator that returns the size in bytes of a type or variable. The style guide prefers sizeof(varname) over sizeof
+  Alternateurltableerror | CONCEPT | An example enum class used in the style guide to demonstrate incorrect macro-style enumerator naming (OK, OUT_OF_MEMORY,
+  Test Fixture Class | CONCEPT | A class used in unit testing to share common setup. The style guide makes an exception to data member privacy rules for 
+  Std::optional | PRODUCT | A C++ standard library type used to represent optional by-value inputs to functions. The style guide recommends using st
+  Cpplint | PRODUCT | A style-checking tool (cpplint.py) that reads C++ source files and identifies style errors. It has false positives and f
+  Using-Directive | CONCEPT | A C++ directive that makes all names from a namespace available in the current scope. Using-directives that pollute the 
+  Preincrement And Predecrement | CONCEPT | The prefix forms (++i, --i) of increment and decrement operators, which are generally more readable and never less effic
+  Ptrdiff_T | CONCEPT | A standard type alias used for pointer difference arithmetic, acceptable for use when appropriate in C++ code.
+  C++ Standard | CONCEPT | The official specification of the C++ programming language. It uses unsigned integers to represent container sizes, whic
+  Uint32_T | CONCEPT | An exact-width 32-bit unsigned integer type from stdint.h. Its use should be avoided unless there is a valid reason such
+  Alias Naming Rules | CONCEPT | Rules specifying that the name for an alias follows the same principles as any other new name, applied in the context wh
+  Null Character | CONCEPT | The character with value zero, represented in C++ as '\0'. Using this instead of the integer 0 makes the code more reada
+  Function Parameter Convention | CONCEPT | Guidelines for how function parameters should be declared and used in C++. Non-optional input parameters should be value
+  Avoid Surprising Or Dangerous Constructs | CONCEPT | A style guide principle that places a high bar on waivers for restrictions targeting C++ features that are more surprisi
+  Int64_T | CONCEPT | An exact-width 64-bit signed integer type from stdint.h, recommended for integers known to be large, i.e., potentially t
+  File Comments | CONCEPT | Comments at the top of source files. Each file must start with license boilerplate. Files declaring multiple user-facing
+  Access Control | CONCEPT | A C++ class design principle requiring that data members be private unless they are constants. It enforces encapsulation
+  Inclusive Language | CONCEPT | The practice of using respectful, non-discriminatory, and gender-neutral language in code, naming, and comments. The sty
+  Urltableerror | CONCEPT | An example enum class used in the style guide to demonstrate correct constant-style enumerator naming (kOk, kOutOfMemory
+  Aliases | CONCEPT | In C++, names that refer to other entities, created using 'using', 'typedef', or 'using enum' declarations. Public alias
+  Totw #109 | PRODUCT | A Tip of the Week article referenced by the Google C++ Style Guide regarding const on by-value function parameters.
+  Preprocessor Macros | CONCEPT | C++ preprocessor directives that perform textual substitution before compilation. Their use is discouraged in the Google
+  Goto | CONCEPT | A C++ language construct that contravenes many style guide principles but is already vanishingly rare in practice, so th
+  <Filesystem> Header | CONCEPT | A C++ standard library header for filesystem operations. Its use is prohibited due to insufficient testing support and i
+  Struct And Class Comments | CONCEPT | Comments accompanying non-obvious class or struct declarations. They must describe what the class is for, how it should 
+  Std::integral | PRODUCT | A C++20 standard library concept that should be preferred over std::is_integral_v when writing C++20 code.
+  Write Short Functions | CONCEPT | A guideline recommending that functions be kept small and focused. The guide suggests that functions exceeding about 40 
+  Be Consistent With Existing Code | CONCEPT | A style guide principle that advocates using one style consistently throughout a codebase to enable focus on important i
+  Uintptr_T | CONCEPT | An unsigned integer type sized to hold a memory address, recommended for storing memory addresses as integers instead of
+  Tableinfo | CONCEPT | An example class in the style guide demonstrating proper naming of class data members with trailing underscores and cons
+  Google C++ Style Guide -> Constant Naming Rules | The Google C++ Style Guide requires constants declared constexpr or const to use a leading 'k' follo | w=9.0
+  Google C++ Style Guide -> Comment Style Rules | The Google C++ Style Guide defines comment style rules specifying acceptable syntax and consistency  | w=10.0
+  Google C++ Style Guide -> Uintptr_T | The Google C++ Style Guide recommends using uintptr_t to store memory addresses as integers rather t | w=7.0
+  Google C++ Style Guide -> Write Short Functions | The Google C++ Style Guide recommends keeping functions small and focused, suggesting refactoring wh | w=9.0
+  Return Value -> Output Parameter | The style guide prefers return values over output parameters, recommending them as the primary way t | w=8.0
+  Urltableproperties -> Struct Data Members | UrlTableProperties is an example struct demonstrating proper struct data member naming without trail | w=6.0
+  Concept Naming Rules -> Pascal Case | Concept naming rules follow the same PascalCase convention as type names. | w=8.0
+  Google C++ Style Guide -> Size_T | The Google C++ Style Guide permits use of standard type aliases like size_t when appropriate. | w=5.0
+  Variable Naming Rules -> Snake Case | Variable naming rules mandate the use of snake_case for all variables and function parameters. Varia | w=10.0
+  Google C++ Style Guide -> Preprocessor Macros | The Google C++ Style Guide discourages defining macros, especially in headers, preferring inline fun | w=10.0
+  Google C++ Style Guide -> Ptrdiff_T | The Google C++ Style Guide permits use of standard type aliases like ptrdiff_t when appropriate. | w=5.0
+  Google C++ Style Guide -> Preincrement And Predecrement | The Google C++ Style Guide recommends using prefix increment/decrement operators unless postfix sema | w=10.0
+  Function Naming Rules -> Pascal Case | Function naming rules mandate PascalCase for ordinary functions. | w=9.0
+  Preprocessor Macros -> Const Variables | Const variables are the recommended replacement for macros used to store constants. | w=8.0
+  Google C++ Style Guide -> Template Parameter Naming Rules | The Google C++ Style Guide specifies that template parameters follow the naming conventions of their | w=8.0
+  Google C++ Style Guide -> Abbreviations | The Google C++ Style Guide discourages the use of abbreviations unknown outside the project and proh | w=8.0
+  Struct Data Members -> Variable Naming Rules | Struct data members follow the same variable naming rules as ordinary nonmember variables without th | w=8.0
+  Google C++ Style Guide -> Struct And Class Comments | The Google C++ Style Guide requires comments on non-obvious class and struct declarations describing | w=9.0
+  Google C++ Style Guide -> Nullptr | The Google C++ Style Guide requires using nullptr for pointers instead of the integer literal 0 for  | w=10.0
+  Google C++ Style Guide -> File Comments | The Google C++ Style Guide requires file comments with license boilerplate and optional collection d | w=10.0
+  Std::is_integral_v -> Std::integral | In C++20 code, std::integral should be used instead of std::is_integral_v. | w=8.0
+  Google C++ Style Guide -> Stdint.h | The Google C++ Style Guide recommends always using exact-width types from stdint.h in preference to  | w=10.0
+  Stdint.h -> Uint64_T | Stdint.h defines the uint64_t type, which provides a guaranteed 64-bit unsigned integer. | w=9.0
+  Google C++ Style Guide -> Be Consistent With The Broader C++ Community | The Style Guide includes consistency with the broader C++ community as a principle, while allowing e | w=8.0
+  Google C++ Style Guide -> Absl::Strcat | The Google C++ Style Guide recommends absl::StrCat as a type-safe alternative to printf for printing | w=7.0
+  Google C++ Style Guide -> Access Control | The Google C++ Style Guide mandates that class data members be private unless they are constants, as | w=9.0
+  C++ Standard Library -> Std::is_integral_v | std::is_integral_v is a type trait from the C++ standard library. | w=7.0
+  Google C++ Style Guide -> Int64_T | The Google C++ Style Guide recommends using int64_t for integers known to be large. | w=8.0
+  Macro Naming Rules -> Macros | Macro naming rules govern how macros must be named when their use is unavoidable. | w=9.0
+  Google C++ Style Guide -> Class Data Members | The Google C++ Style Guide requires class data members to use snake_case with a trailing underscore, | w=9.0
+  Namespace Naming Rules -> C++ Standard Library | The std namespace from the C++ Standard Library is cited as a well-known top-level namespace that ne | w=7.0
+  Google C++ Style Guide -> Struct Data Members | The Google C++ Style Guide requires struct data members to use snake_case without trailing underscor | w=9.0
+  Google C++ Style Guide -> Namespace Aliases | The Google C++ Style Guide prohibits namespace aliases from being placed in a public API. | w=9.0
+  File Naming Rules -> Snake Case | File names should be all lowercase, following a convention similar to snake_case. | w=7.0
+  Type Naming Rules -> Urltable | UrlTable is used as an example of a correctly named class following PascalCase type naming rules. | w=5.0
+  Enumerator Naming Rules -> Alternateurltableerror | AlternateUrlTableError is an example demonstrating the old and discouraged macro-style enumerator na | w=10.0
+  Google C++ Style Guide -> C++ Standard Library | The Google C++ Style Guide restricts use of certain C++ Standard Library features due to readability | w=9.0
+  Google C++ Style Guide -> File Naming Rules | The Google C++ Style Guide defines file naming rules specifying lowercase names with underscores or  | w=9.0
+  C++ Standard Library -> Std::integral | std::integral is a concept from the C++20 standard library that should be preferred over std::is_int | w=7.0
+  Google C++ Style Guide -> Std::optional | The Google C++ Style Guide recommends using std::optional to represent optional by-value inputs to f | w=7.0
+  Aliases -> Public Api | Aliases declared in a header file are part of that header's public API unless placed in a private or | w=8.0
+  Google C++ Style Guide -> Uint32_T | The Google C++ Style Guide advises against using unsigned types like uint32_t unless there is a vali | w=8.0
+  Enumerator Naming Rules -> Macros | The change to constant-style enumerator naming was made because the previous macro-style caused name | w=7.0
+  Google C++ Style Guide -> Function Parameter Convention | The Google C++ Style Guide establishes conventions for how function inputs, outputs, and optional pa | w=9.0
+  Google C++ Style Guide -> Declaration Order | The Google C++ Style Guide specifies a recommended declaration order for organizing members within C | w=10.0
+  Google C++ Style Guide -> Nonstandard Extensions | The Google C++ Style Guide prohibits the use of nonstandard extensions to C++. | w=9.0
+  Google C++ Style Guide -> Protocol Buffers | The Google C++ Style Guide recommends using Protocol Buffers as a serialization library for moving s | w=7.0
+  Style Guide Goals -> Goto | The principle that style rules must pull their weight explains why the Style Guide omits a rule abou | w=4.0
+  Tableinfo -> Class Data Members | TableInfo is an example class demonstrating proper class data member naming with trailing underscore | w=6.0
+  Google C++ Style Guide -> Lifetime Bug | The Google C++ Style Guide warns against reference parameters that must outlive the function call as | w=7.0
+  Stdint.h -> Int64_T | Stdint.h defines the int64_t type, which provides a guaranteed 64-bit signed integer. Stdint.h defin | w=10.0
+  <Cfenv> And <Fenv.H> Headers -> C++ Standard Library | The <cfenv> and <fenv.h> headers are part of the C++ Standard Library. | w=6.0
+  Access Control -> Test Fixture Class | The access control rules have a special exception for test fixture classes, which may have protected | w=6.0
+  Google C++ Style Guide -> Be Mindful Of Scale | The Style Guide incorporates scale awareness as a core principle given Google's codebase of 100+ mil | w=9.0
+  Google C++ Style Guide -> Absl::Strformat | The Google C++ Style Guide recommends absl::StrFormat as a type-safe alternative to printf for print | w=7.0
+  Google C++ Style Guide -> <Filesystem> Header | The Google C++ Style Guide prohibits the <filesystem> header due to insufficient testing support and | w=8.0
+  Google C++ Style Guide -> Enumerator Naming Rules | The Google C++ Style Guide requires enumerators to use constant-style kEnumName naming, changed from | w=10.0
+  Google C++ Style Guide -> Compile-Time Rational Numbers | The Google C++ Style Guide prohibits use of compile-time rational numbers (<ratio>) due to their tem | w=8.0
+  Google C++ Style Guide -> Using-Directive | The Google C++ Style Guide forbids using-directives because they pollute the namespace. | w=9.0
+  Switch Statements -> Fallthrough Attribute | The [[fallthrough]] attribute is used in switch statements to annotate intentional fall-through betw | w=10.0
+  Be Consistent With The Broader C++ Community -> C++ Standard | The principle of consistency with the broader C++ community references the C++ standard as a source  | w=7.0
+  Compile-Time Rational Numbers -> C++ Standard Library | Compile-time rational numbers (<ratio>) are a feature of the C++ Standard Library. | w=6.0
+  Google C++ Style Guide -> Function Parameter Ordering | The Google C++ Style Guide specifies that input-only parameters should be placed before output param | w=8.0
+  Namespace Aliases -> Public Api | Namespace aliases must not be placed in a public API according to the style guide. | w=8.0
+  Google C++ Style Guide -> Unsigned Integers | The Google C++ Style Guide advises avoiding unsigned types except for bitfields or modular arithmeti | w=10.0
+  Google C++ Style Guide -> Class Comments | The Google C++ Style Guide requires class comments to provide usage information and thread-safety do | w=9.0
+  Google C++ Style Guide -> Macro Naming Rules | The Google C++ Style Guide strongly discourages macros and requires all-caps plus project-prefix nam | w=8.0
+  Google C++ Style Guide -> Std::Ostream | The Google C++ Style Guide recommends std::ostream as a type-safe alternative to printf for printing | w=7.0
+  Using-Directive -> Namespace Std | Using-directives that make all names from a namespace available are forbidden, including for namespa | w=7.0
+  Google C++ Style Guide -> Avoid Tricky Or Hard To Maintain Constructs | The Style Guide discourages use of C++ features that introduce excessive complexity, with waivers av | w=8.0
+  Stdint.h -> Uint32_T | Stdint.h defines the uint32_t type, which provides a guaranteed 32-bit unsigned integer. | w=9.0
+  Namespace Naming Rules -> Snake Case | Namespace names must use snake_case according to the style guide. | w=9.0
+  Google C++ Style Guide -> Int | The Google C++ Style Guide specifies that only int should be used among built-in integer types for g | w=10.0
+  Lifetime Bug -> Totw 116 | Totw 116 is referenced for additional guidance on dealing with lifetime requirements that can arise  | w=5.0

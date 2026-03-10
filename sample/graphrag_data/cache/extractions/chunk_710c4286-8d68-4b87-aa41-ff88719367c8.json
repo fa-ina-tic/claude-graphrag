@@ -1,0 +1,122 @@
+{
+  "chunk_id": "710c4286-8d68-4b87-aa41-ff88719367c8",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Thread Local Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable declared with the thread_local specifier, creating a separate instance per thread. thread_local variables not declared inside a function must be initialized with a true compile-time constant enforced via the constinit attribute."
+    },
+    {
+      "name": "Constinit",
+      "type": "CONCEPT",
+      "description": "A C++ (C++20) specifier that enforces compile-time initialization. Used to enforce that thread_local variables at non-function scope are initialized with a true compile-time constant."
+    },
+    {
+      "name": "Static Local Variable",
+      "type": "CONCEPT",
+      "description": "A function-local variable in C++ declared with the static specifier. Dynamic initialization of static local variables is allowed and common."
+    },
+    {
+      "name": "Dynamic Initialization",
+      "type": "CONCEPT",
+      "description": "Non-trivial initialization of C++ objects at runtime. Dynamic initialization is allowed for static local variables."
+    },
+    {
+      "name": "String View",
+      "type": "PRODUCT",
+      "description": "A C++ standard library type providing a non-owning view of a string. A constexpr variable of string_view is recommended for named global or static string constants."
+    },
+    {
+      "name": "Smart Pointer",
+      "type": "CONCEPT",
+      "description": "C++ objects managing the lifetime of dynamically allocated memory, including std::unique_ptr and std::shared_ptr. Smart pointers execute cleanup during destruction and are therefore forbidden as static variables."
+    },
+    {
+      "name": "Std::Unique Ptr",
+      "type": "PRODUCT",
+      "description": "A C++ standard library smart pointer providing exclusive ownership semantics. Forbidden as a static variable because it executes cleanup during destruction."
+    },
+    {
+      "name": "Std::Shared Ptr",
+      "type": "PRODUCT",
+      "description": "A C++ standard library smart pointer providing shared ownership semantics with reference counting. Forbidden as a static variable because it executes cleanup during destruction."
+    },
+    {
+      "name": "Absl",
+      "type": "ORGANIZATION",
+      "description": "Abseil, an open-source C++ library collection developed by Google. The style guide references absl/algorithm/container.h for standard operations on static collections."
+    },
+    {
+      "name": "Constexpr",
+      "type": "CONCEPT",
+      "description": "A C++ specifier indicating compile-time constant evaluation. A trivial destructor and constexpr constructor should be given to custom types requiring static constant data."
+    },
+    {
+      "name": "Function-Local Static Pointer",
+      "type": "CONCEPT",
+      "description": "A design pattern in C++ using a static pointer inside a function to a dynamically allocated object that is never deleted. This pattern is used to avoid static destruction ordering issues."
+    },
+    {
+      "name": "Destructor",
+      "type": "CONCEPT",
+      "description": "A special C++ member function invoked when an object is destroyed. Smart pointers execute cleanup during destruction, making them forbidden as static variables."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Thread Local Variable",
+      "target": "Constinit",
+      "description": "thread_local variables at non-function scope must be annotated with constinit to enforce compile-time initialization.",
+      "weight": 10
+    },
+    {
+      "source": "Thread Local Variable",
+      "target": "Dynamic Initialization",
+      "description": "thread_local variables inside functions have no initialization concerns, but at class or namespace scope must avoid dynamic initialization.",
+      "weight": 7
+    },
+    {
+      "source": "Smart Pointer",
+      "target": "Destructor",
+      "description": "Smart pointers execute cleanup during destruction, making them forbidden as static variables.",
+      "weight": 9
+    },
+    {
+      "source": "Std::Unique Ptr",
+      "target": "Smart Pointer",
+      "description": "std::unique_ptr is a smart pointer type that is forbidden as a static variable due to its non-trivial destructor.",
+      "weight": 9
+    },
+    {
+      "source": "Std::Shared Ptr",
+      "target": "Smart Pointer",
+      "description": "std::shared_ptr is a smart pointer type that is forbidden as a static variable due to its non-trivial destructor.",
+      "weight": 9
+    },
+    {
+      "source": "Static Local Variable",
+      "target": "Dynamic Initialization",
+      "description": "Dynamic initialization of static local variables is allowed and common in C++.",
+      "weight": 8
+    },
+    {
+      "source": "String View",
+      "target": "Constexpr",
+      "description": "A constexpr variable of string_view is recommended for named global or static string constants.",
+      "weight": 7
+    },
+    {
+      "source": "Function-Local Static Pointer",
+      "target": "Destructor",
+      "description": "A function-local static pointer to a never-deleted dynamically allocated object avoids destruction issues by never running the destructor.",
+      "weight": 7
+    },
+    {
+      "source": "Absl",
+      "target": "Static Local Variable",
+      "description": "Abseil's absl/algorithm/container.h provides facilities for standard operations on static collections.",
+      "weight": 4
+    }
+  ]
+}

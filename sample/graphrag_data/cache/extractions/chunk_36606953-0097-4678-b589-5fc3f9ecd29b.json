@@ -1,0 +1,123 @@
+{
+  "chunk_id": "36606953-0097-4678-b589-5fc3f9ecd29b",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "C++20 Coroutines",
+      "type": "CONCEPT",
+      "description": "A C++20 language feature introducing functions that can suspend and resume execution, especially convenient for asynchronous programming. C++ does not provide a concrete coroutine implementation; users must implement their own awaitable and promise types."
+    },
+    {
+      "name": "C++20",
+      "type": "PRODUCT",
+      "description": "A version of the C++ programming language standard that introduced coroutines along with modules, concepts, and constraints."
+    },
+    {
+      "name": "Awaitable Type",
+      "type": "CONCEPT",
+      "description": "A user-defined type implementing the coroutine protocol in C++. It determines coroutine parameter types, how coroutines execute, and allows running user-defined code during different stages of execution."
+    },
+    {
+      "name": "Promise Type",
+      "type": "CONCEPT",
+      "description": "A C++ coroutine customization point type used alongside the awaitable type to define coroutine behavior. Each user-defined implementation is likely unique in some aspect."
+    },
+    {
+      "name": "Asynchronous Programming",
+      "type": "CONCEPT",
+      "description": "A programming paradigm where operations can be started and then resumed later without blocking. C++20 coroutines are especially convenient for asynchronous programming and provide substantial improvements over callback-based frameworks."
+    },
+    {
+      "name": "Kotlin",
+      "type": "PRODUCT",
+      "description": "A programming language cited as providing a concrete coroutine implementation, in contrast to C++ which requires users to implement their own."
+    },
+    {
+      "name": "Rust",
+      "type": "PRODUCT",
+      "description": "A programming language cited as providing a concrete coroutine implementation, in contrast to C++ which requires users to implement their own."
+    },
+    {
+      "name": "Typescript",
+      "type": "PRODUCT",
+      "description": "A programming language cited as providing a concrete coroutine implementation, in contrast to C++ which requires users to implement their own."
+    },
+    {
+      "name": "Project Leads",
+      "type": "PERSON",
+      "description": "Stakeholders who must approve coroutine libraries before they can be used project-wide. Developers should not roll their own promise or awaitable types without approval."
+    },
+    {
+      "name": "Boost Library Collection",
+      "type": "PRODUCT",
+      "description": "A popular collection of peer-reviewed, free, open-source C++ libraries. Boost code is generally high-quality, widely portable, and fills important gaps in the C++ standard library, such as type traits and better binders."
+    },
+    {
+      "name": "C++ Standard Library",
+      "type": "PRODUCT",
+      "description": "The standard library for C++. Boost fills important gaps in it, such as type traits and better binders."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "C++20 Coroutines",
+      "target": "C++20",
+      "description": "Coroutines are a language feature introduced in C++20.",
+      "weight": 9
+    },
+    {
+      "source": "C++20 Coroutines",
+      "target": "Awaitable Type",
+      "description": "C++ coroutines require users to implement their own awaitable type which determines coroutine behavior.",
+      "weight": 9
+    },
+    {
+      "source": "C++20 Coroutines",
+      "target": "Promise Type",
+      "description": "C++ coroutines require users to implement a promise type alongside the awaitable type.",
+      "weight": 9
+    },
+    {
+      "source": "C++20 Coroutines",
+      "target": "Asynchronous Programming",
+      "description": "Coroutines are especially convenient for asynchronous programming and improve over callback-based frameworks.",
+      "weight": 9
+    },
+    {
+      "source": "C++20 Coroutines",
+      "target": "Kotlin",
+      "description": "Unlike Kotlin (which provides a concrete coroutine implementation), C++ requires users to implement their own.",
+      "weight": 5
+    },
+    {
+      "source": "C++20 Coroutines",
+      "target": "Rust",
+      "description": "Unlike Rust (which provides a concrete coroutine implementation), C++ requires users to implement their own.",
+      "weight": 5
+    },
+    {
+      "source": "C++20 Coroutines",
+      "target": "Typescript",
+      "description": "Unlike TypeScript (which provides a concrete coroutine implementation), C++ requires users to implement their own.",
+      "weight": 5
+    },
+    {
+      "source": "C++20 Coroutines",
+      "target": "Project Leads",
+      "description": "Only coroutine libraries approved by project leads may be used; developers must not roll their own promise or awaitable types.",
+      "weight": 8
+    },
+    {
+      "source": "Awaitable Type",
+      "target": "Promise Type",
+      "description": "The awaitable type is implemented using a promise type; they work together to define coroutine behavior.",
+      "weight": 8
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "C++ Standard Library",
+      "description": "Boost fills important gaps in the C++ standard library, such as type traits and better binders.",
+      "weight": 7
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "chunk_id": "1edf953e-9e34-4f0a-be21-4ef1291384be",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Const Keyword",
+      "type": "CONCEPT",
+      "description": "A C++ keyword that can be placed on function parameters, methods, and non-local variables to indicate they are not modified; the style guide discusses where to place it (before or after the type) and encourages but does not require const-first style."
+    },
+    {
+      "name": "Constexpr",
+      "type": "CONCEPT",
+      "description": "A C++ specifier that defines true constants evaluated at compile/link time; can be applied to variables, functions, and constructors to enable their use in constant expressions."
+    },
+    {
+      "name": "Constinit",
+      "type": "CONCEPT",
+      "description": "A C++ specifier used to ensure constant initialization for non-constant variables, preventing them from being dynamically initialized."
+    },
+    {
+      "name": "Consteval",
+      "type": "CONCEPT",
+      "description": "A C++ specifier applied to functions to restrict their use strictly to compile time, ensuring they are only called in constant-expression contexts."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "Google's C++ coding style guide that provides detailed guidance on the use of const, constexpr, constinit, and consteval, encouraging const-first placement while not requiring it."
+    },
+    {
+      "name": "Thread Safety",
+      "type": "CONCEPT",
+      "description": "A property of code safe for concurrent execution; const operations on a class must all be safe to invoke concurrently with each other, or the class must be documented as thread-unsafe."
+    },
+    {
+      "name": "Reference-to-const",
+      "type": "CONCEPT",
+      "description": "A C++ parameter passing pattern (const T&) used when a function guarantees it will not modify an argument passed by reference."
+    },
+    {
+      "name": "Pointer-to-const",
+      "type": "CONCEPT",
+      "description": "A C++ parameter passing pattern (const T*) used when a function guarantees it will not modify an argument passed by pointer."
+    },
+    {
+      "name": "Google",
+      "type": "ORGANIZATION",
+      "description": "A technology company whose C++ style guide encourages const-first placement and promotes constexpr, constinit, and consteval for compile-time guarantees."
+    },
+    {
+      "name": "Totw #109",
+      "type": "PRODUCT",
+      "description": "A Tip of the Week article referenced by the Google C++ Style Guide regarding const on by-value function parameters."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Const Keyword",
+      "description": "The Google C++ Style Guide provides detailed guidance on where and how to use const, encouraging but not requiring const-first placement.",
+      "weight": 10
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Constexpr",
+      "description": "The Google C++ Style Guide recommends using constexpr to define true compile-time constants and to ensure constant initialization.",
+      "weight": 10
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Constinit",
+      "description": "The Google C++ Style Guide recommends using constinit to ensure constant initialization for non-constant variables.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Consteval",
+      "description": "The Google C++ Style Guide recommends using consteval to restrict functions to compile-time use only.",
+      "weight": 9
+    },
+    {
+      "source": "Const Keyword",
+      "target": "Thread Safety",
+      "description": "All const operations on a class must be safe to invoke concurrently; non-thread-safe classes must be documented as such.",
+      "weight": 8
+    },
+    {
+      "source": "Const Keyword",
+      "target": "Reference-to-const",
+      "description": "When a function will not modify a reference argument, the parameter should be declared as reference-to-const (const T&).",
+      "weight": 8
+    },
+    {
+      "source": "Const Keyword",
+      "target": "Pointer-to-const",
+      "description": "When a function will not modify a pointer argument, the parameter should be declared as pointer-to-const (const T*).",
+      "weight": 8
+    },
+    {
+      "source": "Const Keyword",
+      "target": "Constexpr",
+      "description": "constexpr is described as a better choice than const for some uses where true compile-time constants are needed.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Totw #109",
+      "description": "The Google C++ Style Guide references TotW #109 regarding const on by-value function parameters.",
+      "weight": 6
+    },
+    {
+      "source": "Google",
+      "target": "Google C++ Style Guide",
+      "description": "Google publishes and maintains the Google C++ Style Guide.",
+      "weight": 9
+    },
+    {
+      "source": "Constexpr",
+      "target": "Constinit",
+      "description": "constinit complements constexpr by ensuring constant initialization for variables that cannot be constexpr.",
+      "weight": 6
+    },
+    {
+      "source": "Constexpr",
+      "target": "Consteval",
+      "description": "consteval is related to constexpr in that both concern compile-time evaluation, but consteval restricts functions to compile-time use only.",
+      "weight": 6
+    }
+  ]
+}

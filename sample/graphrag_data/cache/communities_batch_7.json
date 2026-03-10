@@ -1,0 +1,33 @@
+[
+  {
+    "id": "e259e191-4d48-47ef-035f-4afdcb062b74",
+    "human_readable_id": 35,
+    "community": 13,
+    "level": 1,
+    "title": "Community 13",
+    "entity_ids": [
+      "03af2474-8f53-4674-bb86-d3977700c150",
+      "32b43577-ccdb-4699-c9b5-2925954cd86f",
+      "7db3ea6b-ad0f-4df1-b6ba-cea3ec09638c",
+      "819d2714-f897-4469-b3c3-c202404fd8c5",
+      "8e514a17-a29e-4399-c279-54aa4c4a94b7",
+      "b36e48f4-aebd-4ab0-2db5-c17cf4858bb3",
+      "cb0e24fd-5555-4477-97a3-6824af7cf15a",
+      "f1b0035b-9f54-4faf-7f24-c06412576924"
+    ],
+    "relationship_ids": [
+      "0d6c467d-7361-421c-d309-ab1b0f23db33",
+      "178a8b81-7d9a-4dc1-b2de-300dee9a171e",
+      "5b920018-214d-4b16-a837-8aaa9dd75143",
+      "6ae29194-6058-47ca-c572-90823628b017",
+      "c84a89e7-a56a-4480-1124-94e8a81c9743",
+      "d06ad827-20e9-44e1-8829-6f44152e6d13",
+      "d3c16546-ec5f-4a21-93cf-d1ad7cdee6e6"
+    ],
+    "text_unit_ids": [
+      "6f172763-3a5b-4b58-878a-8935b216deb5",
+      "ea2d2f97-ba0a-4939-bd12-dfd59fd3c420",
+      "f9f545e4-042c-433d-adaf-e24b78d6f3a1"
+    ]
+  }
+]

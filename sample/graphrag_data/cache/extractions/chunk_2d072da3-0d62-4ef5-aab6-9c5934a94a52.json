@@ -1,0 +1,112 @@
+{
+  "chunk_id": "2d072da3-0d62-4ef5-aab6-9c5934a94a52",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide published by Google that covers rules for C++ programming, including default arguments, trailing return type syntax, and virtual function behavior."
+    },
+    {
+      "name": "Default Arguments",
+      "type": "CONCEPT",
+      "description": "A C++ feature allowing functions to specify default values for parameters. The guide restricts their use on virtual functions and in cases where the default value may vary depending on evaluation time."
+    },
+    {
+      "name": "Virtual Function",
+      "type": "CONCEPT",
+      "description": "A C++ function that can be overridden in derived classes. Default arguments on virtual functions are problematic because they are resolved by static type, which may differ from the dynamic type."
+    },
+    {
+      "name": "Trailing Return Type Syntax",
+      "type": "CONCEPT",
+      "description": "A C++ syntax using the auto keyword before the function name and specifying the return type after the argument list with ->. It is required for lambda expressions and useful when the return type depends on template parameters."
+    },
+    {
+      "name": "Lambda Expression",
+      "type": "CONCEPT",
+      "description": "An anonymous function object in C++. Trailing return type syntax is the only way to explicitly specify the return type of a lambda expression."
+    },
+    {
+      "name": "Function Pointer",
+      "type": "CONCEPT",
+      "description": "A pointer to a function in C++. The guide notes that function pointers are confusing in the presence of default arguments because the function signature may not match the call signature."
+    },
+    {
+      "name": "Template Parameter",
+      "type": "CONCEPT",
+      "description": "A compile-time parameter for C++ templates. Trailing return type syntax is especially useful when the return type depends on template parameters, improving readability."
+    },
+    {
+      "name": "Decltype",
+      "type": "CONCEPT",
+      "description": "A C++ keyword that queries the type of an expression at compile time. Used in trailing return type examples to express return types dependent on template parameters."
+    },
+    {
+      "name": "C",
+      "type": "PRODUCT",
+      "description": "A predecessor programming language to C++. The style guide notes that trailing return type syntax has no analogue in C, making it unfamiliar to some readers."
+    },
+    {
+      "name": "Java",
+      "type": "PRODUCT",
+      "description": "A programming language that, like C, has no analogue to C++ trailing return type syntax, making the feature potentially unfamiliar to developers coming from these languages."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Default Arguments",
+      "description": "The Google C++ Style Guide restricts use of default arguments, banning them on virtual functions and in cases where the default may not evaluate to the same value each time.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Trailing Return Type Syntax",
+      "description": "The Google C++ Style Guide permits trailing return type syntax only in cases where it is required or significantly improves readability.",
+      "weight": 9
+    },
+    {
+      "source": "Default Arguments",
+      "target": "Virtual Function",
+      "description": "Default arguments are banned on virtual functions because they are determined by the static type of the object and may differ across overrides.",
+      "weight": 9
+    },
+    {
+      "source": "Default Arguments",
+      "target": "Function Pointer",
+      "description": "The guide notes that function pointers are confusing in the presence of default arguments because signatures may not match call signatures.",
+      "weight": 6
+    },
+    {
+      "source": "Trailing Return Type Syntax",
+      "target": "Lambda Expression",
+      "description": "Trailing return type syntax is the only way to explicitly specify the return type of a lambda expression in C++.",
+      "weight": 9
+    },
+    {
+      "source": "Trailing Return Type Syntax",
+      "target": "Template Parameter",
+      "description": "Trailing return type syntax is particularly useful and readable when the return type depends on template parameters.",
+      "weight": 8
+    },
+    {
+      "source": "Trailing Return Type Syntax",
+      "target": "Decltype",
+      "description": "Decltype is used in trailing return type examples to express return types that depend on template argument types.",
+      "weight": 7
+    },
+    {
+      "source": "Trailing Return Type Syntax",
+      "target": "C",
+      "description": "The style guide notes that trailing return type syntax has no analogue in C, which may make it unfamiliar to some readers.",
+      "weight": 4
+    },
+    {
+      "source": "Trailing Return Type Syntax",
+      "target": "Java",
+      "description": "The style guide notes that trailing return type syntax has no analogue in Java, which may make it unfamiliar to developers coming from Java.",
+      "weight": 4
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "chunk_id": "dd7f11d6-b213-498e-9430-4d3dc789bcb7",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Copy Constructor",
+      "type": "CONCEPT",
+      "description": "A C++ constructor invoked implicitly by the compiler to copy objects. Its implicit invocation can be easy to miss, potentially causing confusion or unexpected performance costs due to excessive copying. Every class's public interface must clearly declare or delete its copy constructor."
+    },
+    {
+      "name": "Object Slicing",
+      "type": "CONCEPT",
+      "description": "A C++ bug arising from using copy operations on polymorphic base class types, causing derived class data to be silently discarded."
+    },
+    {
+      "name": "Copyable Class",
+      "type": "CONCEPT",
+      "description": "A C++ class that explicitly declares its copy operations (copy constructor and copy-assignment operator). The public API must make clear that copying is supported, typically through explicit declarations or deletions in the public section."
+    },
+    {
+      "name": "Move-only Class",
+      "type": "CONCEPT",
+      "description": "A C++ class that supports move operations but not copy operations. It must explicitly declare move operations and may explicitly delete copy operations."
+    },
+    {
+      "name": "Non-copyable Class",
+      "type": "CONCEPT",
+      "description": "A C++ class that supports neither copying nor moving. It must explicitly delete its copy operations; move operations are implicitly disabled as a result."
+    },
+    {
+      "name": "Copy-assignment Operator",
+      "type": "CONCEPT",
+      "description": "A C++ operator defining assignment from another object of the same type. Classes must declare or delete it alongside the copy constructor to make the public API clear."
+    },
+    {
+      "name": "Move-assignment Operator",
+      "type": "CONCEPT",
+      "description": "A C++ operator defining assignment from a temporary rvalue. Move-only classes must explicitly declare this operator."
+    },
+    {
+      "name": "Move Constructor",
+      "type": "CONCEPT",
+      "description": "A C++ constructor initializing an object by transferring resources from a temporary. Move-only classes must explicitly declare it."
+    },
+    {
+      "name": "Copyable",
+      "type": "CONCEPT",
+      "description": "An example C++ class shown in the Google C++ Style Guide illustrating how to explicitly declare copy operations using = default. Its move operations are suppressed by the copy declarations and may be separately declared for efficiency."
+    },
+    {
+      "name": "Moveonly",
+      "type": "CONCEPT",
+      "description": "An example C++ class in the Google C++ Style Guide showing how to explicitly declare move operations with = default and explicitly delete copy operations."
+    },
+    {
+      "name": "Notcopyableormovable",
+      "type": "CONCEPT",
+      "description": "An example C++ class in the Google C++ Style Guide showing how to explicitly delete both copy and move operations, making the class neither copyable nor movable."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A comprehensive C++ coding standards document by Google. It requires that every class's public interface clearly declare which copy and move operations are supported, with explicit declarations or deletions."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Copy Constructor",
+      "target": "Object Slicing",
+      "description": "Using copy operations on base class types used polymorphically is hazardous and can lead to object slicing.",
+      "weight": 7
+    },
+    {
+      "source": "Copyable Class",
+      "target": "Copy Constructor",
+      "description": "A copyable class must explicitly declare its copy constructor in the public section of its declaration.",
+      "weight": 9
+    },
+    {
+      "source": "Copyable Class",
+      "target": "Copy-assignment Operator",
+      "description": "A copyable class must explicitly declare its copy-assignment operator alongside its copy constructor.",
+      "weight": 9
+    },
+    {
+      "source": "Move-only Class",
+      "target": "Move Constructor",
+      "description": "A move-only class must explicitly declare its move constructor.",
+      "weight": 9
+    },
+    {
+      "source": "Move-only Class",
+      "target": "Move-assignment Operator",
+      "description": "A move-only class must explicitly declare its move-assignment operator.",
+      "weight": 9
+    },
+    {
+      "source": "Non-copyable Class",
+      "target": "Copy Constructor",
+      "description": "A non-copyable/movable class must explicitly delete its copy constructor.",
+      "weight": 9
+    },
+    {
+      "source": "Non-copyable Class",
+      "target": "Copy-assignment Operator",
+      "description": "A non-copyable/movable class must explicitly delete its copy-assignment operator.",
+      "weight": 9
+    },
+    {
+      "source": "Copyable",
+      "target": "Copyable Class",
+      "description": "The Copyable example class demonstrates the pattern for explicitly declaring copy operations with = default.",
+      "weight": 8
+    },
+    {
+      "source": "Moveonly",
+      "target": "Move-only Class",
+      "description": "The MoveOnly example class demonstrates the pattern for explicitly declaring move operations and deleting copy operations.",
+      "weight": 8
+    },
+    {
+      "source": "Notcopyableormovable",
+      "target": "Non-copyable Class",
+      "description": "The NotCopyableOrMovable example class demonstrates explicitly deleting all copy and move operations.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Copyable Class",
+      "description": "The Google C++ Style Guide requires every class public interface to make clear which copy and move operations are supported, mandating explicit declarations or deletions.",
+      "weight": 9
+    },
+    {
+      "source": "Copy Constructor",
+      "target": "Copy-assignment Operator",
+      "description": "If a copy or move assignment operator is provided, the corresponding constructor must also be provided, and vice versa.",
+      "weight": 8
+    }
+  ]
+}

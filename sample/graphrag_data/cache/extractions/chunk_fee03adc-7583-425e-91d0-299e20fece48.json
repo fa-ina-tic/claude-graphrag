@@ -1,0 +1,84 @@
+{
+  "chunk_id": "fee03adc-7583-425e-91d0-299e20fece48",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Lambda Init Captures",
+      "type": "CONCEPT",
+      "description": "A C++ feature for capturing variables in lambda expressions with initialization syntax. Covered by a more specific style rule that largely supersedes the general rules for type deduction."
+    },
+    {
+      "name": "Structured Bindings",
+      "type": "CONCEPT",
+      "description": "A C++ feature that allows giving meaningful names to elements of larger objects (like pairs, tuples, or structs). Can provide net readability improvements over explicit types and are especially beneficial for pairs and tuples that lack meaningful field names."
+    },
+    {
+      "name": "Auto Keyword",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used for type deduction that lets the compiler infer a variable's type. Structured bindings may be beneficial even in cases where auto alone would not provide a readability benefit."
+    },
+    {
+      "name": "Class Template Argument Deduction",
+      "type": "CONCEPT",
+      "description": "Often abbreviated CTAD. Occurs when a variable is declared with a template type without providing an argument list. Only to be used with templates that have explicitly opted into supporting it via deduction guides."
+    },
+    {
+      "name": "Deduction Guides",
+      "type": "CONCEPT",
+      "description": "Template mechanisms used by the compiler to deduce template arguments from initializers. Can be explicit or implicit. Explicit deduction guides look like function declarations with trailing return types."
+    },
+    {
+      "name": "std::array",
+      "type": "PRODUCT",
+      "description": "A C++ standard library fixed-size array container that supports CTAD, allowing declaration like `std::array a = {1, 2, 3}` which deduces the type as `std::array<int, 3>`."
+    },
+    {
+      "name": "Pair",
+      "type": "PRODUCT",
+      "description": "A C++ standard library type holding two values. Structured bindings are especially beneficial for pairs since they lack meaningful field names; however, pairs should generally not be used unless a pre-existing API forces it."
+    },
+    {
+      "name": "Tuple",
+      "type": "PRODUCT",
+      "description": "A C++ standard library type holding multiple values of different types. Structured bindings are especially beneficial for tuples, but like pairs, they should generally not be used unless required by a pre-existing API."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Lambda Init Captures",
+      "target": "Auto Keyword",
+      "description": "Lambda init captures are a form of type deduction covered by a more specific style rule that supersedes general type deduction (auto) rules.",
+      "weight": 7
+    },
+    {
+      "source": "Structured Bindings",
+      "target": "Auto Keyword",
+      "description": "Structured bindings can provide readability improvements even in cases where the auto keyword alone would not provide benefit.",
+      "weight": 8
+    },
+    {
+      "source": "Class Template Argument Deduction",
+      "target": "Deduction Guides",
+      "description": "CTAD uses deduction guides (explicit or implicit) provided by templates to deduce template argument types from initializers.",
+      "weight": 9
+    },
+    {
+      "source": "Class Template Argument Deduction",
+      "target": "std::array",
+      "description": "std::array supports CTAD, enabling `std::array a = {1, 2, 3}` to deduce the type as `std::array<int, 3>`.",
+      "weight": 8
+    },
+    {
+      "source": "Structured Bindings",
+      "target": "Pair",
+      "description": "Structured bindings are especially beneficial for pairs since pairs lack meaningful field names to begin with.",
+      "weight": 8
+    },
+    {
+      "source": "Structured Bindings",
+      "target": "Tuple",
+      "description": "Structured bindings are especially beneficial for tuples since tuples lack meaningful field names to begin with.",
+      "weight": 8
+    }
+  ]
+}

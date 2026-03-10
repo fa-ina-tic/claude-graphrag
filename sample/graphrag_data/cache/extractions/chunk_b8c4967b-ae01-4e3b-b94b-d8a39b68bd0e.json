@@ -1,0 +1,90 @@
+{
+  "chunk_id": "b8c4967b-ae01-4e3b-b94b-d8a39b68bd0e",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Function Comment",
+      "type": "CONCEPT",
+      "description": "A comment associated with a function that describes its purpose and behavior. Comments at declarations describe usage; comments at definitions describe implementation details and coding tricks."
+    },
+    {
+      "name": "Function Declaration",
+      "type": "CONCEPT",
+      "description": "The signature portion of a C++ function that precedes its definition, where comments should describe usage rather than implementation."
+    },
+    {
+      "name": "Function Definition",
+      "type": "CONCEPT",
+      "description": "The implementation body of a C++ function where explanatory comments describe tricky logic, steps taken, and why a particular implementation approach was chosen."
+    },
+    {
+      "name": "Variable Comment",
+      "type": "CONCEPT",
+      "description": "A comment associated with a variable to clarify its purpose when the variable name alone is insufficient, particularly for class data members and global variables."
+    },
+    {
+      "name": "Class Data Member",
+      "type": "CONCEPT",
+      "description": "An instance variable or member variable of a class whose purpose must be clearly documented, especially when invariants, sentinel values, or lifetime requirements are not obvious from the type and name alone."
+    },
+    {
+      "name": "Gargantuantable",
+      "type": "PRODUCT",
+      "description": "An example data structure used in the Google C++ Style Guide to illustrate iterator documentation, showing how function comments should describe lifetime constraints and equivalent code."
+    },
+    {
+      "name": "Iterator",
+      "type": "CONCEPT",
+      "description": "An object used to traverse a table or collection, whose lifetime and validity constraints relative to the underlying data structure must be documented in function comments."
+    },
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ published by Google prescribing conventions for comments, variable naming, and documentation."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Function Comment",
+      "target": "Function Declaration",
+      "description": "Function comments at declarations should focus on usage and describe inputs, outputs, and constraints rather than implementation details.",
+      "weight": 9
+    },
+    {
+      "source": "Function Comment",
+      "target": "Function Definition",
+      "description": "Function comments at definitions should describe how the function performs its task, including tricky logic and the rationale for the implementation approach chosen.",
+      "weight": 9
+    },
+    {
+      "source": "Function Comment",
+      "target": "Gargantuantable",
+      "description": "The GargantuanTable is used as an example to illustrate proper function comments describing iterator return values and their lifetime constraints.",
+      "weight": 5
+    },
+    {
+      "source": "Iterator",
+      "target": "Gargantuantable",
+      "description": "An iterator returned from GargantuanTable must not be used after the underlying GargantuanTable has been destroyed, as documented in the example function comment.",
+      "weight": 7
+    },
+    {
+      "source": "Variable Comment",
+      "target": "Class Data Member",
+      "description": "Variable comments are required for class data members when invariants, sentinel values, or lifetime requirements are not clearly expressed by the type and name.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Function Comment",
+      "description": "The Google C++ Style Guide specifies rules for function comments at both declarations and definitions.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Variable Comment",
+      "description": "The Google C++ Style Guide defines when variable comments are required, including for class data members with non-obvious invariants.",
+      "weight": 8
+    }
+  ]
+}

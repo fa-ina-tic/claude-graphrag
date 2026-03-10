@@ -1,0 +1,125 @@
+{
+  "chunk_id": "2764c053-eab8-4ac1-9785-7356ce2a32eb",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide published by Google that covers C++ programming rules including trailing return type syntax, smart pointer usage, and ownership management."
+    },
+    {
+      "name": "Trailing Return Type Syntax",
+      "type": "CONCEPT",
+      "description": "A C++ syntax feature that places the return type after the function parameter list using ->. The guide recommends using it only when required (e.g., for lambdas) or when it significantly improves readability over leading return type syntax."
+    },
+    {
+      "name": "Lambda Expression",
+      "type": "CONCEPT",
+      "description": "An anonymous function in C++ for which trailing return type syntax is required when the return type must be explicitly specified."
+    },
+    {
+      "name": "Smart Pointer",
+      "type": "CONCEPT",
+      "description": "A C++ class that acts like a pointer and automates ownership bookkeeping for dynamically allocated objects. Examples include std::unique_ptr and std::shared_ptr."
+    },
+    {
+      "name": "Std::unique_ptr",
+      "type": "PRODUCT",
+      "description": "A C++ standard library smart pointer expressing exclusive ownership of a dynamically allocated object. It cannot be copied but can be moved to represent ownership transfer."
+    },
+    {
+      "name": "Std::shared_ptr",
+      "type": "PRODUCT",
+      "description": "A C++ standard library smart pointer expressing shared ownership of a dynamically allocated object. The object is deleted when the last std::shared_ptr to it is destroyed."
+    },
+    {
+      "name": "Ownership",
+      "type": "CONCEPT",
+      "description": "A memory management concept in C++ describing which object or function is responsible for deleting a dynamically allocated resource. The guide recommends making ownership explicit and preferring single, fixed owners."
+    },
+    {
+      "name": "Dynamic Memory Allocation",
+      "type": "CONCEPT",
+      "description": "The process of allocating memory at runtime in C++. The guide advises careful ownership management for dynamically allocated objects, preferring smart pointers."
+    },
+    {
+      "name": "Google-Specific Magic",
+      "type": "CONCEPT",
+      "description": "A section of the Google C++ Style Guide covering Google-specific tricks, utilities, and C++ usage patterns that differ from general practice, including ownership and smart pointer conventions."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Trailing Return Type Syntax",
+      "description": "The Google C++ Style Guide recommends using trailing return type syntax only when required or when it materially improves readability.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Smart Pointer",
+      "description": "The Google C++ Style Guide recommends using smart pointers to transfer and manage ownership of dynamically allocated objects.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Ownership",
+      "description": "The Google C++ Style Guide emphasizes the importance of single, fixed ownership for dynamically allocated objects and provides rules for ownership transfer.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Google-Specific Magic",
+      "description": "Google-Specific Magic is a section of the Google C++ Style Guide covering utilities and patterns unique to Google's C++ practices.",
+      "weight": 8
+    },
+    {
+      "source": "Trailing Return Type Syntax",
+      "target": "Lambda Expression",
+      "description": "Trailing return type syntax is required to explicitly specify the return type of a lambda expression in C++.",
+      "weight": 9
+    },
+    {
+      "source": "Smart Pointer",
+      "target": "Std::unique_ptr",
+      "description": "std::unique_ptr is a type of smart pointer that expresses exclusive ownership and enables ownership transfer via move semantics.",
+      "weight": 9
+    },
+    {
+      "source": "Smart Pointer",
+      "target": "Std::shared_ptr",
+      "description": "std::shared_ptr is a type of smart pointer that expresses shared ownership, with the object deleted when the last shared_ptr is destroyed.",
+      "weight": 9
+    },
+    {
+      "source": "Smart Pointer",
+      "target": "Ownership",
+      "description": "Smart pointers automate ownership bookkeeping, making ownership logic explicit, self-documenting, and unambiguous.",
+      "weight": 9
+    },
+    {
+      "source": "Ownership",
+      "target": "Dynamic Memory Allocation",
+      "description": "Ownership management is required for dynamically allocated memory, determining which code is responsible for deleting the allocated object.",
+      "weight": 8
+    },
+    {
+      "source": "Std::unique_ptr",
+      "target": "Ownership",
+      "description": "std::unique_ptr expresses exclusive ownership and is the preferred tool for making ownership transfer explicit in C++.",
+      "weight": 9
+    },
+    {
+      "source": "Std::shared_ptr",
+      "target": "Ownership",
+      "description": "std::shared_ptr implements shared ownership, with all copies sharing responsibility for the object's lifetime.",
+      "weight": 8
+    },
+    {
+      "source": "Google-Specific Magic",
+      "target": "Ownership",
+      "description": "Ownership and smart pointer conventions are covered under the Google-Specific Magic section of the style guide.",
+      "weight": 7
+    }
+  ]
+}

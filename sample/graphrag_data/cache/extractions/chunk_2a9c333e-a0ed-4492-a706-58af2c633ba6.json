@@ -1,0 +1,118 @@
+{
+  "chunk_id": "2a9c333e-a0ed-4492-a706-58af2c633ba6",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Constructor",
+      "type": "CONCEPT",
+      "description": "A special method in C++ classes that initializes objects. Constructors should never call virtual functions and cannot signal errors through exceptions; alternative patterns like factory functions or Init() methods are recommended when initialization may fail."
+    },
+    {
+      "name": "Virtual Function",
+      "type": "CONCEPT",
+      "description": "A C++ class method that can be overridden by derived classes. Virtual function calls in constructors are problematic because they do not dispatch to subclass implementations during construction."
+    },
+    {
+      "name": "Factory Function",
+      "type": "CONCEPT",
+      "description": "A design pattern recommended as an alternative to complex constructors in C++. It can handle initialization failures and signal errors more gracefully than a constructor."
+    },
+    {
+      "name": "Init() Method",
+      "type": "CONCEPT",
+      "description": "An alternative initialization pattern for C++ objects when constructor initialization may fail. Described in TotW #42 as an option, but discouraged for objects with no other states affecting public methods."
+    },
+    {
+      "name": "Implicit Conversion",
+      "type": "CONCEPT",
+      "description": "A C++ language feature that allows an object of one type to be used where a different type is expected without explicit casting. The Google C++ Style Guide forbids defining implicit conversions, requiring the explicit keyword instead."
+    },
+    {
+      "name": "Explicit Keyword",
+      "type": "CONCEPT",
+      "description": "A C++ keyword applied to constructors or conversion operators to prevent them from being used as implicit conversions. Its use is required for conversion operators and single-argument constructors per the Google C++ Style Guide."
+    },
+    {
+      "name": "Type Conversion Operator",
+      "type": "CONCEPT",
+      "description": "A C++ member function named after a destination type (e.g., operator bool()) that defines an implicit conversion from the source type. Must be marked explicit per the Google C++ Style Guide."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A comprehensive coding standards document by Google for C++ development. It defines rules for class design, constructors, implicit conversions, and many other language features."
+    },
+    {
+      "name": "Tofw #42",
+      "type": "PRODUCT",
+      "description": "A 'Tip of the Week' article referenced in the Google C++ Style Guide that describes the use of factory functions and Init() methods as alternatives to complex constructors."
+    },
+    {
+      "name": "Exception",
+      "type": "CONCEPT",
+      "description": "A C++ error-handling mechanism that is forbidden by the Google C++ Style Guide, making it unavailable as a way for constructors to signal initialization errors."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Constructor",
+      "target": "Virtual Function",
+      "description": "Constructors must never call virtual functions because such calls do not dispatch to subclass implementations during object construction.",
+      "weight": 9
+    },
+    {
+      "source": "Constructor",
+      "target": "Exception",
+      "description": "Constructors cannot use exceptions to signal errors because exceptions are forbidden by the Google C++ Style Guide.",
+      "weight": 8
+    },
+    {
+      "source": "Constructor",
+      "target": "Factory Function",
+      "description": "Factory functions are recommended as an alternative to constructors when initialization work may fail or involve virtual method calls.",
+      "weight": 7
+    },
+    {
+      "source": "Constructor",
+      "target": "Init() Method",
+      "description": "Init() methods are described as an alternative initialization pattern to complex constructors, referenced via TotW #42.",
+      "weight": 6
+    },
+    {
+      "source": "Init() Method",
+      "target": "Tofw #42",
+      "description": "TotW #42 is the reference article that describes the Init() method pattern as an alternative to complex constructors.",
+      "weight": 5
+    },
+    {
+      "source": "Implicit Conversion",
+      "target": "Explicit Keyword",
+      "description": "The explicit keyword is required to prevent constructors and conversion operators from being used as implicit conversions.",
+      "weight": 9
+    },
+    {
+      "source": "Implicit Conversion",
+      "target": "Type Conversion Operator",
+      "description": "A type conversion operator (e.g., operator bool()) defines an implicit conversion in the source type and must be marked explicit.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Implicit Conversion",
+      "description": "The Google C++ Style Guide forbids defining implicit conversions and requires the use of the explicit keyword.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Constructor",
+      "description": "The Google C++ Style Guide defines rules for constructor behavior, including prohibitions on virtual function calls and complex initialization.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Exception",
+      "description": "The Google C++ Style Guide forbids the use of exceptions, which affects constructor error-signaling strategies.",
+      "weight": 7
+    }
+  ]
+}

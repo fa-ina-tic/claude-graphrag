@@ -1,0 +1,136 @@
+{
+  "chunk_id": "a5eb3e9b-30df-4389-ab05-879ea8d22cb4",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide published by Google for C++ programming, covering ownership design, smart pointer usage, cpplint, and rvalue references."
+    },
+    {
+      "name": "Ownership",
+      "type": "CONCEPT",
+      "description": "A memory management concept in C++ determining which code is responsible for deleting a dynamically allocated object. The guide prefers keeping ownership with the allocating code and avoiding shared ownership without good reason."
+    },
+    {
+      "name": "Smart Pointer",
+      "type": "CONCEPT",
+      "description": "A C++ class acting like a pointer that automates ownership bookkeeping. The guide notes smart pointers have downsides including obscured resource release points, and are not perfect substitutes for plain pointers."
+    },
+    {
+      "name": "Std::unique_ptr",
+      "type": "PRODUCT",
+      "description": "A C++ standard library smart pointer for exclusive ownership. The guide recommends using it to make ownership transfer explicit, and prefers it over std::auto_ptr."
+    },
+    {
+      "name": "Std::shared_ptr",
+      "type": "PRODUCT",
+      "description": "A C++ standard library smart pointer for shared ownership. The guide prefers it when shared ownership is genuinely needed, particularly for immutable objects (std::shared_ptr<const Foo>)."
+    },
+    {
+      "name": "Std::auto_ptr",
+      "type": "PRODUCT",
+      "description": "A deprecated C++ smart pointer. The style guide explicitly forbids its use, recommending std::unique_ptr instead."
+    },
+    {
+      "name": "Shared Ownership",
+      "type": "CONCEPT",
+      "description": "An ownership pattern where multiple owners share responsibility for a dynamically allocated object. The guide cautions against using it without a compelling reason, noting it can obscure system design and require runtime bookkeeping."
+    },
+    {
+      "name": "Cpplint",
+      "type": "PRODUCT",
+      "description": "A style-checking tool (cpplint.py) that reads C++ source files and identifies style errors. The guide recommends using it despite its false positives and false negatives."
+    },
+    {
+      "name": "Rvalue References",
+      "type": "CONCEPT",
+      "description": "A C++ language feature allowing a type of reference that can only bind to temporary objects, enabling move semantics and perfect forwarding. They are listed as an upcoming topic in the 'Other C++ Features' section."
+    },
+    {
+      "name": "Cyclic Reference",
+      "type": "CONCEPT",
+      "description": "A situation where objects with shared ownership reference each other in a cycle, which can prevent them from ever being deleted. The guide cites this as a known hazard of shared ownership."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Ownership",
+      "description": "The Google C++ Style Guide provides rules for ownership design, recommending keeping ownership with the allocating code and avoiding shared ownership without justification.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Std::unique_ptr",
+      "description": "The Google C++ Style Guide recommends std::unique_ptr for making ownership transfer explicit and forbids using std::auto_ptr.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Std::shared_ptr",
+      "description": "The Google C++ Style Guide prefers std::shared_ptr when shared ownership is genuinely needed.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Std::auto_ptr",
+      "description": "The Google C++ Style Guide explicitly forbids using std::auto_ptr, directing developers to use std::unique_ptr instead.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Cpplint",
+      "description": "The Google C++ Style Guide recommends using cpplint.py to detect C++ style errors.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Rvalue References",
+      "description": "Rvalue References are listed as a topic in the Other C++ Features section of the Google C++ Style Guide.",
+      "weight": 6
+    },
+    {
+      "source": "Ownership",
+      "target": "Smart Pointer",
+      "description": "Smart pointers are the recommended mechanism for representing and automating ownership of dynamically allocated objects.",
+      "weight": 9
+    },
+    {
+      "source": "Ownership",
+      "target": "Shared Ownership",
+      "description": "Shared ownership is a variant of ownership where multiple owners share responsibility, which the guide advises against using without a compelling reason.",
+      "weight": 8
+    },
+    {
+      "source": "Std::unique_ptr",
+      "target": "Std::auto_ptr",
+      "description": "std::unique_ptr is the recommended replacement for the deprecated std::auto_ptr.",
+      "weight": 9
+    },
+    {
+      "source": "Shared Ownership",
+      "target": "Std::shared_ptr",
+      "description": "std::shared_ptr is the preferred implementation when shared ownership is needed.",
+      "weight": 8
+    },
+    {
+      "source": "Shared Ownership",
+      "target": "Cyclic Reference",
+      "description": "Cyclic references are a known hazard of shared ownership, potentially preventing objects from ever being deleted.",
+      "weight": 7
+    },
+    {
+      "source": "Smart Pointer",
+      "target": "Std::unique_ptr",
+      "description": "std::unique_ptr is a smart pointer type recommended for exclusive ownership and explicit ownership transfer.",
+      "weight": 9
+    },
+    {
+      "source": "Smart Pointer",
+      "target": "Std::shared_ptr",
+      "description": "std::shared_ptr is a smart pointer type for shared ownership scenarios.",
+      "weight": 8
+    }
+  ]
+}

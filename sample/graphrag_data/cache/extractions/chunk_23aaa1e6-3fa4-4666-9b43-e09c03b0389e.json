@@ -1,0 +1,146 @@
+{
+  "chunk_id": "23aaa1e6-3fa4-4666-9b43-e09c03b0389e",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "C++ Standard Library",
+      "type": "PRODUCT",
+      "description": "The standard library for the C++ programming language. The Google C++ Style Guide restricts certain features of this library due to readability, portability, and security concerns."
+    },
+    {
+      "name": "Boost",
+      "type": "PRODUCT",
+      "description": "A set of C++ libraries. The text references Boost as an example of a library that can encourage coding practices that hamper readability."
+    },
+    {
+      "name": "Compile-Time Rational Numbers",
+      "type": "CONCEPT",
+      "description": "A C++ standard library feature represented by the <ratio> header. Its use is prohibited because it is tied to a more template-heavy interface style."
+    },
+    {
+      "name": "Template Metaprogramming",
+      "type": "CONCEPT",
+      "description": "A C++ programming technique that uses templates for compile-time computation. The style guide notes it can hamper readability."
+    },
+    {
+      "name": "Nonstandard Extensions",
+      "type": "CONCEPT",
+      "description": "Extensions to C++ that are not part of the standard, such as GCC's __attribute__, intrinsic functions, #pragma, inline assembly, and others. They are prohibited by the style guide due to portability, specification, and readability concerns."
+    },
+    {
+      "name": "GCC",
+      "type": "PRODUCT",
+      "description": "The GNU Compiler Collection. It provides nonstandard extensions to C++ such as __attribute__ and __builtin_prefetch."
+    },
+    {
+      "name": "SIMD",
+      "type": "CONCEPT",
+      "description": "Single Instruction, Multiple Data — a type of intrinsic function available as a nonstandard C++ extension, allowing parallel data processing."
+    },
+    {
+      "name": "Aliases",
+      "type": "CONCEPT",
+      "description": "In C++, names that refer to other entities, created using 'using', 'typedef', or 'using enum' declarations. Public aliases are for the benefit of an API's user and should be clearly documented."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ produced by Google. It defines rules about which C++ library features and language extensions are permitted or prohibited."
+    },
+    {
+      "name": "<Cfenv> And <Fenv.H> Headers",
+      "type": "CONCEPT",
+      "description": "C++ standard library headers for floating-point environment control. Their use is prohibited because many compilers do not support them reliably."
+    },
+    {
+      "name": "<Filesystem> Header",
+      "type": "CONCEPT",
+      "description": "A C++ standard library header for filesystem operations. Its use is prohibited due to insufficient testing support and inherent security vulnerabilities."
+    },
+    {
+      "name": "Portability Wrappers",
+      "type": "CONCEPT",
+      "description": "Abstractions that wrap nonstandard extensions and are provided by a designated project-wide portability header. These may be used even when direct nonstandard extensions are prohibited."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "C++ Standard Library",
+      "description": "The Google C++ Style Guide restricts use of certain C++ Standard Library features due to readability and portability concerns.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Nonstandard Extensions",
+      "description": "The Google C++ Style Guide prohibits the use of nonstandard extensions to C++.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Compile-Time Rational Numbers",
+      "description": "The Google C++ Style Guide prohibits use of compile-time rational numbers (<ratio>) due to their template-heavy interface.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "<Cfenv> And <Fenv.H> Headers",
+      "description": "The Google C++ Style Guide prohibits use of <cfenv> and <fenv.h> headers because many compilers do not support them reliably.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "<Filesystem> Header",
+      "description": "The Google C++ Style Guide prohibits the <filesystem> header due to insufficient testing support and security vulnerabilities.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Aliases",
+      "description": "The Google C++ Style Guide requires public aliases to be clearly documented for the benefit of API users.",
+      "weight": 7
+    },
+    {
+      "source": "Boost",
+      "target": "Template Metaprogramming",
+      "description": "Boost is cited as an example library that encourages template metaprogramming, which can hamper readability.",
+      "weight": 5
+    },
+    {
+      "source": "GCC",
+      "target": "Nonstandard Extensions",
+      "description": "GCC provides nonstandard extensions to C++ such as __attribute__ and __builtin_prefetch.",
+      "weight": 7
+    },
+    {
+      "source": "Nonstandard Extensions",
+      "target": "Portability Wrappers",
+      "description": "Portability wrappers implemented using nonstandard extensions are allowed if provided by a project-wide portability header.",
+      "weight": 6
+    },
+    {
+      "source": "Nonstandard Extensions",
+      "target": "SIMD",
+      "description": "SIMD intrinsic functions are cited as an example of nonstandard C++ extensions.",
+      "weight": 6
+    },
+    {
+      "source": "Compile-Time Rational Numbers",
+      "target": "C++ Standard Library",
+      "description": "Compile-time rational numbers (<ratio>) are a feature of the C++ Standard Library.",
+      "weight": 6
+    },
+    {
+      "source": "<Cfenv> And <Fenv.H> Headers",
+      "target": "C++ Standard Library",
+      "description": "The <cfenv> and <fenv.h> headers are part of the C++ Standard Library.",
+      "weight": 6
+    },
+    {
+      "source": "<Filesystem> Header",
+      "target": "C++ Standard Library",
+      "description": "The <filesystem> header is part of the C++ Standard Library.",
+      "weight": 6
+    }
+  ]
+}

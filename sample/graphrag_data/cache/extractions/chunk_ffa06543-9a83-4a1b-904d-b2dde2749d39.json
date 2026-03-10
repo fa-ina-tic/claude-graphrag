@@ -1,0 +1,134 @@
+{
+  "chunk_id": "ffa06543-9a83-4a1b-904d-b2dde2749d39",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide published by Google for C++ programming, covering rules for rvalue references, friend classes, and exceptions."
+    },
+    {
+      "name": "Rvalue References",
+      "type": "CONCEPT",
+      "description": "A C++ language feature declared with &&. The guide permits rvalue references in specific cases: move constructors/assignment operators, &&-qualified methods that consume *this, forwarding references with std::forward, and pairs of overloads."
+    },
+    {
+      "name": "Move Constructor",
+      "type": "CONCEPT",
+      "description": "A constructor taking an rvalue reference to the class type. The guide permits rvalue references for defining move constructors and move assignment operators."
+    },
+    {
+      "name": "Move Assignment Operator",
+      "type": "CONCEPT",
+      "description": "An assignment operator taking an rvalue reference, enabling resource transfer instead of copying. Permitted use of rvalue references in the style guide."
+    },
+    {
+      "name": "Perfect Forwarding",
+      "type": "CONCEPT",
+      "description": "A C++ technique using forwarding references and std::forward to pass arguments to another function while preserving their value category. A permitted use of rvalue references per the guide."
+    },
+    {
+      "name": "Std::forward",
+      "type": "PRODUCT",
+      "description": "A C++ standard library utility used with forwarding references to support perfect forwarding."
+    },
+    {
+      "name": "Friend Class",
+      "type": "CONCEPT",
+      "description": "A C++ class granted access to the private and protected members of another class. The guide allows friend classes within reason, recommending they be defined in the same file as the class they befriend."
+    },
+    {
+      "name": "Foobuilder",
+      "type": "CONCEPT",
+      "description": "An example class mentioned in the guide as a typical use case for friend classes, where FooBuilder is a friend of Foo to construct its inner state correctly without exposing it."
+    },
+    {
+      "name": "Foo",
+      "type": "CONCEPT",
+      "description": "An example class mentioned in the guide to illustrate friend class usage, where FooBuilder is granted friend access to construct Foo's internal state."
+    },
+    {
+      "name": "Exceptions",
+      "type": "CONCEPT",
+      "description": "A C++ error-handling mechanism that allows higher levels of an application to handle failures from deeply nested functions. The Google C++ Style Guide prohibits the use of C++ exceptions."
+    },
+    {
+      "name": "Unit Test Class",
+      "type": "CONCEPT",
+      "description": "A class used in unit testing that may be granted friend access to the class under test. The guide cites this as a use case for friend classes."
+    },
+    {
+      "name": "Copyable And Movable Types",
+      "type": "CONCEPT",
+      "description": "A section of the Google C++ Style Guide describing rules for types that support copying and/or moving, referenced in relation to move constructors and move assignment operators."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Rvalue References",
+      "description": "The Google C++ Style Guide restricts rvalue reference usage to specific approved cases: move constructors, &&-qualified methods, perfect forwarding, and overload pairs.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Friend Class",
+      "description": "The Google C++ Style Guide permits friend classes within reason, recommending they be defined in the same file as the befriended class.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Exceptions",
+      "description": "The Google C++ Style Guide prohibits the use of C++ exceptions.",
+      "weight": 10
+    },
+    {
+      "source": "Rvalue References",
+      "target": "Move Constructor",
+      "description": "Defining move constructors is a permitted use of rvalue references per the style guide.",
+      "weight": 9
+    },
+    {
+      "source": "Rvalue References",
+      "target": "Move Assignment Operator",
+      "description": "Defining move assignment operators is a permitted use of rvalue references per the style guide.",
+      "weight": 9
+    },
+    {
+      "source": "Rvalue References",
+      "target": "Perfect Forwarding",
+      "description": "Using forwarding references in conjunction with std::forward for perfect forwarding is a permitted use of rvalue references.",
+      "weight": 9
+    },
+    {
+      "source": "Rvalue References",
+      "target": "Copyable And Movable Types",
+      "description": "The Copyable and Movable Types section of the guide is referenced in relation to the permitted use of rvalue references for move constructors.",
+      "weight": 6
+    },
+    {
+      "source": "Perfect Forwarding",
+      "target": "Std::forward",
+      "description": "Perfect forwarding requires the use of std::forward in conjunction with forwarding references.",
+      "weight": 9
+    },
+    {
+      "source": "Friend Class",
+      "target": "Foobuilder",
+      "description": "FooBuilder is cited as a canonical example of a friend class, granted access to Foo's private state to construct it correctly.",
+      "weight": 7
+    },
+    {
+      "source": "Friend Class",
+      "target": "Unit Test Class",
+      "description": "Making a unit test class a friend of the class under test is cited as a valid use case for friend classes.",
+      "weight": 7
+    },
+    {
+      "source": "Foobuilder",
+      "target": "Foo",
+      "description": "FooBuilder is a friend of Foo, allowing it to construct Foo's inner state correctly without exposing that state publicly.",
+      "weight": 8
+    }
+  ]
+}

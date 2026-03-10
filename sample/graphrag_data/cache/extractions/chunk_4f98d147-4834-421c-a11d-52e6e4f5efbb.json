@@ -1,0 +1,136 @@
+{
+  "chunk_id": "4f98d147-4834-421c-a11d-52e6e4f5efbb",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Type Deduction",
+      "type": "CONCEPT",
+      "description": "A C++ feature where the compiler infers types rather than having them spelled out. The fundamental rule is to use it only to make code clearer or safer; readers unfamiliar with the project still benefit from explicit types."
+    },
+    {
+      "name": "Function Template Argument Deduction",
+      "type": "CONCEPT",
+      "description": "A C++ mechanism by which the compiler deduces template type arguments from function argument types. It is almost always acceptable and is the expected default way of interacting with function templates."
+    },
+    {
+      "name": "Local Variable Type Deduction",
+      "type": "CONCEPT",
+      "description": "The use of type deduction for local variables, typically via the auto keyword, to eliminate type information that is obvious or irrelevant so the reader can focus on meaningful parts of the code."
+    },
+    {
+      "name": "Auto",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used to trigger local variable type deduction. It is appropriate when it removes obvious boilerplate but should be avoided if the resulting type would be unclear to a reader."
+    },
+    {
+      "name": "Make_Unique",
+      "type": "CONCEPT",
+      "description": "A C++ standard library function template whose return type (a std::unique_ptr) is considered obvious, making it a good candidate for auto deduction of local variables."
+    },
+    {
+      "name": "Std::Unique_Ptr",
+      "type": "PRODUCT",
+      "description": "A C++ standard library smart pointer class template that manages a unique ownership resource. Its use with make_unique is given as an example where auto can be used to simplify verbose type declarations."
+    },
+    {
+      "name": "Absl::Flat_Hash_Map",
+      "type": "PRODUCT",
+      "description": "An Abseil library hash map container whose iterator type is verbose, given as an example where auto can simplify local variable declarations."
+    },
+    {
+      "name": "Std::Array",
+      "type": "PRODUCT",
+      "description": "A C++ standard library container for fixed-size arrays. It is given as an example where class template argument deduction can simplify declarations (e.g., std::array numbers = {4, 8, 15, 16, 23, 42})."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide produced by Google with rules on type deduction clarity, distinguishing when auto is appropriate for local variables versus when explicit types should be used."
+    },
+    {
+      "name": "C++",
+      "type": "PRODUCT",
+      "description": "A general-purpose programming language where function templates, local variable declarations, and iterators are key contexts for type deduction."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Type Deduction",
+      "description": "The Google C++ Style Guide states that type deduction should only be used to make code clearer or safer, not merely to avoid writing explicit types, and that readers unfamiliar with the project still benefit from explicit types.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Function Template Argument Deduction",
+      "description": "The Google C++ Style Guide states that function template argument deduction is almost always acceptable and is the expected default way of interacting with function templates.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Local Variable Type Deduction",
+      "description": "The Google C++ Style Guide permits local variable type deduction via auto to eliminate obvious or irrelevant type information so the reader can focus on meaningful code.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Auto",
+      "description": "The Google C++ Style Guide provides examples of appropriate and inappropriate uses of auto for local variable declarations.",
+      "weight": 9
+    },
+    {
+      "source": "Type Deduction",
+      "target": "Function Template Argument Deduction",
+      "description": "Function template argument deduction is a specific form of type deduction that is almost always acceptable.",
+      "weight": 8
+    },
+    {
+      "source": "Type Deduction",
+      "target": "Local Variable Type Deduction",
+      "description": "Local variable type deduction is a specific application of type deduction using the auto keyword for local variables.",
+      "weight": 9
+    },
+    {
+      "source": "Local Variable Type Deduction",
+      "target": "Auto",
+      "description": "Auto is the primary mechanism for local variable type deduction in C++.",
+      "weight": 9
+    },
+    {
+      "source": "Auto",
+      "target": "Make_Unique",
+      "description": "Using auto with make_unique is given as an example where type deduction simplifies a verbose declaration because the return type is obvious.",
+      "weight": 7
+    },
+    {
+      "source": "Auto",
+      "target": "Absl::Flat_Hash_Map",
+      "description": "Using auto for iterators into absl::flat_hash_map is given as an example where type deduction removes verbose boilerplate.",
+      "weight": 6
+    },
+    {
+      "source": "Auto",
+      "target": "Std::Array",
+      "description": "Std::array is given as an example where class template argument deduction (using auto) simplifies the declaration by omitting the element type and size.",
+      "weight": 6
+    },
+    {
+      "source": "Make_Unique",
+      "target": "Std::Unique_Ptr",
+      "description": "Make_unique returns a std::unique_ptr, whose type is considered obvious enough that using auto to deduce it is acceptable.",
+      "weight": 9
+    },
+    {
+      "source": "C++",
+      "target": "Function Template Argument Deduction",
+      "description": "C++ function templates support argument deduction, allowing them to act like infinite sets of ordinary function overloads.",
+      "weight": 9
+    },
+    {
+      "source": "C++",
+      "target": "Auto",
+      "description": "C++ supports the auto keyword for type deduction in variable declarations and other contexts.",
+      "weight": 9
+    }
+  ]
+}

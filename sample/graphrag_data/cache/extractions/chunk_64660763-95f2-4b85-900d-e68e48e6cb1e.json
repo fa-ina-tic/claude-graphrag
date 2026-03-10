@@ -1,0 +1,129 @@
+{
+  "chunk_id": "64660763-95f2-4b85-900d-e68e48e6cb1e",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ produced by Google. This chunk defines naming rules for function names, namespace names, and enumerator names."
+    },
+    {
+      "name": "Function Naming Rules",
+      "type": "CONCEPT",
+      "description": "Rules specifying that ordinary C++ functions use PascalCase. Accessors and mutators may use snake_case. Constants exposed as part of an API that look like functions also use PascalCase."
+    },
+    {
+      "name": "Namespace Naming Rules",
+      "type": "CONCEPT",
+      "description": "Rules specifying that C++ namespace names use snake_case. Top-level namespaces must be globally unique. Nested namespaces should avoid names of well-known top-level namespaces like std and absl."
+    },
+    {
+      "name": "Enumerator Naming Rules",
+      "type": "CONCEPT",
+      "description": "Rules specifying that C++ enumerators for both scoped and unscoped enums should be named like constants using kEnumName style, not like macros with ENUM_NAME style. This change was made in January 2009."
+    },
+    {
+      "name": "Pascal Case",
+      "type": "CONCEPT",
+      "description": "A naming convention where each word starts with a capital letter. Used for function names in the Google C++ Style Guide."
+    },
+    {
+      "name": "Snake Case",
+      "type": "CONCEPT",
+      "description": "A naming convention with all lowercase letters and underscores between words. Used for namespace names and accessor/mutator function names."
+    },
+    {
+      "name": "Abseil",
+      "type": "PRODUCT",
+      "description": "An open-source C++ library collection by Google. The 'absl' namespace is cited as one of the well-known top-level namespaces that nested namespaces should avoid reusing."
+    },
+    {
+      "name": "C++ Standard Library",
+      "type": "PRODUCT",
+      "description": "The standard library for C++. The 'std' namespace from the C++ Standard Library is cited as one of the well-known namespaces that nested namespaces should avoid."
+    },
+    {
+      "name": "Urltableerror",
+      "type": "CONCEPT",
+      "description": "An example enum class used in the style guide to demonstrate correct constant-style enumerator naming (kOk, kOutOfMemory, kMalformedInput)."
+    },
+    {
+      "name": "Alternateurltableerror",
+      "type": "CONCEPT",
+      "description": "An example enum class used in the style guide to demonstrate incorrect macro-style enumerator naming (OK, OUT_OF_MEMORY, MALFORMED_INPUT)."
+    },
+    {
+      "name": "Absl::String_View",
+      "type": "PRODUCT",
+      "description": "A string view type from the Abseil library used in a code example in the style guide."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Function Naming Rules",
+      "description": "The Google C++ Style Guide specifies that functions use PascalCase and that accessors and mutators may use snake_case.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Namespace Naming Rules",
+      "description": "The Google C++ Style Guide specifies snake_case for namespace names and unique ownership of top-level namespaces.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Enumerator Naming Rules",
+      "description": "The Google C++ Style Guide requires enumerators to use constant-style kEnumName naming, changed from macro-style in January 2009.",
+      "weight": 9
+    },
+    {
+      "source": "Function Naming Rules",
+      "target": "Pascal Case",
+      "description": "Function naming rules mandate PascalCase for ordinary functions.",
+      "weight": 9
+    },
+    {
+      "source": "Function Naming Rules",
+      "target": "Snake Case",
+      "description": "Accessor and mutator functions may use snake_case naming.",
+      "weight": 6
+    },
+    {
+      "source": "Namespace Naming Rules",
+      "target": "Snake Case",
+      "description": "Namespace names must use snake_case according to the style guide.",
+      "weight": 9
+    },
+    {
+      "source": "Namespace Naming Rules",
+      "target": "C++ Standard Library",
+      "description": "The std namespace from the C++ Standard Library is cited as a well-known top-level namespace that nested namespaces should avoid reusing.",
+      "weight": 7
+    },
+    {
+      "source": "Namespace Naming Rules",
+      "target": "Abseil",
+      "description": "The absl namespace from Abseil is cited as a well-known top-level namespace that nested namespaces should avoid reusing.",
+      "weight": 7
+    },
+    {
+      "source": "Enumerator Naming Rules",
+      "target": "Urltableerror",
+      "description": "UrlTableError is an example demonstrating correct constant-style enumerator naming with a leading 'k'.",
+      "weight": 6
+    },
+    {
+      "source": "Enumerator Naming Rules",
+      "target": "Alternateurltableerror",
+      "description": "AlternateUrlTableError is an example demonstrating the old and discouraged macro-style enumerator naming.",
+      "weight": 6
+    },
+    {
+      "source": "Abseil",
+      "target": "Absl::String_View",
+      "description": "absl::string_view is a type provided by the Abseil library.",
+      "weight": 7
+    }
+  ]
+}

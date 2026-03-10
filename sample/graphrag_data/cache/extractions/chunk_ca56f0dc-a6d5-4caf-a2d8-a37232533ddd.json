@@ -1,0 +1,165 @@
+{
+  "chunk_id": "ca56f0dc-a6d5-4caf-a2d8-a37232533ddd",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Auto",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used in variable declarations and function return types to trigger compiler type deduction. It can be qualified with const and used as a non-type template argument since C++17."
+    },
+    {
+      "name": "Decltype",
+      "type": "CONCEPT",
+      "description": "A C++ keyword that queries the type of an expression. When used as decltype(auto), it deduces a type by applying decltype semantics to the initializer, producing a result that may differ from plain auto deduction."
+    },
+    {
+      "name": "Function Return Type Deduction",
+      "type": "CONCEPT",
+      "description": "A C++ feature where auto or decltype(auto) is used in place of a function return type, causing the compiler to deduce the return type from the return statements in the function body."
+    },
+    {
+      "name": "Lambda Expression",
+      "type": "CONCEPT",
+      "description": "An anonymous function object in C++. Lambda return types can be deduced by omitting the return type, and trailing return type syntax also uses auto but does not rely on type deduction."
+    },
+    {
+      "name": "Generic Lambda",
+      "type": "CONCEPT",
+      "description": "A C++ lambda that uses auto in place of one or more parameter types, making the call operator a function template with a separate template parameter for each auto parameter."
+    },
+    {
+      "name": "Lambda Init Capture",
+      "type": "CONCEPT",
+      "description": "A C++ lambda capture feature that allows declaring wholly new variables with explicit initializers in the capture list, with types deduced using auto rules (e.g., [x = 42, y = \"foo\"])."
+    },
+    {
+      "name": "Class Template Argument Deduction",
+      "type": "CONCEPT",
+      "description": "A C++ feature (often abbreviated CTAD) where the compiler deduces the template arguments for a class template from the initializer when no argument list is provided."
+    },
+    {
+      "name": "Structured Binding",
+      "type": "CONCEPT",
+      "description": "A C++ declaration that gives individual names to the elements of a tuple, struct, or array declared with auto, called a structured binding declaration. The types of the bindings are deduced and can be complex."
+    },
+    {
+      "name": "C++17",
+      "type": "CONCEPT",
+      "description": "A major revision of the C++ standard that introduced structured bindings, class template argument deduction, and the ability to use auto as a non-type template argument."
+    },
+    {
+      "name": "C++",
+      "type": "PRODUCT",
+      "description": "A general-purpose programming language with multiple type deduction contexts including auto, decltype, lambda return types, generic lambdas, lambda init captures, class template argument deduction, and structured bindings."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide produced by Google providing rules on the use of auto, decltype, function return type deduction, generic lambdas, lambda init captures, class template argument deduction, and structured bindings."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Auto",
+      "target": "Decltype",
+      "description": "Decltype(auto) is a variant of auto deduction that applies decltype rules to the initializer, producing potentially different results from plain auto.",
+      "weight": 8
+    },
+    {
+      "source": "Auto",
+      "target": "Function Return Type Deduction",
+      "description": "Auto (and decltype(auto)) can be used in place of a function return type to trigger return type deduction from the function body.",
+      "weight": 9
+    },
+    {
+      "source": "Auto",
+      "target": "Generic Lambda",
+      "description": "Using auto in place of lambda parameter types creates a generic lambda whose call operator is a function template.",
+      "weight": 9
+    },
+    {
+      "source": "Auto",
+      "target": "Lambda Init Capture",
+      "description": "Lambda init captures use auto deduction rules to determine the types of newly declared variables in the capture list.",
+      "weight": 8
+    },
+    {
+      "source": "Auto",
+      "target": "Structured Binding",
+      "description": "Structured binding declarations use auto to declare named bindings for elements of tuples, structs, or arrays.",
+      "weight": 9
+    },
+    {
+      "source": "Auto",
+      "target": "C++17",
+      "description": "Since C++17, auto can be used as a non-type template argument, extending its use beyond variable declarations.",
+      "weight": 6
+    },
+    {
+      "source": "Lambda Expression",
+      "target": "Function Return Type Deduction",
+      "description": "Lambda return types can be deduced by omitting the return type, following similar rules to auto function return type deduction.",
+      "weight": 7
+    },
+    {
+      "source": "Lambda Expression",
+      "target": "Generic Lambda",
+      "description": "A generic lambda is a lambda expression that uses auto in place of one or more parameter types.",
+      "weight": 9
+    },
+    {
+      "source": "Lambda Expression",
+      "target": "Lambda Init Capture",
+      "description": "Lambda init captures are a feature of lambda expressions that allow declaring new variables with explicit initializers in the capture list.",
+      "weight": 9
+    },
+    {
+      "source": "Class Template Argument Deduction",
+      "target": "Structured Binding",
+      "description": "Both class template argument deduction and structured bindings are forms of type deduction in C++ governed by separate style rules.",
+      "weight": 5
+    },
+    {
+      "source": "Class Template Argument Deduction",
+      "target": "C++17",
+      "description": "Class template argument deduction is a feature introduced in C++17 that allows the compiler to deduce template arguments from initializers.",
+      "weight": 8
+    },
+    {
+      "source": "Structured Binding",
+      "target": "C++17",
+      "description": "Structured bindings were introduced in C++17 as a way to give names to individual elements of aggregates.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Auto",
+      "description": "The Google C++ Style Guide provides detailed rules on when and how to use the auto keyword for type deduction.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Class Template Argument Deduction",
+      "description": "The Google C++ Style Guide mentions class template argument deduction as a form of type deduction subject to a separate style rule.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Structured Binding",
+      "description": "The Google C++ Style Guide mentions structured bindings as a type deduction context where individual element names are declared.",
+      "weight": 7
+    },
+    {
+      "source": "C++",
+      "target": "Auto",
+      "description": "Auto is a C++ keyword that enables type deduction in variable declarations, function return types, and lambda parameters.",
+      "weight": 9
+    },
+    {
+      "source": "C++",
+      "target": "Class Template Argument Deduction",
+      "description": "Class template argument deduction is a feature of C++ where the compiler deduces class template arguments from the initializer.",
+      "weight": 8
+    }
+  ]
+}

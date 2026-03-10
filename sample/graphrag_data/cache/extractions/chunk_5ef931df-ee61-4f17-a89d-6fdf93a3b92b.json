@@ -1,0 +1,136 @@
+{
+  "chunk_id": "5ef931df-ee61-4f17-a89d-6fdf93a3b92b",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Stdint.h",
+      "type": "PRODUCT",
+      "description": "A standard C/C++ library header that defines exact-width integer types such as int16_t, uint32_t, and int64_t. It is recommended for use whenever a guaranteed integer size is needed, in preference to built-in types like short or unsigned long long."
+    },
+    {
+      "name": "Int",
+      "type": "CONCEPT",
+      "description": "The only built-in C++ integer type recommended for general use. It should be assumed to be at least 32 bits, and is suitable for values known not to be too large, such as loop counters."
+    },
+    {
+      "name": "Int64_T",
+      "type": "CONCEPT",
+      "description": "An exact-width 64-bit signed integer type from stdint.h, recommended for integers known to be large, i.e., potentially too big for a 32-bit int."
+    },
+    {
+      "name": "Uint64_T",
+      "type": "CONCEPT",
+      "description": "An exact-width 64-bit unsigned integer type from stdint.h, recommended alongside int64_t for 64-bit integer needs."
+    },
+    {
+      "name": "Uint32_T",
+      "type": "CONCEPT",
+      "description": "An exact-width 32-bit unsigned integer type from stdint.h. Its use should be avoided unless there is a valid reason such as representing a bit pattern or requiring defined modular overflow behavior."
+    },
+    {
+      "name": "Size_T",
+      "type": "CONCEPT",
+      "description": "A standard type alias commonly used for sizes and counts, acceptable for use when appropriate in C++ code."
+    },
+    {
+      "name": "Ptrdiff_T",
+      "type": "CONCEPT",
+      "description": "A standard type alias used for pointer difference arithmetic, acceptable for use when appropriate in C++ code."
+    },
+    {
+      "name": "Unsigned Integers",
+      "type": "CONCEPT",
+      "description": "Integer types in C++ that cannot represent negative values. They are suitable for bitfields and modular arithmetic but should otherwise be avoided; the C++ standard uses them for container sizes, which is widely considered a historical mistake."
+    },
+    {
+      "name": "C++ Standard",
+      "type": "PRODUCT",
+      "description": "The official specification of the C++ programming language. It uses unsigned integers to represent container sizes, which many members of the standards body consider a mistake, and it defines unsigned arithmetic as modular arithmetic wrapping on overflow/underflow."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide produced by Google. It recommends using only int among built-in integer types for general use and advises avoiding unsigned types except for bitfields or modular arithmetic."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Stdint.h",
+      "target": "Int64_T",
+      "description": "Stdint.h defines the int64_t type, which provides a guaranteed 64-bit signed integer.",
+      "weight": 9
+    },
+    {
+      "source": "Stdint.h",
+      "target": "Uint64_T",
+      "description": "Stdint.h defines the uint64_t type, which provides a guaranteed 64-bit unsigned integer.",
+      "weight": 9
+    },
+    {
+      "source": "Stdint.h",
+      "target": "Uint32_T",
+      "description": "Stdint.h defines the uint32_t type, which provides a guaranteed 32-bit unsigned integer.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Int",
+      "description": "The Google C++ Style Guide specifies that only int should be used among built-in integer types for general-purpose integers.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Stdint.h",
+      "description": "The Google C++ Style Guide recommends always using exact-width types from stdint.h in preference to types like short or unsigned long long.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Int64_T",
+      "description": "The Google C++ Style Guide recommends using int64_t for integers known to be large.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Uint32_T",
+      "description": "The Google C++ Style Guide advises against using unsigned types like uint32_t unless there is a valid reason such as bit pattern representation or modular arithmetic.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Unsigned Integers",
+      "description": "The Google C++ Style Guide advises avoiding unsigned integer types to prevent a significant class of compiler-undetected bugs.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Size_T",
+      "description": "The Google C++ Style Guide permits use of standard type aliases like size_t when appropriate.",
+      "weight": 5
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Ptrdiff_T",
+      "description": "The Google C++ Style Guide permits use of standard type aliases like ptrdiff_t when appropriate.",
+      "weight": 5
+    },
+    {
+      "source": "C++ Standard",
+      "target": "Unsigned Integers",
+      "description": "The C++ standard defines unsigned arithmetic as modular arithmetic and uses unsigned integers to represent container sizes, which many on the standards body consider a historical mistake.",
+      "weight": 9
+    },
+    {
+      "source": "Int64_T",
+      "target": "Int",
+      "description": "Int64_T is the recommended alternative to int when values are known to be large, providing a wider 64-bit range.",
+      "weight": 7
+    },
+    {
+      "source": "Unsigned Integers",
+      "target": "Uint32_T",
+      "description": "Uint32_T is an example of an unsigned integer type whose general use is discouraged except for specific use cases like bitfields.",
+      "weight": 7
+    }
+  ]
+}

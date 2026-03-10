@@ -1,0 +1,135 @@
+{
+  "chunk_id": "06b42bb3-ac1e-40be-90d6-8a05374730ee",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Template Metaprogramming",
+      "type": "CONCEPT",
+      "description": "A family of advanced C++ techniques using templates for compile-time computation. The style guide recommends thinking twice before using it and minimizing its complexity, hiding it as an implementation detail whenever possible."
+    },
+    {
+      "name": "Sfinae",
+      "type": "CONCEPT",
+      "description": "Substitution Failure Is Not An Error — a C++ template technique used to detect function overload resolution and enable/disable template specializations. Overuse is a sign that template metaprogramming has gone too far."
+    },
+    {
+      "name": "Recursive Template Instantiations",
+      "type": "CONCEPT",
+      "description": "A template metaprogramming technique where templates instantiate themselves recursively. Its use is flagged as a sign that metaprogramming complexity may have gone too far."
+    },
+    {
+      "name": "Type Lists",
+      "type": "CONCEPT",
+      "description": "A template metaprogramming technique for encoding lists of types. Its use is flagged as a sign of excessive metaprogramming complexity."
+    },
+    {
+      "name": "Metafunctions",
+      "type": "CONCEPT",
+      "description": "Template-based functions operating on types at compile time. Their use is flagged as a sign of excessive template metaprogramming complexity."
+    },
+    {
+      "name": "Expression Templates",
+      "type": "CONCEPT",
+      "description": "A C++ template metaprogramming technique for lazy evaluation and optimization of expressions. Their use is flagged as potentially excessive metaprogramming complexity."
+    },
+    {
+      "name": "C++20",
+      "type": "PRODUCT",
+      "description": "A version of the C++ programming language standard that introduced the 'concept' keyword and the 'requires' keyword as a new mechanism for defining and applying template parameter requirements."
+    },
+    {
+      "name": "Concepts",
+      "type": "CONCEPT",
+      "description": "A C++20 mechanism for defining requirements (such as type traits or interface specifications) for template parameters. The style guide recommends using concepts sparingly and only where templates would have been used prior to C++20."
+    },
+    {
+      "name": "Constraints",
+      "type": "CONCEPT",
+      "description": "A C++20 mechanism using the 'requires' keyword to place anonymous constraints on templates and verify them at compile time. Preferred over template metaprogramming."
+    },
+    {
+      "name": "Requires Keyword",
+      "type": "CONCEPT",
+      "description": "A C++20 keyword that provides mechanisms for placing constraints on templates and verifying them at compile time."
+    },
+    {
+      "name": "Concept Keyword",
+      "type": "CONCEPT",
+      "description": "A C++20 keyword used to define named requirements for template parameters, allowing the compiler to generate better error messages when templates are involved."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Template Metaprogramming",
+      "target": "Sfinae",
+      "description": "SFINAE is one of the template techniques whose use is flagged as a sign that metaprogramming has gone too far.",
+      "weight": 7
+    },
+    {
+      "source": "Template Metaprogramming",
+      "target": "Recursive Template Instantiations",
+      "description": "Recursive template instantiations are a metaprogramming technique whose use signals excessive complexity.",
+      "weight": 7
+    },
+    {
+      "source": "Template Metaprogramming",
+      "target": "Type Lists",
+      "description": "Type lists are a template metaprogramming technique associated with excessive complexity.",
+      "weight": 6
+    },
+    {
+      "source": "Template Metaprogramming",
+      "target": "Metafunctions",
+      "description": "Metafunctions are a template metaprogramming technique associated with excessive complexity.",
+      "weight": 6
+    },
+    {
+      "source": "Template Metaprogramming",
+      "target": "Expression Templates",
+      "description": "Expression templates are a metaprogramming technique whose use is flagged as potentially excessive.",
+      "weight": 6
+    },
+    {
+      "source": "Concepts",
+      "target": "C++20",
+      "description": "Concepts are a C++20 language feature introduced via the 'concept' keyword.",
+      "weight": 9
+    },
+    {
+      "source": "Constraints",
+      "target": "C++20",
+      "description": "Constraints are a C++20 mechanism using the 'requires' keyword to restrict template parameters.",
+      "weight": 9
+    },
+    {
+      "source": "Concepts",
+      "target": "Constraints",
+      "description": "Concepts and constraints are often used together, but can also be used independently; constraints are preferred over template metaprogramming.",
+      "weight": 8
+    },
+    {
+      "source": "Concepts",
+      "target": "Template Metaprogramming",
+      "description": "Concepts and constraints should only be used in cases where templates would have been used prior to C++20, and are preferred over template metaprogramming.",
+      "weight": 7
+    },
+    {
+      "source": "Constraints",
+      "target": "Template Metaprogramming",
+      "description": "The style guide prefers constraints over template metaprogramming for expressing template requirements.",
+      "weight": 8
+    },
+    {
+      "source": "Concept Keyword",
+      "target": "Concepts",
+      "description": "The 'concept' keyword is used to define named concept requirements for template parameters.",
+      "weight": 9
+    },
+    {
+      "source": "Requires Keyword",
+      "target": "Constraints",
+      "description": "The 'requires' keyword provides mechanisms for placing anonymous constraints on templates.",
+      "weight": 9
+    }
+  ]
+}

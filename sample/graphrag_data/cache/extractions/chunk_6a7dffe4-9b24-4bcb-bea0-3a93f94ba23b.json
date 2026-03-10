@@ -1,0 +1,112 @@
+{
+  "chunk_id": "6a7dffe4-9b24-4bcb-bea0-3a93f94ba23b",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "Google's authoritative C++ style guide covering operator spacing, template/cast formatting, vertical whitespace, and rules for non-conformant code and Windows code."
+    },
+    {
+      "name": "Templates And Casts",
+      "type": "CONCEPT",
+      "description": "C++ template angle bracket syntax and cast expressions. The style guide requires no spaces inside angle brackets, no space before <, and no space between > and ( in casts."
+    },
+    {
+      "name": "Vertical Whitespace",
+      "type": "CONCEPT",
+      "description": "The use of blank lines in C++ code. The style guide states vertical whitespace should be used sparingly; blank lines should only appear where they aid understanding of code structure."
+    },
+    {
+      "name": "Exceptions To The Rules",
+      "type": "CONCEPT",
+      "description": "A section of the style guide acknowledging that its conventions are mandatory but have exceptions, specifically for existing non-conformant code and Windows code."
+    },
+    {
+      "name": "Existing Non-conformant Code",
+      "type": "CONCEPT",
+      "description": "Code that was written to specifications other than those in the Google C++ Style Guide. Developers may diverge from style guide rules to maintain local consistency with such code."
+    },
+    {
+      "name": "Windows Code",
+      "type": "CONCEPT",
+      "description": "C++ code written for the Windows platform, which has its own set of coding conventions derived from Windows headers and Microsoft code. The style guide identifies specific Windows-related guidelines to remember."
+    },
+    {
+      "name": "Binary Operators",
+      "type": "CONCEPT",
+      "description": "C++ operators taking two operands such as +, *, /. The style guide usually requires spaces around them but allows removing spaces around factors."
+    },
+    {
+      "name": "Unary Operators",
+      "type": "CONCEPT",
+      "description": "C++ operators taking one operand such as - (negation) or ! (logical not). No spaces separate unary operators from their arguments."
+    },
+    {
+      "name": "Microsoft Visual C++",
+      "type": "PRODUCT",
+      "description": "Microsoft's C++ compiler, referenced in the Windows code section of the style guide with guidance on warning levels and treating warnings as errors."
+    },
+    {
+      "name": "Windows Api",
+      "type": "PRODUCT",
+      "description": "The Windows Application Programming Interface, which defines its own primitive type synonyms such as DWORD and HANDLE. The style guide allows using these types when calling Windows API functions."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Templates And Casts",
+      "description": "The style guide specifies that no spaces appear inside angle brackets or between > and ( in casts.",
+      "weight": 8
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Vertical Whitespace",
+      "description": "The style guide calls for sparing use of vertical whitespace, with blank lines only where they help the reader understand structure.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Exceptions To The Rules",
+      "description": "The style guide includes a section on exceptions to its mandatory conventions, covering non-conformant and Windows code.",
+      "weight": 9
+    },
+    {
+      "source": "Exceptions To The Rules",
+      "target": "Existing Non-conformant Code",
+      "description": "The exceptions section permits diverging from style rules to maintain local consistency with pre-existing non-conformant code.",
+      "weight": 9
+    },
+    {
+      "source": "Exceptions To The Rules",
+      "target": "Windows Code",
+      "description": "The exceptions section provides specific guidance for Windows code, noting its own conventions and a few rules that may need to be broken.",
+      "weight": 9
+    },
+    {
+      "source": "Windows Code",
+      "target": "Microsoft Visual C++",
+      "description": "The Windows code section references Microsoft Visual C++ and advises setting the compiler to warning level 3 or higher and treating all warnings as errors.",
+      "weight": 7
+    },
+    {
+      "source": "Windows Code",
+      "target": "Windows Api",
+      "description": "The Windows code section notes that Windows API primitive type synonyms like DWORD and HANDLE are acceptable to use when calling Windows API functions.",
+      "weight": 7
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Binary Operators",
+      "description": "The style guide specifies spacing rules for binary operators, generally requiring spaces around them.",
+      "weight": 7
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Unary Operators",
+      "description": "The style guide requires no spaces between unary operators and their arguments.",
+      "weight": 7
+    }
+  ]
+}

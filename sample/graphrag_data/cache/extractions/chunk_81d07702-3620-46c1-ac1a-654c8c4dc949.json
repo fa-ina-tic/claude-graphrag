@@ -1,0 +1,114 @@
+{
+  "chunk_id": "81d07702-3620-46c1-ac1a-654c8c4dc949",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Preprocessor Macros",
+      "type": "CONCEPT",
+      "description": "C++ preprocessor directives that perform textual substitution before compilation. Their use is heavily discouraged, especially for defining C++ APIs, because they cause the visible code to differ from what the compiler sees and have global scope that can introduce unexpected behavior."
+    },
+    {
+      "name": "Inline Functions",
+      "type": "CONCEPT",
+      "description": "C++ functions marked for inlining that serve as a preferred alternative to macros for performance-critical code. They provide type safety and are visible to the compiler, unlike macros."
+    },
+    {
+      "name": "Const Variables",
+      "type": "CONCEPT",
+      "description": "C++ variables declared with the const qualifier, recommended as a replacement for macros used to store constants."
+    },
+    {
+      "name": "Header Files",
+      "type": "CONCEPT",
+      "description": "C++ files with a .h extension that contain declarations shared across multiple translation units. Defining macros in header files is strongly discouraged because exported macros must have globally unique names."
+    },
+    {
+      "name": "Nullptr",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used for null pointer values, recommended over the integer literal 0 for pointers because it provides type safety."
+    },
+    {
+      "name": "Null Character",
+      "type": "CONCEPT",
+      "description": "The character with value zero, represented in C++ as '\\0'. It should be used in preference to the integer literal 0 when a null character is needed, for readability."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide produced by Google that provides rules on macro usage patterns, including how to define and un-define macros safely and requirements for macro naming."
+    },
+    {
+      "name": "C++",
+      "type": "PRODUCT",
+      "description": "A general-purpose programming language that has lower-level library uses for macros despite discouraging their general use, and provides keywords like nullptr for type-safe null pointer representation."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Preprocessor Macros",
+      "description": "The Google C++ Style Guide strongly discourages defining macros especially in header files and forbids using macros to define C++ API interfaces.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Inline Functions",
+      "description": "The Google C++ Style Guide recommends using inline functions instead of macros for performance-critical code.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Const Variables",
+      "description": "The Google C++ Style Guide recommends using const variables instead of macros to store constants.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Header Files",
+      "description": "The Google C++ Style Guide advises against defining macros in .h files, and requires any exported macros to have globally unique names.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Nullptr",
+      "description": "The Google C++ Style Guide requires using nullptr for pointer null values instead of the literal 0, for type safety.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Null Character",
+      "description": "The Google C++ Style Guide requires using '\\0' for the null character rather than the integer literal 0, to improve code readability.",
+      "weight": 8
+    },
+    {
+      "source": "Preprocessor Macros",
+      "target": "Inline Functions",
+      "description": "Inline functions are the recommended replacement for macros used to inline performance-critical code.",
+      "weight": 8
+    },
+    {
+      "source": "Preprocessor Macros",
+      "target": "Const Variables",
+      "description": "Const variables are the recommended replacement for macros used to store constants.",
+      "weight": 8
+    },
+    {
+      "source": "Preprocessor Macros",
+      "target": "Header Files",
+      "description": "Defining macros in header files is strongly discouraged; any macro exported from a header must have a globally unique name prefixed with the project's namespace.",
+      "weight": 8
+    },
+    {
+      "source": "Preprocessor Macros",
+      "target": "C++",
+      "description": "Macros are a C++ preprocessor feature still found in lower-level libraries, but their use is broadly discouraged in favor of language-level alternatives.",
+      "weight": 7
+    },
+    {
+      "source": "Nullptr",
+      "target": "Null Character",
+      "description": "Both nullptr and '\\0' are type-appropriate alternatives to the integer literal 0 for null pointers and null characters respectively.",
+      "weight": 5
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "chunk_id": "552ec7b6-f499-42af-ac21-856975f1d2c5",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Designated Initializers",
+      "type": "CONCEPT",
+      "description": "A syntax for initializing aggregates by naming fields explicitly, made standard in C++20. Initializers must appear in the same order as the struct fields, and they make aggregate expressions convenient and readable."
+    },
+    {
+      "name": "C++20",
+      "type": "PRODUCT",
+      "description": "A version of the C++ programming language standard that officially introduced designated initializers with strict ordering rules compared to C and C++ compiler extensions."
+    },
+    {
+      "name": "Point",
+      "type": "CONCEPT",
+      "description": "An example aggregate struct with float fields x, y, and z used to illustrate designated initializer syntax."
+    },
+    {
+      "name": "Lambda Expressions",
+      "type": "CONCEPT",
+      "description": "A concise way of creating anonymous function objects in C++. They are useful for passing functions as arguments to algorithms and support variable captures from the enclosing scope either explicitly or via default capture."
+    },
+    {
+      "name": "Explicit Captures",
+      "type": "CONCEPT",
+      "description": "A lambda capture mode requiring each captured variable to be listed individually by name, recommended when the lambda may escape the current scope."
+    },
+    {
+      "name": "Default Captures",
+      "type": "CONCEPT",
+      "description": "A lambda capture mode that implicitly captures any variable referenced in the lambda body, including 'this' if members are used. Default captures can be by value ([=]) or by reference ([&])."
+    },
+    {
+      "name": "Std::sort",
+      "type": "PRODUCT",
+      "description": "A C++ standard library algorithm used as an example in the text to demonstrate passing a lambda expression as a comparator."
+    },
+    {
+      "name": "Std::for_each",
+      "type": "PRODUCT",
+      "description": "A C++ standard library algorithm used as an example to demonstrate lambdas capturing variables by value and by reference."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Designated Initializers",
+      "target": "C++20",
+      "description": "Designated initializers are standardized in C++20, with stricter ordering rules than C compiler extensions.",
+      "weight": 9
+    },
+    {
+      "source": "Designated Initializers",
+      "target": "Point",
+      "description": "The Point struct is used as an example to illustrate legal and illegal designated initializer orderings under C++20.",
+      "weight": 5
+    },
+    {
+      "source": "Lambda Expressions",
+      "target": "Explicit Captures",
+      "description": "Explicit captures are the preferred lambda capture mode when the lambda may escape the current scope.",
+      "weight": 8
+    },
+    {
+      "source": "Lambda Expressions",
+      "target": "Default Captures",
+      "description": "Default captures allow a lambda to implicitly capture any referenced variable from the enclosing scope.",
+      "weight": 8
+    },
+    {
+      "source": "Lambda Expressions",
+      "target": "Std::sort",
+      "description": "std::sort is shown as an example use case where a lambda expression is passed as a comparator argument.",
+      "weight": 6
+    },
+    {
+      "source": "Lambda Expressions",
+      "target": "Std::for_each",
+      "description": "std::for_each is shown as an example where a lambda captures variables by value and by reference.",
+      "weight": 6
+    },
+    {
+      "source": "Explicit Captures",
+      "target": "Default Captures",
+      "description": "Explicit captures are contrasted with default captures; explicit captures are preferred when lambdas escape scope.",
+      "weight": 7
+    }
+  ]
+}

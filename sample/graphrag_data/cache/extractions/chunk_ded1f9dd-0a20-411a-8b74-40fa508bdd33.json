@@ -1,0 +1,74 @@
+{
+  "chunk_id": "ded1f9dd-0a20-411a-8b74-40fa508bdd33",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Todo Comment",
+      "type": "CONCEPT",
+      "description": "A comment marked with the string TODO in all caps, used to flag code that is temporary, a short-term solution, or good-enough but not perfect. It must include a bug ID, name, email address, or other identifier of the responsible person or issue, and optionally a specific date or event for resolution."
+    },
+    {
+      "name": "Formatting Rules",
+      "type": "CONCEPT",
+      "description": "A set of coding style conventions for C++ that govern how code is visually structured, including line length, indentation, and other layout decisions. The Google C++ Style Guide prescribes these rules for consistency across a project."
+    },
+    {
+      "name": "Line Length",
+      "type": "CONCEPT",
+      "description": "A formatting rule specifying that each line of text in C++ code should be at most 80 characters long, a traditional standard that promotes consistency even if debated."
+    },
+    {
+      "name": "Emacs Settings File",
+      "type": "PRODUCT",
+      "description": "A settings file provided by Google to help developers format their C++ code correctly according to the Google C++ Style Guide when using the Emacs editor."
+    },
+    {
+      "name": "Google Cpp Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ published by Google that prescribes conventions for comments, formatting, line length, and other code structure rules."
+    },
+    {
+      "name": "Foo Service",
+      "type": "PRODUCT",
+      "description": "An example service referenced in a TODO comment example to illustrate how a specific event can be used as a resolution trigger for a TODO."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Todo Comment",
+      "description": "The Google C++ Style Guide specifies the format, required fields, and recommended styles for TODO comments, including bug IDs and specific resolution dates or events.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Formatting Rules",
+      "description": "The Google C++ Style Guide defines formatting rules to ensure consistency across a project, arguing that a uniform style makes code easier to read and understand.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Line Length",
+      "description": "The Google C++ Style Guide prescribes a maximum line length of 80 characters as a formatting rule, acknowledging the rule is controversial but valuing consistency.",
+      "weight": 9
+    },
+    {
+      "source": "Google Cpp Style Guide",
+      "target": "Emacs Settings File",
+      "description": "Google provides an Emacs settings file to help developers apply the Google C++ Style Guide formatting rules in their editor.",
+      "weight": 7
+    },
+    {
+      "source": "Todo Comment",
+      "target": "Foo Service",
+      "description": "The Foo Service is used as an example event in a TODO comment to illustrate how a specific service being turned down can serve as a resolution trigger.",
+      "weight": 4
+    },
+    {
+      "source": "Formatting Rules",
+      "target": "Line Length",
+      "description": "Line length is one of the specific formatting rules defined in the Google C++ Style Guide, capping lines at 80 characters.",
+      "weight": 8
+    }
+  ]
+}

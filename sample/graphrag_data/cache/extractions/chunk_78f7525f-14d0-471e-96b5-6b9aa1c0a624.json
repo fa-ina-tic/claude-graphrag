@@ -1,0 +1,145 @@
+{
+  "chunk_id": "78f7525f-14d0-471e-96b5-6b9aa1c0a624",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Copy Constructor",
+      "type": "CONCEPT",
+      "description": "A C++ constructor that initializes an object as a copy of another. It can be implicitly invoked by the compiler (e.g., when passing objects by value), is usually easier to define correctly than alternatives like Clone() or CopyFrom(), can be compiler-generated, and ensures all data members are copied."
+    },
+    {
+      "name": "Move Constructor",
+      "type": "CONCEPT",
+      "description": "A C++ constructor that initializes an object by transferring resources from a temporary. It allows implicit and efficient transfer of resources out of rvalue objects and supports a plainer coding style."
+    },
+    {
+      "name": "Copy-assignment Operator",
+      "type": "CONCEPT",
+      "description": "A C++ operator defining how an object is assigned from another of the same type. Together with the copy constructor it defines copy behavior for user-defined types and can be compiler-generated with = default."
+    },
+    {
+      "name": "Move-assignment Operator",
+      "type": "CONCEPT",
+      "description": "A C++ operator defining how an object is assigned from a temporary rvalue. Together with the move constructor it defines move behavior for user-defined types."
+    },
+    {
+      "name": "Copyable Type",
+      "type": "CONCEPT",
+      "description": "A C++ type that supports copy operations. Copyable and movable types can be passed and returned by value, simplifying APIs and avoiding confusion about ownership, lifetime, and mutability."
+    },
+    {
+      "name": "Movable Type",
+      "type": "CONCEPT",
+      "description": "A C++ type that supports move operations. Move operations allow efficient implicit transfer of resources out of rvalue objects without heap allocation."
+    },
+    {
+      "name": "Clone()",
+      "type": "CONCEPT",
+      "description": "An alternative method for copying objects in C++. Copy/move constructors and assignment operators are generally easier to define correctly and more efficient than Clone()."
+    },
+    {
+      "name": "Copy Elision",
+      "type": "CONCEPT",
+      "description": "A compiler optimization applicable to copy and move constructors that eliminates unnecessary copy or move operations, making them more efficient than alternatives."
+    },
+    {
+      "name": "Registerer",
+      "type": "CONCEPT",
+      "description": "An example type representing a singleton object in C++. Singleton objects cannot be copied meaningfully, so providing copy operations for them would be confusing or incorrect."
+    },
+    {
+      "name": "Cleanup",
+      "type": "CONCEPT",
+      "description": "An example type in C++ representing an object tied to a specific scope. Such objects cannot be copied meaningfully."
+    },
+    {
+      "name": "Mutex",
+      "type": "CONCEPT",
+      "description": "An example type in C++ closely coupled to object identity. Mutex objects cannot be copied meaningfully because copying would lose the identity semantics."
+    },
+    {
+      "name": "Object Slicing",
+      "type": "CONCEPT",
+      "description": "A C++ bug that occurs when copy operations are applied to base class types used polymorphically, causing derived class data to be lost. It is one reason copy operations on base classes are hazardous."
+    },
+    {
+      "name": "Base Class",
+      "type": "CONCEPT",
+      "description": "A C++ class that other classes inherit from. Copy operations on base class types used polymorphically can lead to object slicing and should be treated carefully."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Copy Constructor",
+      "target": "Copy-assignment Operator",
+      "description": "The copy constructor and copy-assignment operator together define the copy behavior for user-defined types and are typically both needed together.",
+      "weight": 9
+    },
+    {
+      "source": "Move Constructor",
+      "target": "Move-assignment Operator",
+      "description": "The move constructor and move-assignment operator together define the move behavior for user-defined types.",
+      "weight": 9
+    },
+    {
+      "source": "Copy Constructor",
+      "target": "Clone()",
+      "description": "Copy/move constructors are easier to define correctly and more efficient than alternatives like Clone() or CopyFrom() because they can be compiler-generated.",
+      "weight": 7
+    },
+    {
+      "source": "Copy Constructor",
+      "target": "Copy Elision",
+      "description": "Copy constructors are eligible for the copy elision optimization, making them more efficient than separate initialization-then-assignment patterns.",
+      "weight": 7
+    },
+    {
+      "source": "Move Constructor",
+      "target": "Copy Elision",
+      "description": "Move constructors are also eligible for copy elision optimizations, contributing to their efficiency advantage over alternative transfer patterns.",
+      "weight": 6
+    },
+    {
+      "source": "Copyable Type",
+      "target": "Copy Constructor",
+      "description": "A copyable type's copy behavior is defined by its copy constructor, which can be implicitly invoked by the compiler when passing objects by value.",
+      "weight": 9
+    },
+    {
+      "source": "Movable Type",
+      "target": "Move Constructor",
+      "description": "A movable type's move behavior is defined by its move constructor, enabling efficient resource transfer from rvalue objects.",
+      "weight": 9
+    },
+    {
+      "source": "Registerer",
+      "target": "Copyable Type",
+      "description": "Registerer, as a singleton object, cannot be meaningfully copied and should not provide copy operations.",
+      "weight": 6
+    },
+    {
+      "source": "Cleanup",
+      "target": "Copyable Type",
+      "description": "Cleanup, as a scope-tied object, cannot be meaningfully copied and should not provide copy operations.",
+      "weight": 6
+    },
+    {
+      "source": "Mutex",
+      "target": "Copyable Type",
+      "description": "Mutex, as an object closely coupled to identity, cannot be meaningfully copied and should not provide copy operations.",
+      "weight": 6
+    },
+    {
+      "source": "Base Class",
+      "target": "Object Slicing",
+      "description": "Copy operations on base class types used polymorphically can lead to object slicing, where derived class data is lost.",
+      "weight": 8
+    },
+    {
+      "source": "Copy Constructor",
+      "target": "Object Slicing",
+      "description": "Applying copy constructors to base class types polymorphically is hazardous because it can cause object slicing.",
+      "weight": 7
+    }
+  ]
+}

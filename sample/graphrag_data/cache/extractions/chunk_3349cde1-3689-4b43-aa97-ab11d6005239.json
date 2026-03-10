@@ -1,0 +1,140 @@
+{
+  "chunk_id": "3349cde1-3689-4b43-aa97-ab11d6005239",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Thread Local Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable declared with the thread_local specifier. thread_local variables are destroyed when a thread exits, and complex destructors referring to other thread_local variables risk use-after-free bugs."
+    },
+    {
+      "name": "Use-After-Free",
+      "type": "CONCEPT",
+      "description": "A class of memory safety bugs where memory is accessed after it has been freed or after the lifetime of the object has ended. thread_local variables with complex destructors risk use-after-free during thread exit."
+    },
+    {
+      "name": "Destructor",
+      "type": "CONCEPT",
+      "description": "A special C++ member function invoked when an object is destroyed. The style guide recommends preferring trivial types or types that run no user-provided code at destruction for thread_local variables."
+    },
+    {
+      "name": "Global Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable with program-wide scope. Skipping destructors for globals and static variables is allowable because their lifetimes end at program shutdown, managed by the OS."
+    },
+    {
+      "name": "Static Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable with static storage duration. Skipping destructors for static variables is allowable because any 'leak' is managed by the OS at program shutdown, unlike thread_local variables."
+    },
+    {
+      "name": "Thread",
+      "type": "CONCEPT",
+      "description": "A concurrent execution unit in a C++ program. Skipping destructors for thread_local variables leads to resource leaks proportional to the total number of threads that terminate during the program's lifetime."
+    },
+    {
+      "name": "Resource Leak",
+      "type": "CONCEPT",
+      "description": "A software defect where a program fails to release resources it has acquired. Skipping destructors for thread_local variables leads to resource leaks proportional to the number of threads that terminate."
+    },
+    {
+      "name": "Constinit",
+      "type": "CONCEPT",
+      "description": "A C++ specifier enforcing compile-time constant initialization. thread_local variables at class or namespace scope must be annotated with constinit (or constexpr, which is rare)."
+    },
+    {
+      "name": "Class",
+      "type": "CONCEPT",
+      "description": "The fundamental unit of code in C++. The Google C++ Style Guide covers dos and don'ts for writing classes, including the section on Doing Work in Constructors."
+    },
+    {
+      "name": "Constructor",
+      "type": "CONCEPT",
+      "description": "A special C++ member function called when a class instance is created. The style guide advises avoiding virtual method calls in constructors and avoiding initialization that can fail if you cannot signal an error."
+    },
+    {
+      "name": "Virtual Method",
+      "type": "CONCEPT",
+      "description": "A C++ member function that can be overridden in derived classes. The style guide advises avoiding virtual method calls in constructors."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide published by Google for C++ programming. This section covers thread_local best practices and transitions to rules for writing classes."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Thread Local Variable",
+      "target": "Use-After-Free",
+      "description": "thread_local variables with complex destructors risk use-after-free bugs if their destructor refers to any already-destroyed thread_local on the same thread.",
+      "weight": 10
+    },
+    {
+      "source": "Thread Local Variable",
+      "target": "Destructor",
+      "description": "thread_local variables are destroyed when a thread exits; the style guide recommends preferring trivial types to minimize destructor risks.",
+      "weight": 9
+    },
+    {
+      "source": "Thread Local Variable",
+      "target": "Resource Leak",
+      "description": "Skipping destructors for thread_local variables leads to resource leaks proportional to the total number of threads that terminate.",
+      "weight": 8
+    },
+    {
+      "source": "Thread Local Variable",
+      "target": "Constinit",
+      "description": "thread_local variables at class or namespace scope must be annotated with constinit.",
+      "weight": 9
+    },
+    {
+      "source": "Global Variable",
+      "target": "Destructor",
+      "description": "Skipping destructors for global variables is allowable because their lifetimes end at program shutdown and the OS cleans up resources.",
+      "weight": 7
+    },
+    {
+      "source": "Static Variable",
+      "target": "Destructor",
+      "description": "Skipping destructors for static variables is allowable because any leak is managed by the OS at program shutdown.",
+      "weight": 7
+    },
+    {
+      "source": "Thread",
+      "target": "Resource Leak",
+      "description": "Resource leaks from thread_local destructors scale with the total number of threads that terminate during program lifetime.",
+      "weight": 7
+    },
+    {
+      "source": "Class",
+      "target": "Constructor",
+      "description": "The style guide covers dos and don'ts for writing classes, including specific rules about Doing Work in Constructors.",
+      "weight": 8
+    },
+    {
+      "source": "Constructor",
+      "target": "Virtual Method",
+      "description": "The style guide advises avoiding virtual method calls in constructors.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Thread Local Variable",
+      "description": "The Google C++ Style Guide provides rules and recommendations for the use of thread_local variables.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Class",
+      "description": "The Google C++ Style Guide dedicates a section to dos and don'ts for writing classes in C++.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Constructor",
+      "description": "The Google C++ Style Guide advises avoiding virtual method calls in constructors and avoiding initializations that can fail without error signaling.",
+      "weight": 8
+    }
+  ]
+}

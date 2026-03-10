@@ -1,0 +1,90 @@
+{
+  "chunk_id": "746abd40-3235-4201-84a4-a03e55003af9",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "C++",
+      "type": "PRODUCT",
+      "description": "A programming language with features that can be surprising, dangerous, or difficult to maintain, which the Google Style Guide addresses through restrictions and waiver processes."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A style guide with rules designed to avoid surprising or dangerous C++ constructs, constructs hard to maintain by average C++ programmers, and mistakes that are costly at Google's scale of 100+ million lines and thousands of engineers."
+    },
+    {
+      "name": "C++ Standard",
+      "type": "CONCEPT",
+      "description": "The formal specification of C++, whose standard features the Style Guide may constrain or ban when they are flawed or not suited to Google's codebase needs."
+    },
+    {
+      "name": "Avoid Surprising Or Dangerous Constructs",
+      "type": "CONCEPT",
+      "description": "A style guide principle that places a high bar on waivers for restrictions targeting C++ features that are more surprising or dangerous than they appear, because waiving such rules often directly risks compromising program correctness."
+    },
+    {
+      "name": "Avoid Tricky Or Hard To Maintain Constructs",
+      "type": "CONCEPT",
+      "description": "A style guide principle discouraging C++ features that introduce excessive complexity, especially in widely used code, with waivers available by asking project leads."
+    },
+    {
+      "name": "Be Mindful Of Scale",
+      "type": "CONCEPT",
+      "description": "A style guide principle acknowledging that with a codebase of 100+ million lines and thousands of engineers, small mistakes can become costly at scale, particularly regarding global namespace pollution and name collisions."
+    },
+    {
+      "name": "Concede To Optimization When Necessary",
+      "type": "CONCEPT",
+      "description": "A style guide principle that allows for performance optimizations even when they conflict with other style guide principles, when such optimizations are genuinely necessary and appropriate."
+    },
+    {
+      "name": "Global Namespace",
+      "type": "CONCEPT",
+      "description": "The top-level C++ namespace scope that the Style Guide warns against polluting, as name collisions across hundreds of millions of lines of code are difficult to work with if everyone places things in the global namespace."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Avoid Surprising Or Dangerous Constructs",
+      "description": "The Style Guide establishes a high bar for waivers on restrictions targeting dangerous or surprising C++ constructs to protect program correctness.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Avoid Tricky Or Hard To Maintain Constructs",
+      "description": "The Style Guide discourages use of C++ features that introduce excessive complexity, with waivers available from project leads.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Be Mindful Of Scale",
+      "description": "The Style Guide incorporates scale awareness as a core principle given Google's codebase of 100+ million lines and thousands of engineers.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Concede To Optimization When Necessary",
+      "description": "The Style Guide allows performance optimizations as an exception when they conflict with other principles but are genuinely necessary.",
+      "weight": 7
+    },
+    {
+      "source": "Be Mindful Of Scale",
+      "target": "Global Namespace",
+      "description": "The Be Mindful Of Scale principle specifically calls out pollution of the global namespace as a particularly costly mistake at Google's scale.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "C++ Standard",
+      "description": "The Style Guide may constrain or ban standard C++ features when they are flawed or not suited to the codebase, sometimes preferring homegrown or third-party libraries instead.",
+      "weight": 8
+    },
+    {
+      "source": "Avoid Surprising Or Dangerous Constructs",
+      "target": "C++",
+      "description": "This principle specifically targets C++ features that appear safe but are more surprising or dangerous than they seem.",
+      "weight": 7
+    }
+  ]
+}

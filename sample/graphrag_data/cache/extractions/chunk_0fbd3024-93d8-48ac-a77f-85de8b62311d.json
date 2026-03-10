@@ -1,0 +1,140 @@
+{
+  "chunk_id": "0fbd3024-93d8-48ac-a77f-85de8b62311d",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Struct",
+      "type": "CONCEPT",
+      "description": "A C++ keyword for passive data-carrying objects. All fields must be public and no invariants between fields may be enforced. Constructors, destructors, and helper methods are allowed but must not enforce invariants. May also be used for stateless types like traits, template metafunctions, and functors for STL consistency."
+    },
+    {
+      "name": "Class",
+      "type": "CONCEPT",
+      "description": "A C++ keyword for types with behavior, invariants, or expected evolution. More appropriate than struct when more functionality or invariants are required, or when the type has wide visibility."
+    },
+    {
+      "name": "Pair",
+      "type": "CONCEPT",
+      "description": "A C++ standard library container holding two elements. The style guide prefers struct over pair when elements can have meaningful names, as .first and .second are less clear than named fields."
+    },
+    {
+      "name": "Tuple",
+      "type": "CONCEPT",
+      "description": "A C++ standard library container holding multiple elements accessed by index or type. Preferred in generic code when element meanings are not specific, but struct is preferred when elements can be meaningfully named."
+    },
+    {
+      "name": "Inheritance",
+      "type": "CONCEPT",
+      "description": "A C++ mechanism where a subclass includes the data and operations defined in a base class. Composition is often more appropriate. All inheritance should be public, and implementation inheritance should be used sparingly."
+    },
+    {
+      "name": "Composition",
+      "type": "CONCEPT",
+      "description": "A C++ design pattern where a class contains an instance of another class as a member, often more appropriate than inheritance. Recommended over implementation inheritance."
+    },
+    {
+      "name": "Interface Inheritance",
+      "type": "CONCEPT",
+      "description": "Inheritance from a pure abstract base class with no state or defined methods. Used to enforce that a class exposes a particular API, with the compiler detecting errors when required methods are missing."
+    },
+    {
+      "name": "Implementation Inheritance",
+      "type": "CONCEPT",
+      "description": "Inheritance where the subclass reuses the base class code. Reduces code size but makes implementations harder to understand, and the subclass cannot override non-virtual functions. Multiple implementation inheritance is strongly discouraged."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A comprehensive C++ coding standards document by Google. It recommends struct for passive data, class for complex types, struct over pair/tuple for meaningful field names, and public inheritance with composition preferred over implementation inheritance."
+    },
+    {
+      "name": "Std::get",
+      "type": "PRODUCT",
+      "description": "A C++ standard library function introduced in C++14 for accessing tuple elements by type rather than index. Partially mitigates the readability disadvantage of tuples over structs, but field names are still clearer."
+    },
+    {
+      "name": "C++14",
+      "type": "CONCEPT",
+      "description": "A version of the C++ standard that introduced std::get<Type> for accessing tuple elements by type, partially improving tuple readability compared to index-based access."
+    },
+    {
+      "name": "Template Metafunction",
+      "type": "CONCEPT",
+      "description": "A C++ compile-time computation expressed as a class or struct template. For consistency with STL, struct may be used instead of class for such stateless types."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Struct",
+      "target": "Class",
+      "description": "Struct and class keywords behave nearly identically in C++ but the Google C++ Style Guide assigns struct to passive data and class to types with behavior or invariants.",
+      "weight": 8
+    },
+    {
+      "source": "Struct",
+      "target": "Pair",
+      "description": "The Google C++ Style Guide prefers struct over pair whenever the elements can have meaningful names, as named fields are more readable than .first and .second.",
+      "weight": 8
+    },
+    {
+      "source": "Struct",
+      "target": "Tuple",
+      "description": "The style guide prefers struct over tuple when elements can be meaningfully named; tuple may be appropriate in generic code or when interoperating with existing APIs.",
+      "weight": 7
+    },
+    {
+      "source": "Struct",
+      "target": "Template Metafunction",
+      "description": "For STL consistency, struct may be used instead of class for stateless types such as traits and template metafunctions.",
+      "weight": 6
+    },
+    {
+      "source": "Inheritance",
+      "target": "Composition",
+      "description": "Composition is recommended over inheritance in most cases; inheritance should be restricted to the is-a relationship.",
+      "weight": 9
+    },
+    {
+      "source": "Inheritance",
+      "target": "Interface Inheritance",
+      "description": "Interface inheritance is one of the two forms of inheritance; it inherits from a pure abstract base class to enforce a specific API contract.",
+      "weight": 8
+    },
+    {
+      "source": "Inheritance",
+      "target": "Implementation Inheritance",
+      "description": "Implementation inheritance is the other form of inheritance, reusing base class code; it is more problematic and should not be overused.",
+      "weight": 8
+    },
+    {
+      "source": "Tuple",
+      "target": "Std::get",
+      "description": "C++14's std::get<Type> function allows accessing tuple elements by type, partially mitigating the readability disadvantage of tuples over structs.",
+      "weight": 6
+    },
+    {
+      "source": "C++14",
+      "target": "Std::get",
+      "description": "C++14 introduced std::get<Type> for type-based tuple element access.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Struct",
+      "description": "The Google C++ Style Guide specifies the rules and use cases for struct in C++, including that it is for passive data with public fields and no enforced invariants.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Inheritance",
+      "description": "The Google C++ Style Guide requires all inheritance to be public and recommends preferring composition over implementation inheritance.",
+      "weight": 9
+    },
+    {
+      "source": "Interface Inheritance",
+      "target": "Implementation Inheritance",
+      "description": "The two forms of inheritance are interface inheritance (from a pure abstract base) and implementation inheritance (reusing base code); they have different trade-offs.",
+      "weight": 7
+    }
+  ]
+}

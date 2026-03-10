@@ -1,0 +1,146 @@
+{
+  "chunk_id": "bfbb9602-5c44-4a50-8f7e-35c242aa9533",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Concepts",
+      "type": "CONCEPT",
+      "description": "A C++20 mechanism using the 'concept' keyword to define named requirements for template parameters. They allow the compiler to generate better error messages and reduce boilerplate for compile-time constraints, but can make code complex, increase coupling, and muddy the source of truth for contracts."
+    },
+    {
+      "name": "Constraints",
+      "type": "CONCEPT",
+      "description": "A C++20 mechanism using the 'requires' keyword to place anonymous restrictions on templates. They provide capabilities difficult to achieve with SFINAE, but affect overload resolution in non-obvious ways and make large-scale refactoring harder."
+    },
+    {
+      "name": "Sfinae",
+      "type": "CONCEPT",
+      "description": "Substitution Failure Is Not An Error — a legacy C++ template technique for conditional template instantiation. Constraints provide some capabilities that are difficult to achieve with SFINAE, and like SFINAE, constraints make large-scale refactoring harder."
+    },
+    {
+      "name": "Requires Keyword",
+      "type": "CONCEPT",
+      "description": "A C++20 keyword that provides mechanisms for placing anonymous constraints on templates and verifying them at compile time."
+    },
+    {
+      "name": "Concept Keyword",
+      "type": "CONCEPT",
+      "description": "A C++20 keyword used to define named requirements for template parameters."
+    },
+    {
+      "name": "Template Metaprogramming",
+      "type": "CONCEPT",
+      "description": "Legacy advanced C++ techniques using templates for compile-time computation. The style guide recommends avoiding legacy metaprogramming constructs such as std::enable_if in favor of modern concept and constraint syntax."
+    },
+    {
+      "name": "Std::enable_if",
+      "type": "PRODUCT",
+      "description": "A legacy C++ template metaprogramming utility for conditional template instantiation. The style guide recommends avoiding it in favor of modern constraint syntax."
+    },
+    {
+      "name": "C++20",
+      "type": "PRODUCT",
+      "description": "A version of the C++ programming language standard that introduced concepts and constraints as modern alternatives to legacy template metaprogramming techniques."
+    },
+    {
+      "name": "C++ Standard Library",
+      "type": "PRODUCT",
+      "description": "The standard library for C++. Predefined concepts in the standard library should be preferred to type traits when equivalent ones exist."
+    },
+    {
+      "name": "Std::is_integral_v",
+      "type": "PRODUCT",
+      "description": "A C++ standard library type trait for checking if a type is integral. In C++20 code, it should be replaced with the std::integral concept."
+    },
+    {
+      "name": "Std::integral",
+      "type": "PRODUCT",
+      "description": "A C++20 standard library concept that should be preferred over std::is_integral_v when writing C++20 code."
+    },
+    {
+      "name": "Overload Resolution",
+      "type": "CONCEPT",
+      "description": "The compiler mechanism for selecting which overloaded function to call. Concepts and constraints affect overload resolution in novel and non-obvious ways."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Concepts",
+      "target": "Constraints",
+      "description": "Concepts and constraints are often used together, but can also be used independently; both are C++20 features.",
+      "weight": 9
+    },
+    {
+      "source": "Concepts",
+      "target": "C++20",
+      "description": "Concepts are a C++20 language feature introduced via the 'concept' keyword.",
+      "weight": 9
+    },
+    {
+      "source": "Constraints",
+      "target": "C++20",
+      "description": "Constraints are a C++20 mechanism provided via the 'requires' keyword.",
+      "weight": 9
+    },
+    {
+      "source": "Constraints",
+      "target": "Sfinae",
+      "description": "Constraints provide some capabilities that are difficult to achieve with SFINAE techniques.",
+      "weight": 7
+    },
+    {
+      "source": "Constraints",
+      "target": "Overload Resolution",
+      "description": "Concepts and constraints affect overload resolution in novel and non-obvious ways.",
+      "weight": 7
+    },
+    {
+      "source": "Constraints",
+      "target": "Template Metaprogramming",
+      "description": "The style guide recommends avoiding legacy template metaprogramming constructs and preferring modern constraint syntax.",
+      "weight": 8
+    },
+    {
+      "source": "Concept Keyword",
+      "target": "Concepts",
+      "description": "The 'concept' keyword is the mechanism for defining named concept requirements in C++20.",
+      "weight": 9
+    },
+    {
+      "source": "Requires Keyword",
+      "target": "Constraints",
+      "description": "The 'requires' keyword is the mechanism for placing anonymous constraints on templates.",
+      "weight": 9
+    },
+    {
+      "source": "Std::enable_if",
+      "target": "Template Metaprogramming",
+      "description": "std::enable_if is a legacy template metaprogramming construct that should be avoided in favor of modern constraint syntax.",
+      "weight": 7
+    },
+    {
+      "source": "C++ Standard Library",
+      "target": "Std::is_integral_v",
+      "description": "std::is_integral_v is a type trait from the C++ standard library.",
+      "weight": 7
+    },
+    {
+      "source": "C++ Standard Library",
+      "target": "Std::integral",
+      "description": "std::integral is a concept from the C++20 standard library that should be preferred over std::is_integral_v.",
+      "weight": 7
+    },
+    {
+      "source": "Std::is_integral_v",
+      "target": "Std::integral",
+      "description": "In C++20 code, std::integral should be used instead of std::is_integral_v.",
+      "weight": 8
+    },
+    {
+      "source": "Concepts",
+      "target": "Overload Resolution",
+      "description": "Concepts and constraints affect overload resolution in novel and non-obvious ways.",
+      "weight": 7
+    }
+  ]
+}

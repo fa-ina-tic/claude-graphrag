@@ -1,0 +1,156 @@
+{
+  "chunk_id": "adaac940-d657-4dbe-9c04-5890e4ab1e22",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "C++ Casting",
+      "type": "CONCEPT",
+      "description": "The set of C++-style cast operations recommended by Google's style guide when explicit type conversion is necessary, including static_cast, const_cast, reinterpret_cast, brace initialization, and std::bit_cast."
+    },
+    {
+      "name": "C-Style Cast",
+      "type": "CONCEPT",
+      "description": "Legacy C cast notation that is ambiguous between conversion and casting operations; prohibited by Google's style guide except when casting to void."
+    },
+    {
+      "name": "Brace Initialization",
+      "type": "CONCEPT",
+      "description": "A C++ syntax (e.g., int64_t{x}) used for safe arithmetic type conversion; the compiler rejects it if the conversion would lose information."
+    },
+    {
+      "name": "Static_cast",
+      "type": "CONCEPT",
+      "description": "A C++-style cast for value conversion, upcasting pointers to superclasses, or downcasting pointers to subclasses when the object type is known."
+    },
+    {
+      "name": "Const_cast",
+      "type": "CONCEPT",
+      "description": "A C++-style cast used to remove the const qualifier from a variable."
+    },
+    {
+      "name": "Reinterpret_cast",
+      "type": "CONCEPT",
+      "description": "A C++-style cast for unsafe conversions of pointer types to and from integer and other pointer types; should only be used when the programmer understands the aliasing issues."
+    },
+    {
+      "name": "Std::bit_cast",
+      "type": "PRODUCT",
+      "description": "A C++ standard library function used to interpret the raw bits of a value using a different type of the same size (a type pun), such as interpreting double bits as int64_t."
+    },
+    {
+      "name": "Absl::implicit_cast",
+      "type": "PRODUCT",
+      "description": "An Abseil library function for safely casting up a type hierarchy, used where C++ would normally perform the upcast automatically but an explicit cast is required."
+    },
+    {
+      "name": "Dynamic_cast",
+      "type": "CONCEPT",
+      "description": "A C++ runtime cast operator used for safe downcasting; the RTTI section provides guidance on its appropriate use."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "Google's C++ coding style guide that specifies which cast operators to use for each scenario and prohibits C-style casts."
+    },
+    {
+      "name": "Abseil",
+      "type": "PRODUCT",
+      "description": "Google's open-source C++ library (absl) that provides utilities including absl::implicit_cast for safe upcasting."
+    },
+    {
+      "name": "C++",
+      "type": "PRODUCT",
+      "description": "A programming language that introduced a typed cast system to disambiguate the operations performed by C-style casts."
+    },
+    {
+      "name": "C",
+      "type": "PRODUCT",
+      "description": "A programming language whose cast notation (e.g., (int)x) is ambiguous and generally prohibited in Google's C++ style guide."
+    },
+    {
+      "name": "Streams",
+      "type": "CONCEPT",
+      "description": "The standard C++ I/O abstraction; the style guide advises using streams where appropriate and sticking to simple usages."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "C++ Casting",
+      "description": "The Google C++ Style Guide mandates using C++-style casts rather than C-style casts for explicit type conversion.",
+      "weight": 10
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "C-Style Cast",
+      "description": "The Google C++ Style Guide prohibits C-style casts except when casting to void.",
+      "weight": 9
+    },
+    {
+      "source": "C++",
+      "target": "C",
+      "description": "C++ introduced a different, less ambiguous cast system compared to C's ambiguous cast notation.",
+      "weight": 7
+    },
+    {
+      "source": "C++ Casting",
+      "target": "Brace Initialization",
+      "description": "Brace initialization is the recommended safe approach for converting arithmetic types.",
+      "weight": 8
+    },
+    {
+      "source": "C++ Casting",
+      "target": "Static_cast",
+      "description": "static_cast is the recommended C++-style cast for value conversions and pointer up/downcasting.",
+      "weight": 9
+    },
+    {
+      "source": "C++ Casting",
+      "target": "Const_cast",
+      "description": "const_cast is the recommended C++-style cast for removing the const qualifier.",
+      "weight": 8
+    },
+    {
+      "source": "C++ Casting",
+      "target": "Reinterpret_cast",
+      "description": "reinterpret_cast is the recommended C++-style cast for unsafe pointer type conversions when aliasing is understood.",
+      "weight": 8
+    },
+    {
+      "source": "C++ Casting",
+      "target": "Std::bit_cast",
+      "description": "std::bit_cast is recommended for type punning by reinterpreting raw bits of a value as a different same-size type.",
+      "weight": 7
+    },
+    {
+      "source": "C++ Casting",
+      "target": "Dynamic_cast",
+      "description": "dynamic_cast is a C++-style cast whose use is governed by the RTTI section of the style guide.",
+      "weight": 8
+    },
+    {
+      "source": "Absl::implicit_cast",
+      "target": "C++ Casting",
+      "description": "absl::implicit_cast is used for safe upcasting within a type hierarchy as part of C++-style casting.",
+      "weight": 7
+    },
+    {
+      "source": "Absl::implicit_cast",
+      "target": "Abseil",
+      "description": "absl::implicit_cast is provided by the Abseil library.",
+      "weight": 8
+    },
+    {
+      "source": "Std::bit_cast",
+      "target": "Reinterpret_cast",
+      "description": "std::bit_cast is an alternative to dereferencing a pointer and using reinterpret_cast for type punning.",
+      "weight": 6
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Streams",
+      "description": "The Google C++ Style Guide introduces guidance on streams usage at the end of the casting section.",
+      "weight": 5
+    }
+  ]
+}

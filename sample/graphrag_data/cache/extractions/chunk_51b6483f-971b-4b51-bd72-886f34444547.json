@@ -1,0 +1,96 @@
+{
+  "chunk_id": "51b6483f-971b-4b51-bd72-886f34444547",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Inline Functions",
+      "type": "CONCEPT",
+      "description": "Functions defined in header files that may be expanded inline by the compiler. They can reduce boilerplate for simple functions like accessors/mutators, lead to more efficient object code for small functions, but make the API harder to skim and expose implementation details when complex."
+    },
+    {
+      "name": "One Definition Rule",
+      "type": "CONCEPT",
+      "description": "A C++ rule requiring that entities not be defined more than once. Definitions in header files must comply by having the inline specifier or being implicitly inline (e.g., function templates or class body definitions)."
+    },
+    {
+      "name": "Odr-safe",
+      "type": "CONCEPT",
+      "description": "The property of a C++ entity that does not violate the One Definition Rule, typically achieved through the inline specifier for functions defined in header files."
+    },
+    {
+      "name": "Defining Functions In Header Files",
+      "type": "CONCEPT",
+      "description": "A practice recommended only for short function definitions (10 lines or fewer) in the public API. Longer definitions should go in the .cc file or an internal part of the header (private section, internal namespace, or below an implementation comment)."
+    },
+    {
+      "name": "Function Templates",
+      "type": "CONCEPT",
+      "description": "C++ templates for functions that generally need to be defined in the header file that declares them. They are implicitly ODR-safe without requiring an explicit inline specifier."
+    },
+    {
+      "name": "Constexpr Functions",
+      "type": "CONCEPT",
+      "description": "C++ functions evaluated at compile time that generally need to be defined in the header file that declares them."
+    },
+    {
+      "name": "Header Files",
+      "type": "CONCEPT",
+      "description": "Files with a .h extension in which short function definitions, function templates, and constexpr functions should be defined. Longer function bodies should generally go in .cc files."
+    },
+    {
+      "name": "Accessors And Mutators",
+      "type": "CONCEPT",
+      "description": "Simple class member functions for getting and setting values, cited as a common example of inline functions that benefit from being defined textually inline in header files to reduce boilerplate."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Inline Functions",
+      "target": "One Definition Rule",
+      "description": "Inline functions in header files must be ODR-safe, often requiring the inline specifier to comply with the One Definition Rule.",
+      "weight": 9
+    },
+    {
+      "source": "Inline Functions",
+      "target": "Odr-safe",
+      "description": "Inline functions must be ODR-safe to avoid violating the One Definition Rule when defined in header files.",
+      "weight": 9
+    },
+    {
+      "source": "Defining Functions In Header Files",
+      "target": "Inline Functions",
+      "description": "Defining a function in a header file makes it an inline function that must be ODR-safe via the inline specifier or implicit inlining.",
+      "weight": 9
+    },
+    {
+      "source": "Defining Functions In Header Files",
+      "target": "Header Files",
+      "description": "The Style Guide limits public function definitions in header files to short definitions (10 lines or fewer), with longer bodies in .cc files or internal header sections.",
+      "weight": 9
+    },
+    {
+      "source": "Function Templates",
+      "target": "Header Files",
+      "description": "Function templates generally need to be defined in the header file that declares them.",
+      "weight": 9
+    },
+    {
+      "source": "Constexpr Functions",
+      "target": "Header Files",
+      "description": "Constexpr functions generally need to be defined in the header file that declares them.",
+      "weight": 8
+    },
+    {
+      "source": "Inline Functions",
+      "target": "Accessors And Mutators",
+      "description": "Accessors and mutators are cited as a common use case where defining functions textually inline reduces boilerplate code.",
+      "weight": 5
+    },
+    {
+      "source": "One Definition Rule",
+      "target": "Odr-safe",
+      "description": "Odr-safe is the property that satisfies the One Definition Rule requirement for entities defined in header files.",
+      "weight": 9
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "chunk_id": "4a199910-217b-48bd-8b47-9538443b90b7",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Noexcept Specifier",
+      "type": "CONCEPT",
+      "description": "A C++ keyword used to declare that a function will not throw exceptions. It can trigger compiler optimizations and must be used carefully because it is difficult to undo once added to a function interface."
+    },
+    {
+      "name": "Std::terminate",
+      "type": "PRODUCT",
+      "description": "A C++ standard library function called to crash the program when an exception escapes from a function marked noexcept."
+    },
+    {
+      "name": "Noexcept Operator",
+      "type": "CONCEPT",
+      "description": "A C++ compile-time operator that returns true if an expression is declared to not throw any exceptions."
+    },
+    {
+      "name": "Move Constructor",
+      "type": "CONCEPT",
+      "description": "A special C++ constructor that transfers ownership of resources from one object to another; marking it noexcept improves performance in certain standard library operations."
+    },
+    {
+      "name": "Std::vector",
+      "type": "PRODUCT",
+      "description": "A C++ standard library container whose resize() operation moves rather than copies objects when the move constructor is marked noexcept, improving performance."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "Google's C++ coding style guide that provides rules on when and how to use the noexcept specifier, recommending unconditional noexcept in environments with exceptions disabled."
+    },
+    {
+      "name": "Google",
+      "type": "ORGANIZATION",
+      "description": "A technology company whose C++ environments typically have exceptions disabled, making unconditional noexcept the preferred form."
+    },
+    {
+      "name": "Std::is_nothrow_move_constructible",
+      "type": "PRODUCT",
+      "description": "A C++ type trait used in conditional noexcept specifiers to check whether a move construction operation might throw."
+    },
+    {
+      "name": "Absl::default_allocator_is_nothrow",
+      "type": "PRODUCT",
+      "description": "An Abseil library type trait used in conditional noexcept specifiers to check whether standard default allocation can throw."
+    },
+    {
+      "name": "Abseil",
+      "type": "PRODUCT",
+      "description": "Google's open-source C++ library (absl) that provides utilities including type traits used for conditional noexcept specifiers."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Noexcept Specifier",
+      "target": "Std::terminate",
+      "description": "When an exception escapes a function marked noexcept, the program crashes via std::terminate.",
+      "weight": 9
+    },
+    {
+      "source": "Noexcept Specifier",
+      "target": "Move Constructor",
+      "description": "Specifying noexcept on move constructors improves performance in standard library operations like std::vector resize.",
+      "weight": 8
+    },
+    {
+      "source": "Move Constructor",
+      "target": "Std::vector",
+      "description": "std::vector::resize() moves objects rather than copies them when the move constructor is marked noexcept.",
+      "weight": 8
+    },
+    {
+      "source": "Noexcept Specifier",
+      "target": "Noexcept Operator",
+      "description": "The noexcept operator performs a compile-time check and is used in conjunction with noexcept specifiers.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Noexcept Specifier",
+      "description": "The Google C++ Style Guide provides guidance on when noexcept should be used, preferring unconditional noexcept in exception-disabled environments.",
+      "weight": 10
+    },
+    {
+      "source": "Google",
+      "target": "Noexcept Specifier",
+      "description": "Most Google C++ environments have exceptions disabled, making unconditional noexcept the recommended form.",
+      "weight": 8
+    },
+    {
+      "source": "Std::is_nothrow_move_constructible",
+      "target": "Noexcept Specifier",
+      "description": "std::is_nothrow_move_constructible is used in conditional noexcept specifiers to check whether move construction might throw.",
+      "weight": 7
+    },
+    {
+      "source": "Absl::default_allocator_is_nothrow",
+      "target": "Noexcept Specifier",
+      "description": "absl::default_allocator_is_nothrow is used in conditional noexcept specifiers to check whether allocation can throw.",
+      "weight": 7
+    },
+    {
+      "source": "Absl::default_allocator_is_nothrow",
+      "target": "Abseil",
+      "description": "absl::default_allocator_is_nothrow is part of the Abseil (absl) library.",
+      "weight": 8
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "chunk_id": "ae213e8e-c225-4fdb-b1c0-97d51059d2b5",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide for C++ produced by Google. This chunk covers rules for comment style, file comments, legal notices, struct and class comments, and class comment requirements."
+    },
+    {
+      "name": "Comment Style Rules",
+      "type": "CONCEPT",
+      "description": "Rules about how to write comments in C++ code. Either // or /* */ syntax is acceptable, with // being more common. Consistency is emphasized."
+    },
+    {
+      "name": "File Comments",
+      "type": "CONCEPT",
+      "description": "Comments at the top of source files. Each file must start with license boilerplate. Files declaring multiple user-facing abstractions should include a comment describing the collection."
+    },
+    {
+      "name": "Legal Notice",
+      "type": "CONCEPT",
+      "description": "A license boilerplate comment required at the start of every source file. The style guide recommends choosing the appropriate boilerplate for the project's license (e.g., Apache 2.0, BSD, LGPL, GPL). New files should usually not contain a copyright notice or author line."
+    },
+    {
+      "name": "Struct And Class Comments",
+      "type": "CONCEPT",
+      "description": "Comments accompanying non-obvious class or struct declarations. They must describe what the class is for, how it should be used, synchronization assumptions, and thread-safety rules. A code snippet demonstrating usage is encouraged."
+    },
+    {
+      "name": "Class Comments",
+      "type": "CONCEPT",
+      "description": "Comments on class declarations providing enough information for readers to know how and when to use the class, including thread-safety invariants and a simple usage example."
+    },
+    {
+      "name": "Apache 2.0",
+      "type": "CONCEPT",
+      "description": "An open-source software license. The style guide cites it as an example of a license whose boilerplate should be used in file comments."
+    },
+    {
+      "name": "Bsd License",
+      "type": "CONCEPT",
+      "description": "An open-source software license. The style guide cites it as an example of a license whose boilerplate should be used in file comments."
+    },
+    {
+      "name": "Lgpl",
+      "type": "CONCEPT",
+      "description": "The GNU Lesser General Public License. The style guide cites it as an example of a license whose boilerplate may be used in file comments."
+    },
+    {
+      "name": "Gpl",
+      "type": "CONCEPT",
+      "description": "The GNU General Public License. The style guide cites it as an example of a license whose boilerplate may be used in file comments."
+    },
+    {
+      "name": "Gargantuan Table Iterator",
+      "type": "CONCEPT",
+      "description": "An example class used in the style guide to demonstrate how to write a class comment that describes purpose and usage with a code snippet."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Comment Style Rules",
+      "description": "The Google C++ Style Guide defines comment style rules specifying acceptable syntax and consistency requirements.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "File Comments",
+      "description": "The Google C++ Style Guide requires file comments with license boilerplate and optional collection descriptions.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Struct And Class Comments",
+      "description": "The Google C++ Style Guide requires comments on non-obvious class and struct declarations describing their purpose, usage, and thread-safety.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Class Comments",
+      "description": "The Google C++ Style Guide requires class comments to provide usage information and thread-safety documentation.",
+      "weight": 9
+    },
+    {
+      "source": "File Comments",
+      "target": "Legal Notice",
+      "description": "File comments must include legal notice (license boilerplate) at the start of every source file.",
+      "weight": 9
+    },
+    {
+      "source": "Legal Notice",
+      "target": "Apache 2.0",
+      "description": "Apache 2.0 is cited as an example license whose boilerplate should be included as a legal notice in file comments.",
+      "weight": 6
+    },
+    {
+      "source": "Legal Notice",
+      "target": "Bsd License",
+      "description": "BSD is cited as an example license whose boilerplate should be included as a legal notice in file comments.",
+      "weight": 6
+    },
+    {
+      "source": "Legal Notice",
+      "target": "Lgpl",
+      "description": "LGPL is cited as an example license whose boilerplate should be included as a legal notice in file comments.",
+      "weight": 6
+    },
+    {
+      "source": "Legal Notice",
+      "target": "Gpl",
+      "description": "GPL is cited as an example license whose boilerplate should be included as a legal notice in file comments.",
+      "weight": 6
+    },
+    {
+      "source": "Struct And Class Comments",
+      "target": "Class Comments",
+      "description": "Class comments are a specific type of struct and class comment providing usage and thread-safety documentation.",
+      "weight": 8
+    },
+    {
+      "source": "Class Comments",
+      "target": "Gargantuan Table Iterator",
+      "description": "GargantuanTableIterator is an example class illustrating a well-written class comment with a usage snippet.",
+      "weight": 6
+    }
+  ]
+}

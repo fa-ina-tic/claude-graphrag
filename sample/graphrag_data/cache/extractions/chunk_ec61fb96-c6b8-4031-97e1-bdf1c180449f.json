@@ -1,0 +1,57 @@
+{
+  "chunk_id": "ec61fb96-c6b8-4031-97e1-bdf1c180449f",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google",
+      "type": "ORGANIZATION",
+      "description": "A major technology company that uses C++ for its open-source projects and produced the C++ Style Guide. Most open-source projects developed by Google conform to the requirements in this guide."
+    },
+    {
+      "name": "C++",
+      "type": "PRODUCT",
+      "description": "A powerful programming language with many features that bring complexity, making code more bug-prone and harder to read and maintain. It is one of the main development languages used by Google's open-source projects."
+    },
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A document produced by Google describing the dos and don'ts of writing C++ code. It governs conventions (referred to as 'Style' or readability) covering far more than just source file formatting, and most Google open-source projects conform to it."
+    },
+    {
+      "name": "Style Guide Goals",
+      "type": "CONCEPT",
+      "description": "The core goals that the Google C++ Style Guide aims to serve. These are the fundamental reasons underlying all individual rules and include justifying the benefit of each rule relative to the codebase without it."
+    },
+    {
+      "name": "Goto",
+      "type": "CONCEPT",
+      "description": "A C++ language construct that contravenes many style guide principles but is already vanishingly rare in practice, so the Style Guide does not discuss it."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google",
+      "target": "Google C++ Style Guide",
+      "description": "Google produced the C++ Style Guide to manage complexity in its C++ codebase and most of its open-source projects conform to it.",
+      "weight": 10
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "C++",
+      "description": "The Style Guide describes conventions for writing C++ code, governing readability and style beyond just formatting.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Style Guide Goals",
+      "description": "The Style Guide is underpinned by core goals that explain why each rule exists and when rules may be waived.",
+      "weight": 8
+    },
+    {
+      "source": "Style Guide Goals",
+      "target": "Goto",
+      "description": "The principle that style rules must pull their weight explains why the Style Guide omits a rule about goto, since it is already vanishingly rare.",
+      "weight": 4
+    }
+  ]
+}

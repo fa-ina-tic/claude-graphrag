@@ -1,0 +1,90 @@
+{
+  "chunk_id": "81a82c14-4a0b-4854-8176-d020a876e1b3",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Namespaces",
+      "type": "CONCEPT",
+      "description": "C++ scoping mechanism that subdivides the global scope into distinct named scopes, useful for preventing name collisions. Code should almost always be placed in a namespace with a unique name based on project name and possibly path. Using-directives and inline namespaces are not allowed except in specific cases."
+    },
+    {
+      "name": "Names And Order Of Includes",
+      "type": "CONCEPT",
+      "description": "A Style Guide rule requiring alphabetical ordering within each include section, with system-specific conditional includes placed after other includes as an exception."
+    },
+    {
+      "name": "Header Files",
+      "type": "CONCEPT",
+      "description": "C++ files included in source files. C headers like stddef.h are essentially interchangeable with their C++ counterparts (e.g., cstddef); either style is acceptable but consistency with existing code is preferred."
+    },
+    {
+      "name": "Global Namespace",
+      "type": "CONCEPT",
+      "description": "The top-level C++ scope that namespaces subdivide. Placing code in the global namespace risks name collisions across a large codebase, which is why the Style Guide requires code to be placed in a namespace."
+    },
+    {
+      "name": "Inline Namespaces",
+      "type": "CONCEPT",
+      "description": "C++ namespaces that automatically place their names in the enclosing scope, primarily intended for ABI compatibility across versions. The Style Guide prohibits their use."
+    },
+    {
+      "name": "Internal Linkage",
+      "type": "CONCEPT",
+      "description": "A C++ linkage mechanism referenced in the Style Guide in connection with unnamed namespaces, relevant to the namespaces section."
+    },
+    {
+      "name": "Using-directives",
+      "type": "CONCEPT",
+      "description": "C++ directives (e.g., 'using namespace foo') that bring an entire namespace into scope. The Style Guide prohibits their use."
+    },
+    {
+      "name": "Abi Compatibility",
+      "type": "CONCEPT",
+      "description": "The ability of compiled code to be linked and used across different versions. Inline namespaces are primarily intended for ABI compatibility across versions."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Namespaces",
+      "target": "Global Namespace",
+      "description": "Namespaces subdivide the global scope into distinct named scopes, preventing name collisions that would otherwise occur in the global namespace.",
+      "weight": 9
+    },
+    {
+      "source": "Namespaces",
+      "target": "Using-directives",
+      "description": "The Style Guide prohibits using-directives (e.g., 'using namespace foo') when working with namespaces.",
+      "weight": 8
+    },
+    {
+      "source": "Namespaces",
+      "target": "Inline Namespaces",
+      "description": "The Style Guide prohibits use of inline namespaces, noting they are primarily intended for ABI compatibility.",
+      "weight": 8
+    },
+    {
+      "source": "Inline Namespaces",
+      "target": "Abi Compatibility",
+      "description": "Inline namespaces are primarily intended to support ABI compatibility across different library versions.",
+      "weight": 8
+    },
+    {
+      "source": "Namespaces",
+      "target": "Internal Linkage",
+      "description": "For unnamed namespaces, the Style Guide refers to the Internal Linkage section as the relevant guidance.",
+      "weight": 6
+    },
+    {
+      "source": "Names And Order Of Includes",
+      "target": "Header Files",
+      "description": "The Names and Order of Includes rule specifies alphabetical ordering within sections and notes that C and C++ header counterparts are interchangeable but consistency with existing code is preferred.",
+      "weight": 7
+    },
+    {
+      "source": "Global Namespace",
+      "target": "Namespaces",
+      "description": "The global namespace is the scope that named namespaces subdivide; polluting the global namespace with code from all projects would cause name collisions.",
+      "weight": 8
+    }
+  ]
+}

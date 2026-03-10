@@ -1,0 +1,135 @@
+{
+  "chunk_id": "41eb17da-0d5b-4739-9d2a-fcec7057e87b",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide published by Google for C++ programming, covering rules for rvalue references, cpplint, and other C++ features."
+    },
+    {
+      "name": "Cpplint",
+      "type": "PRODUCT",
+      "description": "A style-checking tool (cpplint.py) that reads C++ source files and identifies style errors. It has false positives and false negatives but is considered valuable. It can be downloaded separately if not included in a project's tools."
+    },
+    {
+      "name": "Rvalue References",
+      "type": "CONCEPT",
+      "description": "A C++ reference type that can only bind to temporary objects, declared with &&. They enable move constructors, movable-only types, and perfect forwarding. The guide restricts their use to specific cases."
+    },
+    {
+      "name": "Move Constructor",
+      "type": "CONCEPT",
+      "description": "A C++ constructor taking an rvalue reference to the class type, enabling a value to be moved rather than copied. This can result in major performance improvements, especially for containers like std::vector."
+    },
+    {
+      "name": "Perfect Forwarding",
+      "type": "CONCEPT",
+      "description": "A C++ technique using forwarding references (rvalue reference tokens on template parameters) and std::forward to pass arguments to another function, preserving their value category (lvalue or rvalue)."
+    },
+    {
+      "name": "Forwarding Reference",
+      "type": "CONCEPT",
+      "description": "A special form of rvalue reference applied to an unqualified template argument in a function parameter, enabling generic function wrappers that forward arguments regardless of whether they are temporary or const."
+    },
+    {
+      "name": "Std::move",
+      "type": "PRODUCT",
+      "description": "A C++ standard library utility that casts an object to an rvalue reference to enable move semantics. It is necessary for making effective use of types like std::unique_ptr."
+    },
+    {
+      "name": "Std::unique_ptr",
+      "type": "PRODUCT",
+      "description": "A C++ standard library smart pointer for exclusive ownership. std::move is necessary to make effective use of it since it cannot be copied."
+    },
+    {
+      "name": "Std::vector",
+      "type": "PRODUCT",
+      "description": "A C++ standard library dynamic array container. The guide uses it as an example to illustrate how move constructors can avoid expensive data copying."
+    },
+    {
+      "name": "Move Semantics",
+      "type": "CONCEPT",
+      "description": "A C++ feature allowing resources to be transferred from one object to another rather than copied. Enabled by rvalue references and move constructors, yielding major performance improvements in many cases."
+    },
+    {
+      "name": "Std::forward",
+      "type": "PRODUCT",
+      "description": "A C++ standard library utility used in conjunction with forwarding references to implement perfect forwarding."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Cpplint",
+      "description": "The Google C++ Style Guide recommends using cpplint.py to detect C++ style errors.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Rvalue References",
+      "description": "The Google C++ Style Guide restricts the use of rvalue references to specific approved cases such as move constructors, &&-qualified methods, and perfect forwarding.",
+      "weight": 9
+    },
+    {
+      "source": "Rvalue References",
+      "target": "Move Constructor",
+      "description": "Rvalue references enable move constructors, which allow moving a value instead of copying it for significant performance improvements.",
+      "weight": 9
+    },
+    {
+      "source": "Rvalue References",
+      "target": "Perfect Forwarding",
+      "description": "Rvalue references, when used as forwarding references on template parameters, enable perfect forwarding of arguments to other functions.",
+      "weight": 9
+    },
+    {
+      "source": "Rvalue References",
+      "target": "Forwarding Reference",
+      "description": "A forwarding reference is a special form of rvalue reference applied to an unqualified template argument, distinguished from regular rvalue references by special deduction rules.",
+      "weight": 9
+    },
+    {
+      "source": "Rvalue References",
+      "target": "Move Semantics",
+      "description": "Rvalue references are the language mechanism that enables move semantics in C++.",
+      "weight": 9
+    },
+    {
+      "source": "Move Constructor",
+      "target": "Std::vector",
+      "description": "The guide uses std::vector as an example where a move constructor avoids copying a large amount of data.",
+      "weight": 6
+    },
+    {
+      "source": "Move Constructor",
+      "target": "Move Semantics",
+      "description": "Move constructors implement move semantics, enabling the transfer of resources rather than copying them.",
+      "weight": 9
+    },
+    {
+      "source": "Perfect Forwarding",
+      "target": "Forwarding Reference",
+      "description": "Perfect forwarding is implemented using forwarding references in combination with std::forward.",
+      "weight": 9
+    },
+    {
+      "source": "Perfect Forwarding",
+      "target": "Std::forward",
+      "description": "std::forward is used in conjunction with forwarding references to implement perfect forwarding.",
+      "weight": 9
+    },
+    {
+      "source": "Std::move",
+      "target": "Std::unique_ptr",
+      "description": "std::move is necessary to use std::unique_ptr effectively, as unique_ptr cannot be copied and requires move semantics for transfer.",
+      "weight": 8
+    },
+    {
+      "source": "Std::move",
+      "target": "Move Semantics",
+      "description": "std::move casts an object to an rvalue reference to invoke move semantics.",
+      "weight": 8
+    }
+  ]
+}

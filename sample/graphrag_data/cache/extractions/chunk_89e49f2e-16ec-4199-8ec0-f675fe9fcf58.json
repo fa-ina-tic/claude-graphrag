@@ -1,0 +1,134 @@
+{
+  "chunk_id": "89e49f2e-16ec-4199-8ec0-f675fe9fcf58",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Trivially Destructible",
+      "type": "CONCEPT",
+      "description": "A C++ property meaning the type's destructor does nothing, including member and base destructors. Fundamental types like pointers and int are trivially destructible, as are arrays of trivially destructible types."
+    },
+    {
+      "name": "Static Storage Duration Variable",
+      "type": "CONCEPT",
+      "description": "A C++ variable that lives from the point of initialization until the end of the program. Only objects with static storage duration that are trivially destructible are allowed by the style guide."
+    },
+    {
+      "name": "Destructor",
+      "type": "CONCEPT",
+      "description": "A special C++ member function invoked when an object is destroyed. When destructors are trivial, their execution is not subject to ordering; non-trivial destructors can cause access-after-lifetime issues."
+    },
+    {
+      "name": "Dynamic Initialization",
+      "type": "CONCEPT",
+      "description": "Non-trivial initialization of C++ objects at runtime. The style guide discusses complexities of dynamic initialization ordering and which initialization patterns are problematic."
+    },
+    {
+      "name": "Constexpr",
+      "type": "CONCEPT",
+      "description": "A C++ specifier indicating compile-time constant evaluation. Variables marked with constexpr are trivially destructible. constexpr guarantees a trivial destructor."
+    },
+    {
+      "name": "Std::Array",
+      "type": "PRODUCT",
+      "description": "A standard C++ fixed-size array container. A constexpr std::array is allowed as a static variable because constexpr guarantees a trivial destructor."
+    },
+    {
+      "name": "Std::String",
+      "type": "PRODUCT",
+      "description": "A standard C++ string class. const std::string used as a static variable is forbidden because it has a non-trivial destructor."
+    },
+    {
+      "name": "Std::Map",
+      "type": "PRODUCT",
+      "description": "A standard C++ associative container. A static std::map is forbidden because it has a non-trivial destructor."
+    },
+    {
+      "name": "Constant Initialization",
+      "type": "CONCEPT",
+      "description": "A C++ initialization pattern where the initializing expression is a constant expression and any constructor used is constexpr. Constant initialization is always allowed for static storage duration variables."
+    },
+    {
+      "name": "Constructor",
+      "type": "CONCEPT",
+      "description": "A special C++ member function called when an object is created. For constant initialization of objects, the constructor must be specified as constexpr."
+    },
+    {
+      "name": "Thread",
+      "type": "CONCEPT",
+      "description": "A concurrent execution unit in a C++ program. When a program starts threads that are not joined at exit, those threads may attempt to access objects after their lifetime has ended."
+    },
+    {
+      "name": "Constinit",
+      "type": "CONCEPT",
+      "description": "A C++ specifier (C++20) that ensures a variable is initialized with a constant expression. Non-local static storage duration variables that are not marked constexpr should be presumed to have dynamic initialization."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Static Storage Duration Variable",
+      "target": "Trivially Destructible",
+      "description": "Objects with static storage duration are only allowed by the style guide if they are trivially destructible.",
+      "weight": 10
+    },
+    {
+      "source": "Constexpr",
+      "target": "Trivially Destructible",
+      "description": "Variables marked with constexpr are guaranteed to be trivially destructible.",
+      "weight": 9
+    },
+    {
+      "source": "Std::Array",
+      "target": "Constexpr",
+      "description": "A constexpr std::array is allowed as a static variable because constexpr guarantees a trivial destructor.",
+      "weight": 8
+    },
+    {
+      "source": "Std::String",
+      "target": "Trivially Destructible",
+      "description": "std::string is forbidden as a static variable because it has a non-trivial destructor.",
+      "weight": 8
+    },
+    {
+      "source": "Std::Map",
+      "target": "Trivially Destructible",
+      "description": "A static std::map is forbidden because it has a non-trivial destructor.",
+      "weight": 8
+    },
+    {
+      "source": "Destructor",
+      "target": "Static Storage Duration Variable",
+      "description": "Trivial destructors on static storage duration objects are not subject to ordering; non-trivial ones risk access-after-lifetime issues.",
+      "weight": 9
+    },
+    {
+      "source": "Constant Initialization",
+      "target": "Constructor",
+      "description": "For constant initialization of an object by constructor call, the constructor must be specified as constexpr.",
+      "weight": 9
+    },
+    {
+      "source": "Constant Initialization",
+      "target": "Static Storage Duration Variable",
+      "description": "Constant initialization is always allowed for static storage duration variables.",
+      "weight": 9
+    },
+    {
+      "source": "Thread",
+      "target": "Static Storage Duration Variable",
+      "description": "Threads not joined at exit may access objects after their static storage duration has ended.",
+      "weight": 7
+    },
+    {
+      "source": "Constinit",
+      "target": "Dynamic Initialization",
+      "description": "Non-local static storage duration variables not marked constinit or constexpr should be presumed to have dynamic initialization.",
+      "weight": 8
+    },
+    {
+      "source": "Dynamic Initialization",
+      "target": "Constant Initialization",
+      "description": "Dynamic initialization is problematic and discouraged; constant initialization is the preferred pattern for static variables.",
+      "weight": 7
+    }
+  ]
+}

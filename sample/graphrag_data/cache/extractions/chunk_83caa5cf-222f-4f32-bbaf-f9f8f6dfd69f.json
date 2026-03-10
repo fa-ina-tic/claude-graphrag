@@ -1,0 +1,113 @@
+{
+  "chunk_id": "83caa5cf-222f-4f32-bbaf-f9f8f6dfd69f",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Google C++ Style Guide",
+      "type": "PRODUCT",
+      "description": "A coding style guide published by Google covering rules for C++ programming, including function parameter ordering, function length, and function overloading."
+    },
+    {
+      "name": "Std::optional",
+      "type": "PRODUCT",
+      "description": "A C++ standard library type used to represent optional by-value inputs. The guide recommends it for optional input parameters instead of raw pointers."
+    },
+    {
+      "name": "Lifetime Bug",
+      "type": "CONCEPT",
+      "description": "A programming error caused by a reference parameter binding to a temporary object that goes out of scope. The guide advises eliminating lifetime requirements or using pointers with documented lifetime constraints."
+    },
+    {
+      "name": "Totw 116",
+      "type": "OTHER",
+      "description": "A 'Tip of the Week' reference cited in the Google C++ Style Guide for further reading on avoiding lifetime bugs with reference parameters."
+    },
+    {
+      "name": "Function Parameter Ordering",
+      "type": "CONCEPT",
+      "description": "A guideline specifying that input-only parameters should come before output parameters in a function's signature. This is a soft rule that can be bent for consistency or variadic functions."
+    },
+    {
+      "name": "Write Short Functions",
+      "type": "CONCEPT",
+      "description": "A guideline recommending that functions be kept small and focused. The guide suggests that functions exceeding about 40 lines should be considered for refactoring into smaller pieces."
+    },
+    {
+      "name": "Function Overloading",
+      "type": "CONCEPT",
+      "description": "A C++ feature allowing multiple functions with the same name but different parameter types or counts. The guide permits overloading only when the reader can understand the intent without knowing which overload is called."
+    },
+    {
+      "name": "Std::string",
+      "type": "PRODUCT",
+      "description": "A C++ standard library string type. Used as an example in the guide to illustrate function overloading with const std::string& and const char* variants."
+    },
+    {
+      "name": "Std::string_view",
+      "type": "PRODUCT",
+      "description": "A C++ standard library type providing a read-only view of a string. The guide suggests considering std::string_view as an alternative to overloading with both std::string and const char*."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Std::optional",
+      "description": "The Google C++ Style Guide recommends using std::optional to represent optional by-value inputs to functions.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Lifetime Bug",
+      "description": "The Google C++ Style Guide warns against reference parameters that must outlive the function call as they can lead to lifetime bugs.",
+      "weight": 7
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Totw 116",
+      "description": "The Google C++ Style Guide cites Totw 116 as additional reading on lifetime requirements for function parameters.",
+      "weight": 4
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Function Parameter Ordering",
+      "description": "The Google C++ Style Guide specifies that input-only parameters should be placed before output parameters in function signatures.",
+      "weight": 8
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Write Short Functions",
+      "description": "The Google C++ Style Guide recommends keeping functions small and focused, suggesting refactoring when functions exceed about 40 lines.",
+      "weight": 9
+    },
+    {
+      "source": "Google C++ Style Guide",
+      "target": "Function Overloading",
+      "description": "The Google C++ Style Guide permits function overloading only when the intent is clear to a reader without knowing the exact overload called.",
+      "weight": 9
+    },
+    {
+      "source": "Function Overloading",
+      "target": "Std::string",
+      "description": "The guide uses std::string as an example type in illustrating valid function overloading with const std::string& and const char* variants.",
+      "weight": 5
+    },
+    {
+      "source": "Function Overloading",
+      "target": "Std::string_view",
+      "description": "The guide suggests std::string_view as a preferred alternative to overloading a function with both std::string and const char* parameters.",
+      "weight": 6
+    },
+    {
+      "source": "Lifetime Bug",
+      "target": "Totw 116",
+      "description": "Totw 116 is referenced for additional guidance on dealing with lifetime requirements that can arise from reference parameters.",
+      "weight": 5
+    },
+    {
+      "source": "Write Short Functions",
+      "target": "Function Overloading",
+      "description": "Both Write Short Functions and Function Overloading are guidelines in the same section of the style guide covering function design principles.",
+      "weight": 3
+    }
+  ]
+}

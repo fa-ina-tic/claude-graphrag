@@ -1,0 +1,222 @@
+{
+  "chunk_id": "dc4561cd-f792-4f0a-8e45-f083407b4a07",
+  "doc_id": "3bbaa265-c4e7-42d3-963f-60f677463bed",
+  "entities": [
+    {
+      "name": "Boost Library Collection",
+      "type": "PRODUCT",
+      "description": "A popular collection of peer-reviewed, free, open-source C++ libraries. Only an approved subset is permitted due to some libraries encouraging poor readability practices such as metaprogramming and excessive functional-style programming."
+    },
+    {
+      "name": "Boost Call Traits",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/call_traits.hpp for optimizing function parameter passing."
+    },
+    {
+      "name": "Boost Compressed Pair",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/compressed_pair.hpp providing a space-efficient pair implementation."
+    },
+    {
+      "name": "Boost Graph Library",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/graph for graph data structures and algorithms, except for serialization and parallel/distributed algorithms and data structures."
+    },
+    {
+      "name": "Boost Property Map",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/property_map, except parallel/distributed property maps."
+    },
+    {
+      "name": "Boost Iterator",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/iterator for iterator utilities."
+    },
+    {
+      "name": "Boost Polygon",
+      "type": "PRODUCT",
+      "description": "A partially approved Boost library. Only the Voronoi diagram construction part is permitted: boost/polygon/voronoi_builder.hpp, boost/polygon/voronoi_diagram.hpp, and boost/polygon/voronoi_geometry_type.hpp."
+    },
+    {
+      "name": "Boost Bimap",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/bimap providing a bidirectional map."
+    },
+    {
+      "name": "Boost Math Distributions",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/math/distributions providing statistical distributions and functions."
+    },
+    {
+      "name": "Boost Math Special Functions",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/math/special_functions providing special mathematical functions."
+    },
+    {
+      "name": "Boost Math Tools",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/math/tools providing root finding and minimization functions."
+    },
+    {
+      "name": "Boost Multi-Index",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/multi_index providing containers with multiple indices."
+    },
+    {
+      "name": "Boost Heap",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/heap providing heap data structures."
+    },
+    {
+      "name": "Boost Container Flat Map",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/container/flat_map providing a flat (sorted-vector-based) map."
+    },
+    {
+      "name": "Boost Container Flat Set",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/container/flat_set providing a flat (sorted-vector-based) set."
+    },
+    {
+      "name": "Boost Intrusive",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/intrusive providing intrusive containers."
+    },
+    {
+      "name": "Boost Sort",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/sort providing additional sorting algorithms."
+    },
+    {
+      "name": "Boost Preprocessor",
+      "type": "PRODUCT",
+      "description": "An approved Boost library from boost/preprocessor providing preprocessor metaprogramming utilities."
+    },
+    {
+      "name": "C++ Standard Library",
+      "type": "PRODUCT",
+      "description": "The standard library for C++. Some modern C++ library functionality is disallowed because it hampers readability or duplicates functionality available through existing mechanisms."
+    },
+    {
+      "name": "Template Metaprogramming",
+      "type": "CONCEPT",
+      "description": "Advanced C++ techniques for compile-time computation. Some Boost libraries and standard library features encourage template metaprogramming, which the style guide discourages."
+    }
+  ],
+  "relationships": [
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Call Traits",
+      "description": "Boost Call Traits is one of the approved libraries from the Boost collection.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Compressed Pair",
+      "description": "Boost Compressed Pair is one of the approved libraries from the Boost collection.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Graph Library",
+      "description": "The Boost Graph Library (excluding serialization and parallel/distributed parts) is an approved Boost library.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Property Map",
+      "description": "Boost Property Map (excluding parallel/distributed property maps) is an approved Boost library.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Iterator",
+      "description": "Boost Iterator is an approved library from the Boost collection.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Polygon",
+      "description": "Only the Voronoi diagram construction portion of Boost Polygon is approved.",
+      "weight": 6
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Bimap",
+      "description": "Boost Bimap is an approved library from the Boost collection.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Math Distributions",
+      "description": "Boost Math Distributions is an approved library from the Boost collection.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Math Special Functions",
+      "description": "Boost Math Special Functions is an approved library from the Boost collection.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Math Tools",
+      "description": "Boost Math Tools is an approved library from the Boost collection.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Multi-Index",
+      "description": "Boost Multi-Index is an approved library from the Boost collection.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Heap",
+      "description": "Boost Heap is an approved library from the Boost collection.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Container Flat Map",
+      "description": "Boost Container Flat Map is an approved library from the Boost collection.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Container Flat Set",
+      "description": "Boost Container Flat Set is an approved library from the Boost collection.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Intrusive",
+      "description": "Boost Intrusive is an approved library from the Boost collection.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Sort",
+      "description": "Boost Sort is an approved library from the Boost collection.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Boost Preprocessor",
+      "description": "Boost Preprocessor is an approved library from the Boost collection.",
+      "weight": 7
+    },
+    {
+      "source": "Boost Library Collection",
+      "target": "Template Metaprogramming",
+      "description": "Some Boost libraries encourage template metaprogramming and other advanced template techniques, which is why only an approved subset is permitted.",
+      "weight": 7
+    },
+    {
+      "source": "C++ Standard Library",
+      "target": "Template Metaprogramming",
+      "description": "Some modern C++ standard library functionality encourages template metaprogramming, which the style guide discourages.",
+      "weight": 6
+    }
+  ]
+}
